@@ -1,5 +1,21 @@
 # Changelog & Debug Log / 更新與除錯紀錄
 
+## v1.1.8 — 2026-11-30 00:30 (UTC+8)
+### Z-Image Turbo FP8 (16GB Lite Edition), Hardware Requirement Badges, Translucent Colab Model Hover Picker & Device Info Display Fix / 新增 Z-Image Turbo FP8（16GB 輕量版）、本機模型硬體建議標註、Colab 影片模型毛玻璃懸停說明浮窗與設備資訊截斷修復
+- **新增 `Z-Image Turbo FP8（16GB 輕量版）`（`zimage_fp8`）**：
+  - 專為 Apple Silicon M1 16GB 打造的 FP8 輕量工作流（`z_image_turbo_fp8_e4m3fn.safetensors` ~6.15 GB + `qwen_3_4b_fp8_mixed.safetensors` ~4.20 GB + `ae.safetensors` ~0.33 GB），全程使用 ComfyUI 原生節點（免裝額外 GGUF 外掛），支援 9 步出圖、圖生圖與 Z-Image LoRA（含手動匯入 LoRA 與模型管理器隱藏／覆寫）。
+  - 同步於啟動設定精靈加入 16GB 輕量 3 檔包下載引導（已驗證 Hugging Face 連結）。
+- **本機模型選單標註硬體建議門檻**：
+  - 於本機圖片與影片模型選單清楚標示各模型的建議記憶體與晶片門檻（如 `16GB / M1+`、`24GB+ / M1 Pro+`、`32GB+ / M1 Max+`、`36–48GB+ / M Max+`），避免 16GB 機型誤選超規格模型。
+- **Colab 影片模型毛玻璃懸停說明選單（`ColabVideoModelPicker`）**：
+  - 將 Colab 影片模型（`UPD5` / `10Eros-Max 8-step` / `PRISM`）改為自訂半透明毛玻璃浮窗選單，滑鼠移至選項即可即時浮出說明視窗比較差異。
+- **修復設定頁左側欄設備資訊截斷 Bug & 清理退役模型殘留**：
+  - 透過 `sysctlbyname("machdep.cpu.brand_string")` 顯示真實晶片名稱（如 `Apple M...`）與精簡版號（`macOS X.Y.Z · arm64`），並修正左側欄 3 行完整顯示，不再被 `...` 截斷。
+  - 移除 `LocalModelManager`、`ModelProfileViews` 與 `build-app.sh` 中已退役模型（`SDXL 1.0` / `Iniverse FLUX`）殘留打包檔（保留舊專案退役提示相容）。
+- **Affected Files**：`work/studio/Info.plist`, `work/studio/build-app.sh`, `work/studio/resources/model_profiles.json`, `work/studio/resources/zimage_fp8.json`, `work/studio/src/GenerationDockViews.swift`, `work/studio/src/Studio.swift`, `work/studio/src/PortabilitySetupViews.swift`, `work/studio/src/KliporaStartupViews.swift`, `work/studio/src/LocalModelManager.swift`, `work/studio/src/ModelProfileViews.swift`, `work/studio/src/ManualLoRA.swift`
+
+---
+
 ## v1.1.7 — 2026-11-27 08:26 (UTC+8)
 ### Qwen3-TTS 1.7B VoiceDesign (Text-to-Voice Studio), Rebuilt 4-Step Onboarding Wizard, Timeline Audio/Export Stability Fixes & Full-Codebase Audit Hardening / 新增 Qwen3-TTS 1.7B VoiceDesign 文字自創聲線、重製四步驟新手引導、時間軸音訊防頓與預覽匯出對齊，及全專案深度健檢修補
 - **新增 `Qwen3-TTS-12Hz-1.7B-VoiceDesign`（MLX 8-bit 文字自創聲線）**：

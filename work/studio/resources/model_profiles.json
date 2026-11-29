@@ -4,6 +4,7 @@
   "engineLabel": "本機 ComfyUI",
   "modelOrder": [
     "zimage",
+    "zimage_fp8",
     "redcraft",
     "moss",
     "krea2",
@@ -119,6 +120,115 @@
       "officialSources": [
         "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
         "https://docs.comfy.org/tutorials/image/z-image/z-image-turbo"
+      ]
+    },
+    "zimage_fp8": {
+      "id": "zimage_fp8",
+      "displayName": "Z-Image Turbo FP8（16GB 輕量版）",
+      "shortLabel": "Z-Image FP8",
+      "kind": "image",
+      "architecture": "S3-DiT (Tongyi-MAI 6B Turbo FP8, Flow Matching)",
+      "template": "zimage_fp8.json",
+      "filenamePrefix": "MotionDesk/ZImageFP8",
+      "requiredModels": {
+        "diffusion_models": [
+          "z_image_turbo_fp8_e4m3fn.safetensors"
+        ],
+        "text_encoders": [
+          "qwen_3_4b_fp8_mixed.safetensors"
+        ],
+        "vae": [
+          "ae.safetensors"
+        ]
+      },
+      "requiredComfyChecks": {},
+      "nativeSizes": {
+        "16:9": [
+          1280,
+          720
+        ],
+        "9:16": [
+          720,
+          1280
+        ],
+        "1:1": [
+          1024,
+          1024
+        ]
+      },
+      "alignment": 16,
+      "maxPixels": 2097152,
+      "defaults": {
+        "steps": 9,
+        "cfg": 1.0,
+        "sampler": "res_multistep",
+        "scheduler": "simple",
+        "shift": 3.0,
+        "guidance": null,
+        "denoise": 1.0,
+        "img2imgDenoise": 0.55,
+        "negativePrompt": "",
+        "fps": null,
+        "seconds": null
+      },
+      "ranges": {
+        "steps": [
+          6,
+          16
+        ],
+        "cfg": [
+          1.0,
+          2.0
+        ],
+        "shift": [
+          1.0,
+          7.0
+        ],
+        "guidance": null,
+        "denoise": [
+          0.2,
+          0.95
+        ],
+        "seconds": null,
+        "samplers": [
+          "res_multistep",
+          "euler"
+        ],
+        "schedulers": [
+          "simple",
+          "sgm_uniform"
+        ]
+      },
+      "capabilities": {
+        "supportsImg2Img": true,
+        "supportsVideoFirstFrame": false,
+        "supportsLoRA": true,
+        "supportsNegativePrompt": false,
+        "supportsGuidance": false,
+        "supportsShift": true,
+        "supportsSkipLayer": false
+      },
+      "nodes": {
+        "latent": "6",
+        "sampler": "8",
+        "positive": "4",
+        "negative": "5",
+        "shift": "7",
+        "guidance": null,
+        "modelSamplingFlux": null,
+        "loraUpstream": "1",
+        "loraDownstream": "7",
+        "vaeDecode": "9",
+        "save": "10"
+      },
+      "recommendationNote": "專為 Apple Silicon M1 16GB 打造的 FP8 輕量版（DiT 約 6.1 GB + Qwen3-4B FP8 約 4.2 GB + AE VAE），免裝額外自訂節點，9 步極速出圖、支援中文提示詞、圖生圖與 Z-Image LoRA。",
+      "unsupportedNotes": [
+        "CFG 1.0 蒸餾模型搭配 ConditioningZeroOut，不支援文字負向提示詞與 FluxGuidance。"
+      ],
+      "notes": "通義 Z-Image Turbo 6B FP8 量化版，單階段峰值記憶體僅約 6.5 GB，可在 M1 16GB 流暢離線生圖；請於設定精靈或 ComfyUI 模型目錄放入 z_image_turbo_fp8_e4m3fn.safetensors、qwen_3_4b_fp8_mixed.safetensors 與 ae.safetensors。",
+      "officialSources": [
+        "https://huggingface.co/drbaph/Z-Image-Turbo-FP8",
+        "https://huggingface.co/Comfy-Org/z_image_turbo"
       ]
     },
     "redcraft": {
@@ -785,6 +895,7 @@
       "defaultStrength": 0.75,
       "compatibleModels": [
         "zimage",
+        "zimage_fp8",
         "redcraft"
       ]
     },
@@ -795,6 +906,7 @@
       "defaultStrength": 1.0,
       "compatibleModels": [
         "zimage",
+        "zimage_fp8",
         "redcraft"
       ]
     },

@@ -166,7 +166,7 @@ struct RecordedGeneration: Decodable {
               let input = try? Data(contentsOf: folder.appendingPathComponent("request.json")),
               var settings = try? JSONDecoder().decode(Self.self, from: input),
               ["image", "video"].contains(settings.kind),
-              (["colab", "comfy", "wan22", "wan22_14b", "ltxv13b", "zimage", "krea2", "moss", "redcraft", "realxl", "iniverse_flux", "sdxl1", "openai_image", "gemini_image"].contains(settings.action)
+              (["colab", "comfy", "wan22", "wan22_14b", "ltxv13b", "zimage", "zimage_fp8", "krea2", "moss", "redcraft", "realxl", "iniverse_flux", "sdxl1", "openai_image", "gemini_image"].contains(settings.action)
                || settings.action.hasPrefix("umodel_")) else {
             return nil
         }
@@ -5473,11 +5473,8 @@ struct StudioView: View {
                         .font(.caption).foregroundStyle(StudioTheme.warning)
                 }
                 if app.project.kind == "video" {
-                    Picker("影片模型", selection: $app.project.model) {
-                        Text("UPD5").tag("upd5")
-                        Text("10Eros-Max 8-step").tag("eros_max")
-                        Text("PRISM").tag("prism")
-                    }
+                    ColabVideoModelPicker(selection: $app.project.model)
+                        .disabled(app.busy)
                     Picker("生成解析度", selection: $app.project.resolution) {
                         ForEach(["480P", "720P", "1080P"], id: \.self) { Text($0) }
                     }
@@ -5487,6 +5484,25 @@ struct StudioView: View {
                     }
                 }
             } else {
+                let localModelLabel: (LocalModelProfile) -> String = { model in
+                    let hwBadge: String? = {
+                        switch model.id {
+                        case "zimage_fp8": return "16GB / M1+"
+                        case "zimage": return "24GB+ / M1 Pro+"
+                        case "moss": return "16–24GB / M1+"
+                        case "redcraft": return "32GB+ / M1 Max+"
+                        case "krea2": return "36–48GB+ / M Max+"
+                        case "wan22": return "24GB+ / M1 Pro+"
+                        case "wan22_14b": return "36GB+ / M Max+"
+                        case "ltxv13b": return "32GB+ / M1 Max+"
+                        default: return nil
+                        }
+                    }()
+                    if let hwBadge {
+                        return "\(model.displayName) · 建議 \(hwBadge)"
+                    }
+                    return model.displayName
+                }
                 let modelOptions: [(String, String)] = {
                     var list: [(String, String)] = []
                     if app.project.kind == "video" {
@@ -5494,15 +5510,15 @@ struct StudioView: View {
                             model.id == app.localModel || Self.isLocalVideoModelInstalled(model.id)
                         }
                         if installedVideoModels.isEmpty {
-                            list.append(contentsOf: ModelProfileStore.shared.videoModels.prefix(1).map { ($0.id, $0.displayName) })
+                            list.append(contentsOf: ModelProfileStore.shared.videoModels.prefix(1).map { ($0.id, localModelLabel($0)) })
                         } else {
-                            list.append(contentsOf: installedVideoModels.map { ($0.id, $0.displayName) })
+                            list.append(contentsOf: installedVideoModels.map { ($0.id, localModelLabel($0)) })
                         }
                     } else {
                         if let removed = app.removedModelNotice {
                             list.append((removed.id, "\(removed.displayName)（已移除）"))
                         }
-                        list.append(contentsOf: ModelProfileStore.shared.imageModels.map { ($0.id, $0.displayName) })
+                        list.append(contentsOf: ModelProfileStore.shared.imageModels.map { ($0.id, localModelLabel($0)) })
                         list.append(contentsOf: CustomWorkflowRegistry.safeLoad().map { ($0.id, "工作流 · \($0.displayName)") })
                     }
                     list.append(("comfy", "自訂 ComfyUI 工作流"))

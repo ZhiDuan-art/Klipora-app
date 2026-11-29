@@ -449,6 +449,37 @@ struct StarterModelOption: Identifiable, Equatable {
 
     static let catalog: [StarterModelOption] = [
         StarterModelOption(
+            id: "zimage_fp8",
+            name: "Z-Image Turbo FP8（16GB 輕量 3 檔包）",
+            group: "圖片",
+            category: "diffusion_models",
+            filename: "z_image_turbo_fp8_e4m3fn.safetensors",
+            sizeGB: 10.68,
+            minRAMGB: 16,
+            summary: "專為 M1 16GB 打造：9 步極速生圖、強中文理解，免額外自訂節點（含 FP8 DiT 6.15 GB + Qwen3-4B FP8 4.2 GB + AE VAE）。",
+            officialURL: URL(string: "https://huggingface.co/drbaph/Z-Image-Turbo-FP8/resolve/main/z_image_turbo_fp8_e4m3fn.safetensors"),
+            files: [
+                StarterModelFile(
+                    category: "diffusion_models",
+                    filename: "z_image_turbo_fp8_e4m3fn.safetensors",
+                    sizeGB: 6.15,
+                    officialURL: URL(string: "https://huggingface.co/drbaph/Z-Image-Turbo-FP8/resolve/main/z_image_turbo_fp8_e4m3fn.safetensors")
+                ),
+                StarterModelFile(
+                    category: "text_encoders",
+                    filename: "qwen_3_4b_fp8_mixed.safetensors",
+                    sizeGB: 4.20,
+                    officialURL: URL(string: "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/text_encoders/qwen_3_4b_fp8_mixed.safetensors")
+                ),
+                StarterModelFile(
+                    category: "vae",
+                    filename: "ae.safetensors",
+                    sizeGB: 0.33,
+                    officialURL: URL(string: "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/vae/ae.safetensors")
+                )
+            ]
+        ),
+        StarterModelOption(
             id: "zimage",
             name: "Z-Image Turbo BF16（完整 3 檔推薦包）",
             group: "圖片",

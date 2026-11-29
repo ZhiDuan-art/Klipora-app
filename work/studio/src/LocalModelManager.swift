@@ -391,13 +391,14 @@ struct UserModelState: Codable, Equatable, Sendable {
 }
 
 struct UserModelRegistry {
-    static let supportedBaseProfiles: [String] = ["zimage", "redcraft", "moss", "krea2"]
+    static let supportedBaseProfiles: [String] = ["zimage", "zimage_fp8", "redcraft", "moss", "krea2"]
 
     /// Explicit base-profile loader category map matching model_profiles.json templates:
     /// - CheckpointLoaderSimple -> checkpoints: redcraft
-    /// - UNETLoader -> diffusion_models: zimage, moss, krea2
+    /// - UNETLoader -> diffusion_models: zimage, zimage_fp8, moss, krea2
     static let baseProfilePrimaryCategory: [String: String] = [
         "zimage": "diffusion_models",
+        "zimage_fp8": "diffusion_models",
         "redcraft": "checkpoints",
         "moss": "diffusion_models",
         "krea2": "diffusion_models"
@@ -579,13 +580,12 @@ struct UserModelRegistry {
     /// Known default built-in primary & shared weights that must never be blindly deleted via model removal.
     static let defaultBuiltInProtectedWeights: Set<String> = [
         "z_image_turbo_bf16.safetensors",
+        "z_image_turbo_fp8_e4m3fn.safetensors",
         "redcraftRedzimageUpdatedDEC03_redzimage15AIO.safetensors",
-        "iniverseMixSFWNSFW_flux1DNsfwFp8V10.safetensors",
         "moss_image_base_bf16.safetensors",
         "krea2_turbo_bf16.safetensors",
-        "sd_xl_base_1.0.safetensors",
         "qwen_3_4b.safetensors",
-        "clip_l.safetensors",
+        "qwen_3_4b_fp8_mixed.safetensors",
         "t5xxl_fp8_e4m3fn.safetensors",
         "qwen3.5_9b_bf16.safetensors",
         "qwen3vl_4b_bf16.safetensors",

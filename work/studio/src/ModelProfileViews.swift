@@ -1047,7 +1047,7 @@ struct ModelProfileCatalog: Codable, Equatable, Sendable {
     static let fallback = ModelProfileCatalog(
         version: "1",
         engineLabel: "本機 ComfyUI",
-        modelOrder: ["zimage", "redcraft", "moss", "krea2", "wan22", "wan22_14b", "ltxv13b"],
+        modelOrder: ["zimage", "zimage_fp8", "redcraft", "moss", "krea2", "wan22", "wan22_14b", "ltxv13b"],
         removedModels: [
             "realxl": RemovedModelNotice(
                 id: "realxl",
@@ -1056,7 +1056,25 @@ struct ModelProfileCatalog: Codable, Equatable, Sendable {
                 message: "RealXL 模型已移除，請改選其他本機圖片模型（不會靜默替換生成）。",
                 reason: "依使用者選擇移除 RealXL（權重已移至垃圾桶）；舊專案或歷史紀錄需改選其他保留之本機模型。",
                 removedAt: "2026-11-20",
-                recommendedReplacements: ["redcraft", "zimage", "krea2", "moss"]
+                recommendedReplacements: ["redcraft", "zimage", "zimage_fp8", "krea2", "moss"]
+            ),
+            "sdxl1": RemovedModelNotice(
+                id: "sdxl1",
+                displayName: "SDXL 1.0 Base",
+                title: "模型已移除",
+                message: "SDXL 1.0 Base 模型已移除，請改選其他本機圖片模型（例如 Z-Image Turbo FP8 輕量版）。",
+                reason: "舊世代模型已自內建清單移除，M1 16GB 建議改用 Z-Image Turbo FP8。",
+                removedAt: "2026-11-26",
+                recommendedReplacements: ["zimage_fp8", "zimage", "redcraft", "moss"]
+            ),
+            "iniverse_flux": RemovedModelNotice(
+                id: "iniverse_flux",
+                displayName: "Iniverse FLUX (FP8)",
+                title: "模型已移除",
+                message: "Iniverse FLUX (FP8) 模型已移除，請改選其他本機圖片模型。",
+                reason: "舊世代模型已自內建清單移除，請改用 Z-Image Turbo、RedCraft、MOSS-Image 或 Krea-2 Turbo。",
+                removedAt: "2026-11-26",
+                recommendedReplacements: ["zimage", "zimage_fp8", "redcraft", "krea2", "moss"]
             )
         ],
         loras: [
@@ -1064,17 +1082,17 @@ struct ModelProfileCatalog: Codable, Equatable, Sendable {
                 id: "redz15",
                 name: "REDZ 1.5 TeenyMooddy",
                 filename: "REDZ15_teenymooddy_lora_v1.1.safetensors",
-                compatibleModels: ["zimage", "redcraft"],
+                compatibleModels: ["zimage", "zimage_fp8", "redcraft"],
                 defaultStrength: 0.75,
-                triggerNote: "適用 Z-Image Turbo / RedCraft 1.5 AIO（強度 0.75）"
+                triggerNote: "適用 Z-Image Turbo / Z-Image FP8 / RedCraft 1.5 AIO（強度 0.75）"
             ),
             LoRAProfile(
                 id: "pixel_art",
                 name: "Pixel Art Style (Z-Image Turbo)",
                 filename: "pixel_art_style_z_image_turbo.safetensors",
-                compatibleModels: ["zimage", "redcraft"],
+                compatibleModels: ["zimage", "zimage_fp8", "redcraft"],
                 defaultStrength: 1.0,
-                triggerNote: "適用 Z-Image Turbo / RedCraft 1.5 AIO（強度 1.0，會自動加上 Pixel art style.）"
+                triggerNote: "適用 Z-Image Turbo / Z-Image FP8 / RedCraft 1.5 AIO（強度 1.0，會自動加上 Pixel art style.）"
             )
         ],
         models: [
@@ -1129,6 +1147,63 @@ struct ModelProfileCatalog: Codable, Equatable, Sendable {
                 officialSources: [
                     "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
                     "https://docs.comfy.org/tutorials/image/z-image/z-image-turbo"
+                ],
+                topLevelUnsupportedNotes: [
+                    "CFG 1.0 蒸餾模型搭配 ConditioningZeroOut，不支援文字負向提示詞與 FluxGuidance。"
+                ],
+                negativePromptDisabledNote: "此蒸餾模型使用 ConditioningZeroOut，無需負向詞。"
+            ),
+            LocalModelProfile(
+                id: "zimage_fp8",
+                displayName: "Z-Image Turbo FP8（16GB 輕量版）",
+                shortName: "Z-Image FP8",
+                kind: "image",
+                architecture: "S3-DiT (Tongyi-MAI 6B Turbo FP8, Flow Matching)",
+                precision: "FP8",
+                clipType: "qwen_3_4b_fp8_mixed.safetensors",
+                vaeName: "ae.safetensors",
+                alignment: 16,
+                maxPixels: 2_097_152,
+                defaults: ModelDefaults(
+                    steps: 9,
+                    cfg: 1.0,
+                    sampler: "res_multistep",
+                    scheduler: "simple",
+                    shift: 3.0,
+                    guidance: nil,
+                    negativePrompt: "",
+                    denoise: 1.0,
+                    img2imgDenoise: 0.55
+                ),
+                ranges: ModelParameterRanges(
+                    steps: IntRangeSpec(min: 6, max: 16, step: 1),
+                    cfg: DoubleRangeSpec(min: 1.0, max: 2.0, step: 0.1),
+                    samplers: ["res_multistep", "euler"],
+                    schedulers: ["simple", "sgm_uniform"],
+                    shift: DoubleRangeSpec(min: 1.0, max: 7.0, step: 0.5),
+                    guidance: nil,
+                    denoise: DoubleRangeSpec(min: 0.2, max: 0.95, step: 0.05)
+                ),
+                capabilities: ModelCapabilities(
+                    supportsImg2Img: true,
+                    supportsVideoFirstFrame: false,
+                    supportsLoRA: true,
+                    supportsNegativePrompt: false,
+                    supportsShift: true,
+                    supportsGuidance: false,
+                    supportsSkipLayer: false,
+                    compatibleLoRAs: ["redz15", "pixel_art"],
+                    unsupportedNotes: [
+                        "CFG 1.0 蒸餾模型搭配 ConditioningZeroOut，不支援文字負向提示詞與 FluxGuidance。"
+                    ]
+                ),
+                nativeSizes: ["16:9": [1280, 720], "9:16": [720, 1280], "1:1": [1024, 1024]],
+                nativeSizeNote: "自訂寬高建議為 16 的倍數且總像素 ≤ 2MP，可直接走原生 latent。",
+                recommendationNote: "專為 Apple Silicon M1 16GB 打造的 FP8 輕量版（DiT 約 6.1 GB + Qwen3-4B FP8 約 4.2 GB + AE VAE），免裝額外自訂節點，9 步極速出圖、支援中文提示詞、圖生圖與 Z-Image LoRA。",
+                sourceSummary: "https://huggingface.co/drbaph/Z-Image-Turbo-FP8 · https://huggingface.co/Comfy-Org/z_image_turbo",
+                officialSources: [
+                    "https://huggingface.co/drbaph/Z-Image-Turbo-FP8",
+                    "https://huggingface.co/Comfy-Org/z_image_turbo"
                 ],
                 topLevelUnsupportedNotes: [
                     "CFG 1.0 蒸餾模型搭配 ConditioningZeroOut，不支援文字負向提示詞與 FluxGuidance。"
@@ -1191,65 +1266,6 @@ struct ModelProfileCatalog: Codable, Equatable, Sendable {
                     "CFG 1.0 蒸餾模型搭配 ConditioningZeroOut，不支援文字負向提示詞與 FluxGuidance。"
                 ],
                 negativePromptDisabledNote: "此蒸餾模型使用 ConditioningZeroOut，無需負向詞。"
-            ),
-            LocalModelProfile(
-                id: "iniverse_flux",
-                displayName: "Iniverse FLUX (FP8)",
-                shortName: "Iniverse FLUX",
-                kind: "image",
-                architecture: "FLUX.1-dev Merged Checkpoint (MMDiT FP8 + Dual CLIP/T5-XXL)",
-                precision: "FP8",
-                clipType: "clip_l + t5xxl_fp8_e4m3fn",
-                vaeName: "Checkpoint VAE",
-                alignment: 16,
-                maxPixels: 2_097_152,
-                defaults: ModelDefaults(
-                    steps: 22,
-                    cfg: 1.0,
-                    sampler: "euler",
-                    scheduler: "simple",
-                    shift: nil,
-                    guidance: 3.5,
-                    negativePrompt: "",
-                    denoise: 1.0,
-                    img2imgDenoise: 0.55
-                ),
-                ranges: ModelParameterRanges(
-                    steps: IntRangeSpec(min: 15, max: 30, step: 1),
-                    cfg: DoubleRangeSpec(min: 1.0, max: 2.0, step: 0.1),
-                    samplers: ["euler", "dpmpp_2m"],
-                    schedulers: ["simple", "sgm_uniform", "beta"],
-                    shift: nil,
-                    guidance: DoubleRangeSpec(min: 1.5, max: 5.0, step: 0.5),
-                    denoise: DoubleRangeSpec(min: 0.2, max: 0.95, step: 0.05)
-                ),
-                capabilities: ModelCapabilities(
-                    supportsImg2Img: true,
-                    supportsVideoFirstFrame: false,
-                    supportsLoRA: false,
-                    supportsNegativePrompt: false,
-                    supportsShift: false,
-                    supportsGuidance: true,
-                    supportsSkipLayer: false,
-                    compatibleLoRAs: [],
-                    unsupportedNotes: [
-                        "本機目前無相容 FLUX LoRA，不可套用 Z-Image LoRA。",
-                        "採用 FluxGuidance 與 ConditioningZeroOut，不支援文字負向提示詞與手動 shift。"
-                    ]
-                ),
-                nativeSizes: ["16:9": [1280, 720], "9:16": [720, 1280], "1:1": [1024, 1024]],
-                nativeSizeNote: "ModelSamplingFlux 與輸出解析度連動，建議 16 倍數原生尺寸（≤ 2MP）。",
-                recommendationNote: "FLUX.1-dev FP8 融合權重，已補齊 ModelSamplingFlux（width/height 與輸出解析度連動）。Guidance 預設 3.5，若欲減少人像磨皮與平滑塑膠感可調降至 2.5–3.0。",
-                sourceSummary: "https://huggingface.co/black-forest-labs/FLUX.1-dev · https://comfyanonymous.github.io/ComfyUI_examples/flux/",
-                officialSources: [
-                    "https://huggingface.co/black-forest-labs/FLUX.1-dev",
-                    "https://comfyanonymous.github.io/ComfyUI_examples/flux/"
-                ],
-                topLevelUnsupportedNotes: [
-                    "本機目前無相容 FLUX LoRA，不可套用 Z-Image LoRA。",
-                    "採用 FluxGuidance 與 ConditioningZeroOut，不支援文字負向提示詞與手動 shift。"
-                ],
-                negativePromptDisabledNote: "採用 FluxGuidance 與 ConditioningZeroOut，無需負向詞。"
             ),
             LocalModelProfile(
                 id: "moss",
@@ -1372,62 +1388,6 @@ struct ModelProfileCatalog: Codable, Equatable, Sendable {
                     "CFG 1.0 蒸餾模型搭配 ConditioningZeroOut，不支援文字負向提示詞。"
                 ],
                 negativePromptDisabledNote: "此蒸餾模型使用 ConditioningZeroOut，無需負向詞。"
-            ),
-            LocalModelProfile(
-                id: "sdxl1",
-                displayName: "SDXL 1.0 Base",
-                shortName: "SDXL 1.0",
-                kind: "image",
-                architecture: "SDXL 1.0 Base (CheckpointLoaderSimple, built-in CLIP + VAE)",
-                precision: "FP16",
-                clipType: "Checkpoint 內含雙文字編碼器",
-                vaeName: "Checkpoint 內含 VAE",
-                alignment: 8,
-                maxPixels: 2_097_152,
-                defaults: ModelDefaults(
-                    steps: 30,
-                    cfg: 7.0,
-                    sampler: "dpmpp_2m",
-                    scheduler: "karras",
-                    shift: nil,
-                    guidance: nil,
-                    negativePrompt: "",
-                    denoise: 1.0,
-                    img2imgDenoise: 0.55
-                ),
-                ranges: ModelParameterRanges(
-                    steps: IntRangeSpec(min: 15, max: 60, step: 1),
-                    cfg: DoubleRangeSpec(min: 3.0, max: 12.0, step: 0.5),
-                    samplers: ["dpmpp_2m", "dpmpp_2m_sde", "euler", "euler_ancestral"],
-                    schedulers: ["karras", "normal", "sgm_uniform", "simple"],
-                    shift: nil,
-                    guidance: nil,
-                    denoise: DoubleRangeSpec(min: 0.2, max: 0.95, step: 0.05)
-                ),
-                capabilities: ModelCapabilities(
-                    supportsImg2Img: true,
-                    supportsVideoFirstFrame: false,
-                    supportsLoRA: true,
-                    supportsNegativePrompt: true,
-                    supportsShift: false,
-                    supportsGuidance: false,
-                    supportsSkipLayer: false,
-                    compatibleLoRAs: [],
-                    unsupportedNotes: [
-                        "LoRA 僅透過 LoraLoaderModelOnly 套用於 UNet 模型權重（不修改 CLIP），請僅匯入 SDXL 1.0 同基底 LoRA。"
-                    ]
-                ),
-                nativeSizes: ["16:9": [1344, 768], "9:16": [768, 1344], "1:1": [1024, 1024]],
-                nativeSizeNote: "推薦 1024×1024 / 1344×768 / 768×1344 等 8 倍數原生尺寸（≤ 2MP）。",
-                recommendationNote: "官方 SDXL 1.0 Base 單一 Checkpoint（內含 CLIP 與 VAE）：預設 30 步、CFG 7.0、dpmpp_2m / karras，1024 級比例（對齊 8），支援正負向提示詞、一般圖生圖與 SDXL 同基底 LoRA。",
-                sourceSummary: "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
-                officialSources: [
-                    "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0"
-                ],
-                topLevelUnsupportedNotes: [
-                    "LoRA 僅透過 LoraLoaderModelOnly 套用於 UNet 模型權重（不修改 CLIP），請僅匯入 SDXL 1.0 同基底 LoRA。"
-                ],
-                negativePromptDisabledNote: nil
             ),
             LocalModelProfile(
                 id: "wan22",

@@ -14,7 +14,7 @@ struct ImportedLoRA: Codable, Identifiable, Equatable {
 }
 
 struct ManualLoRARegistry {
-    static let supportedModels: Set<String> = ["zimage", "redcraft", "krea2", "moss"]
+    static let supportedModels: Set<String> = ["zimage", "zimage_fp8", "redcraft", "krea2", "moss"]
 
     static var url: URL {
         FileManager.default.homeDirectoryForCurrentUser

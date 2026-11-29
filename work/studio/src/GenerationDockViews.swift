@@ -1853,3 +1853,247 @@ struct GenerationImageReferenceDock: View {
         )
     }
 }
+
+// MARK: - Colab Video Model Picker with Translucent Hover Info
+
+private struct ColabVideoModelOption: Identifiable {
+    let id: String
+    let label: String
+    let badge: String
+    let subtitle: String
+    let description: String
+}
+
+private final class ColabVideoModelPickerState: ObservableObject {
+    @Published var isMenuOpen = false
+    @Published var isHoverInfoOpen = false
+    @Published var hoveredOptionId: String? = nil
+    private var hoverWorkItem: DispatchWorkItem?
+
+    func scheduleHoverInfo(_ hovering: Bool) {
+        hoverWorkItem?.cancel()
+        hoverWorkItem = nil
+        guard !isMenuOpen else {
+            isHoverInfoOpen = false
+            return
+        }
+        if hovering {
+            let item = DispatchWorkItem { [weak self] in
+                guard let self, !self.isMenuOpen else { return }
+                self.isHoverInfoOpen = true
+            }
+            hoverWorkItem = item
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.16, execute: item)
+        } else {
+            isHoverInfoOpen = false
+        }
+    }
+
+    func toggleMenu() {
+        hoverWorkItem?.cancel()
+        hoverWorkItem = nil
+        isHoverInfoOpen = false
+        isMenuOpen.toggle()
+        if !isMenuOpen {
+            hoveredOptionId = nil
+        }
+    }
+
+    func closeMenu() {
+        isMenuOpen = false
+        hoveredOptionId = nil
+    }
+
+    deinit {
+        hoverWorkItem?.cancel()
+    }
+}
+
+struct ColabVideoModelPicker: View {
+    @Binding var selection: String
+    @StateObject private var state = ColabVideoModelPickerState()
+
+    private static let options: [ColabVideoModelOption] = [
+        ColabVideoModelOption(
+            id: "upd5",
+            label: "UPD5",
+            badge: "主力推薦",
+            subtitle: "PRISM DMAD / PDMD · 內建 8 步蒸餾",
+            description: "畫面乾淨、動態自然且偽影最少；人物對話、參考圖與首尾影格都最穩定。"
+        ),
+        ColabVideoModelOption(
+            id: "eros_max",
+            label: "10Eros-Max 8-step",
+            badge: "電影質感",
+            subtitle: "10Eros-Max Hybrid HQ · 內建 8 步蒸餾",
+            description: "偏高細節電影感與強烈光影對比，特別適合寫實場景、戲劇氛圍與高質感空景特寫。"
+        ),
+        ColabVideoModelOption(
+            id: "prism",
+            label: "PRISM",
+            badge: "生圖共用",
+            subtitle: "初代標準融合版 · 外掛 Turbo LoRA",
+            description: "與 P-H3-Image 共用同一顆基礎權重；同台 Colab 圖影混跑可省去約 20 GB 額外下載。"
+        ),
+    ]
+
+    private var selectedOption: ColabVideoModelOption {
+        Self.options.first(where: { $0.id == selection }) ?? Self.options[0]
+    }
+
+    private var activePreviewOption: ColabVideoModelOption {
+        if let hovered = state.hoveredOptionId,
+           let match = Self.options.first(where: { $0.id == hovered }) {
+            return match
+        }
+        return selectedOption
+    }
+
+    var body: some View {
+        HStack(spacing: 8) {
+            HStack(spacing: 4) {
+                Text("影片模型")
+                    .font(.callout)
+                    .foregroundStyle(StudioTheme.textSecondary)
+                    .fixedSize()
+                Image(systemName: "info.circle")
+                    .font(.system(size: 10.5))
+                    .foregroundStyle(StudioTheme.textMuted)
+            }
+            .contentShape(Rectangle())
+            .onHover { hovering in
+                state.scheduleHoverInfo(hovering)
+            }
+            .popover(isPresented: $state.isHoverInfoOpen, arrowEdge: .leading) {
+                translucentInfoCard(for: selectedOption, showHint: true)
+            }
+
+            Button {
+                state.toggleMenu()
+            } label: {
+                HStack(spacing: 6) {
+                    Text(selectedOption.label)
+                        .font(.system(size: 11.5, weight: .medium))
+                        .foregroundStyle(StudioTheme.textPrimary)
+                        .lineLimit(1)
+                        .truncationMode(.tail)
+                    Spacer(minLength: 4)
+                    Image(systemName: "chevron.up.chevron.down")
+                        .font(.system(size: 9.5, weight: .semibold))
+                        .foregroundStyle(StudioTheme.textSecondary)
+                }
+                .padding(.horizontal, 12)
+                .padding(.vertical, 5.5)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Color.white.opacity(0.08), in: Capsule())
+                .overlay(Capsule().strokeBorder(Color.white.opacity(0.10), lineWidth: 1).allowsHitTesting(false))
+                .contentShape(.interaction, Capsule())
+            }
+            .buttonStyle(.plain)
+            .onHover { hovering in
+                state.scheduleHoverInfo(hovering)
+            }
+            .popover(isPresented: $state.isMenuOpen, arrowEdge: .bottom) {
+                VStack(alignment: .leading, spacing: 8) {
+                    VStack(alignment: .leading, spacing: 3) {
+                        ForEach(Self.options) { option in
+                            let isSelected = option.id == selection
+                            let isHovered = state.hoveredOptionId == option.id
+                            Button {
+                                selection = option.id
+                                state.closeMenu()
+                            } label: {
+                                HStack(spacing: 8) {
+                                    Image(systemName: isSelected ? "checkmark" : "")
+                                        .font(.system(size: 10, weight: .bold))
+                                        .foregroundStyle(studioAccent)
+                                        .frame(width: 12)
+                                    Text(option.label)
+                                        .font(.system(size: 12, weight: isSelected ? .semibold : .medium))
+                                        .foregroundStyle(StudioTheme.textPrimary)
+                                    Spacer(minLength: 8)
+                                    Text(option.badge)
+                                        .font(.system(size: 10, weight: .medium))
+                                        .padding(.horizontal, 6)
+                                        .padding(.vertical, 2)
+                                        .background(
+                                            (isSelected ? studioAccent.opacity(0.22) : Color.white.opacity(0.08)),
+                                            in: Capsule()
+                                        )
+                                        .foregroundStyle(isSelected ? studioAccent : StudioTheme.textSecondary)
+                                }
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 6)
+                                .background(
+                                    RoundedRectangle(cornerRadius: 7, style: .continuous)
+                                        .fill(isHovered ? Color.white.opacity(0.12) : (isSelected ? Color.white.opacity(0.06) : Color.clear))
+                                )
+                                .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                            .onHover { hovering in
+                                withAnimation(.easeOut(duration: 0.14)) {
+                                    if hovering {
+                                        state.hoveredOptionId = option.id
+                                    } else if state.hoveredOptionId == option.id {
+                                        state.hoveredOptionId = nil
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    Divider()
+                        .overlay(Color.white.opacity(0.10))
+
+                    translucentInfoCard(for: activePreviewOption, showHint: false)
+                }
+                .padding(10)
+                .frame(width: 276)
+                .background(.ultraThinMaterial)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func translucentInfoCard(for option: ColabVideoModelOption, showHint: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 5) {
+            HStack(spacing: 6) {
+                Text(option.label)
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(StudioTheme.textPrimary)
+                Text(option.badge)
+                    .font(.system(size: 9.5, weight: .semibold))
+                    .padding(.horizontal, 6)
+                    .padding(.vertical, 1.5)
+                    .background(studioAccent.opacity(0.20), in: Capsule())
+                    .foregroundStyle(studioAccent)
+            }
+            Text(option.subtitle)
+                .font(.system(size: 10.5, weight: .medium))
+                .foregroundStyle(StudioTheme.textSecondary)
+            Text(option.description)
+                .font(.system(size: 11))
+                .foregroundStyle(StudioTheme.textPrimary.opacity(0.88))
+                .fixedSize(horizontal: false, vertical: true)
+            if showHint {
+                Text("點開選單並將游標移至各模型，可即時預覽差異說明")
+                    .font(.system(size: 9.5))
+                    .foregroundStyle(StudioTheme.textMuted)
+                    .padding(.top, 2)
+            }
+        }
+        .padding(10)
+        .frame(width: showHint ? 256 : nil, alignment: .leading)
+        .frame(maxWidth: showHint ? nil : .infinity, alignment: .leading)
+        .background(
+            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                .fill(Color.black.opacity(showHint ? 0.28 : 0.22))
+        )
+        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                .strokeBorder(Color.white.opacity(0.12), lineWidth: 1)
+        )
+    }
+}

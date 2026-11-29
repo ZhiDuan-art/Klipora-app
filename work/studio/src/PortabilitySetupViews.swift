@@ -42,13 +42,34 @@ enum SetupSectionAnchor: String, CaseIterable, Identifiable, Sendable {
 }
 
 struct HardwareEnvironmentSnapshot: Equatable {
+    let chipName: String
     let osVersion: String
+    let compactOSVersion: String
     let architecture: String
     let physicalMemoryGB: Double
     let availableDiskGB: Double
 
+    private static func detectChipName() -> String {
+        var size: Int = 0
+        if sysctlbyname("machdep.cpu.brand_string", nil, &size, nil, 0) == 0, size > 1 {
+            var buffer = [CChar](repeating: 0, count: size)
+            if sysctlbyname("machdep.cpu.brand_string", &buffer, &size, nil, 0) == 0 {
+                let raw = String(cString: buffer).trimmingCharacters(in: .whitespacesAndNewlines)
+                if !raw.isEmpty { return raw }
+            }
+        }
+        #if arch(arm64)
+        return "Apple Silicon"
+        #else
+        return "Intel Mac"
+        #endif
+    }
+
     static func current() -> HardwareEnvironmentSnapshot {
         let os = ProcessInfo.processInfo.operatingSystemVersionString
+        let v = ProcessInfo.processInfo.operatingSystemVersion
+        let compactOS = "\(v.majorVersion).\(v.minorVersion).\(v.patchVersion)"
+        let chip = detectChipName()
         #if arch(arm64)
         let arch = "Apple Silicon (arm64)"
         #else
@@ -60,19 +81,25 @@ struct HardwareEnvironmentSnapshot: Equatable {
         let freeBytes = values?.volumeAvailableCapacityForImportantUsage ?? Int64(values?.volumeAvailableCapacity ?? 0)
         let freeGB = Double(max(0, freeBytes)) / (1024.0 * 1024.0 * 1024.0)
         return HardwareEnvironmentSnapshot(
+            chipName: chip,
             osVersion: os,
+            compactOSVersion: compactOS,
             architecture: arch,
             physicalMemoryGB: ramGB,
             availableDiskGB: freeGB
         )
     }
 
+    var shortArch: String {
+        architecture.contains("arm64") ? "arm64" : "x86_64"
+    }
+
     var summaryLine: String {
-        String(format: "macOS %@ · %@ · 記憶體 %.0f GB · 可用磁碟 %.1f GB", osVersion, architecture, physicalMemoryGB, availableDiskGB)
+        String(format: "%@ · macOS %@ · 記憶體 %.0f GB · 可用磁碟 %.1f GB", chipName, compactOSVersion, physicalMemoryGB, availableDiskGB)
     }
 
     var modelRequirementsSummary: String {
-        "支援模型需求參考：語音 Qwen3-TTS 1.7B 約 4.2 GB 磁碟（已量測）；單張本機圖片模型（SDXL / Z-Image / Krea2 / MOSS / FLUX）約 6–24 GB 磁碟、建議 ≥16–32 GB 統一記憶體（估算）。"
+        "支援模型需求參考：語音 Qwen3-TTS 1.7B 約 4.2 GB；本機輕量生圖 Z-Image Turbo FP8 約 10.7 GB（M1 16GB 可跑）；BF16 / AIO 圖片模型約 18–42 GB、建議 24–48 GB 統一記憶體。"
     }
 }
 
@@ -3220,13 +3247,18 @@ struct PortabilitySetupSheetView: View {
             Spacer()
 
             VStack(alignment: .leading, spacing: 3) {
-                Text("Apple Silicon")
+                Text(hardwareStore.snapshot.chipName)
                     .font(.system(size: 10.5, weight: .semibold))
                     .foregroundStyle(StudioTheme.textSecondary)
-                Text(hardwareStore.snapshot.summaryLine)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text("macOS \(hardwareStore.snapshot.compactOSVersion) · \(hardwareStore.snapshot.shortArch)")
                     .font(.system(size: 9.5))
                     .foregroundStyle(StudioTheme.textMuted)
-                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(String(format: "記憶體 %.0f GB · 可用 %.1f GB", hardwareStore.snapshot.physicalMemoryGB, hardwareStore.snapshot.availableDiskGB))
+                    .font(.system(size: 9.5))
+                    .foregroundStyle(StudioTheme.textMuted)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             .padding(.horizontal, 12)
             .padding(.bottom, 14)

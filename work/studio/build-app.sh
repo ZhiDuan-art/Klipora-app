@@ -75,14 +75,13 @@ cp "$here/resources/worker.py" \
    "$here/resources/effects_catalog.json" \
    "$here/resources/model_profiles.json" \
    "$here/resources/zimage.json" \
+   "$here/resources/zimage_fp8.json" \
    "$here/resources/redcraft.json" \
    "$here/resources/krea2.json" \
    "$here/resources/wan22.json" \
    "$here/resources/wan22_14b.json" \
    "$here/resources/ltxv13b.json" \
    "$here/resources/moss.json" \
-   "$here/resources/flux.json" \
-   "$here/resources/sdxl.json" \
    "$here/resources/engine.py" \
    "$here/resources/Klipora.icns" \
    "$here/resources/KliporaLogo.png" \
