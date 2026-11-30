@@ -165,12 +165,17 @@ VOICE_CLEANUP_FILTER: str = (
 # (primary_encoder, cpu_fallback_encoder, supports_10bit)
 SUPPORTED_CODECS: dict[str, tuple[str, Optional[str], bool]] = {
     "h264": ("libx264", None, False),
+    "libx264": ("libx264", None, False),
     "hevc": ("libx265", None, True),
     "h265": ("libx265", None, True),
+    "libx265": ("libx265", None, True),
     "h264_hw": ("h264_videotoolbox", "libx264", False),
+    "h264_videotoolbox": ("h264_videotoolbox", "libx264", False),
     "hevc_hw": ("hevc_videotoolbox", "libx265", True),
     "h265_hw": ("hevc_videotoolbox", "libx265", True),
+    "hevc_videotoolbox": ("hevc_videotoolbox", "libx265", True),
     "av1": ("libsvtav1", "libx264", True),
+    "libsvtav1": ("libsvtav1", "libx264", True),
 }
 
 _ENCODER_CACHE: dict[str, set[str]] = {}

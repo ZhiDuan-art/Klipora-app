@@ -32,7 +32,7 @@ https://github.com/user-attachments/assets/cc1d94fc-a790-42d0-917a-f2ca4bbc4517
 <details>
 <summary>▶ Watch English Voiceover Version (英文童話配音＋字幕版 · 48s)</summary>
 
-https://github.com/user-attachments/assets/bf69e029-05c9-402c-bed3-113a92874e94
+https://github.com/user-attachments/assets/e8b7f079-5c4e-4485-b661-e9e10f96c248
 
 </details>
 

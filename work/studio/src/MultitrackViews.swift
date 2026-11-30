@@ -5864,7 +5864,7 @@ struct MultitrackInspectorView: View {
                             get: { currentBitDepth },
                             set: { depth in
                                 app.timelineOutput.bitDepth = depth
-                                if depth == 10 && currentCodec != "hevc" && currentCodec != "hevc_videotoolbox" {
+                                if depth == 10 && currentCodec != "hevc" && currentCodec != "hevc_videotoolbox" && currentCodec != "av1" {
                                     app.timelineOutput.codec = "hevc_videotoolbox"
                                 }
                             }

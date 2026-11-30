@@ -27,7 +27,7 @@
 *공식 `v1.2.0` 동화 프로모 — `papercraft` 스킬 3D 팝업 페이퍼 디오라마, Colab `10Eros-Max 8-step` 시네마, 실기 AI Agent·멀티트랙 UI 워크스루, 로컬 뉴럴 내레이션 및 오르골 사운드트랙까지 Klipora로 전 과정 제작:*
 **[▶ v1.2.0 영문판 1080p 원본 다운로드](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.2.0/Klipora-Promo-v1.2.0-en-1080p.mp4)** · **[▶ v1.2.0 번체중문판 1080p](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.2.0/Klipora-Promo-v1.2.0-zh-Hant-1080p.mp4)**
 
-https://github.com/user-attachments/assets/bf69e029-05c9-402c-bed3-113a92874e94
+https://github.com/user-attachments/assets/e8b7f079-5c4e-4485-b661-e9e10f96c248
 
 <details>
 <summary>▶ 繁體中文 내레이션 및 자막 버전 보기 (48s)</summary>

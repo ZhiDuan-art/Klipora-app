@@ -27,7 +27,7 @@
 *Official `v1.2.0` Fairytale Papercraft promo — produced end-to-end with Klipora: 3D pop-up paper dioramas via the `papercraft` Skill, Colab `10Eros-Max 8-step` cinema, live Create Agent & Multitrack UI walkthroughs, local neural narration & bespoke music-box score:*
 **[▶ Download v1.2.0 English 1080p Master](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.2.0/Klipora-Promo-v1.2.0-en-1080p.mp4)** · **[▶ Download v1.2.0 繁體中文配音版 1080p 原檔](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.2.0/Klipora-Promo-v1.2.0-zh-Hant-1080p.mp4)**
 
-https://github.com/user-attachments/assets/bf69e029-05c9-402c-bed3-113a92874e94
+https://github.com/user-attachments/assets/e8b7f079-5c4e-4485-b661-e9e10f96c248
 
 <details>
 <summary>▶ Watch Traditional Chinese Voiceover Version (繁體中文童話配音＋字幕版 · 48s)</summary>

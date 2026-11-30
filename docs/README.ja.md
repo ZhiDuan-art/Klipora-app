@@ -27,7 +27,7 @@
 *最新 `v1.2.0` 公式プロモ — `papercraft` スキルによる 3D ペーパークラフト立体ジオラマ、Colab `10Eros-Max 8-step` 映像、実機 AI Agent＆マルチトラック編集 UI、ローカル音声ナレーション＆オルゴール BGM まで全工程を Klipora で制作：*
 **[▶ v1.2.0 英語版 1080p 原本をダウンロード](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.2.0/Klipora-Promo-v1.2.0-en-1080p.mp4)** · **[▶ v1.2.0 繁體中文版 1080p](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.2.0/Klipora-Promo-v1.2.0-zh-Hant-1080p.mp4)**
 
-https://github.com/user-attachments/assets/bf69e029-05c9-402c-bed3-113a92874e94
+https://github.com/user-attachments/assets/e8b7f079-5c4e-4485-b661-e9e10f96c248
 
 <details>
 <summary>▶ 繁體中文ナレーション＆字幕版を見る（48s）</summary>
