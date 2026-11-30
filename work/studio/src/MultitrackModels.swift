@@ -3980,8 +3980,11 @@ extension Studio {
         }
     }
 
-    func mutateMultitrack(_ body: (inout MultitrackTimeline) -> Void) {
-        var mt = activeMultitrack
+    func mutateMultitrack(actionName: String = "編輯時間軸", _ body: (inout MultitrackTimeline) -> Void) {
+        MultitrackHistoryManager.shared.bindProjectIfNeeded(revision: projectRevision)
+        let before = activeMultitrack
+        MultitrackHistoryManager.shared.recordBeforeMutation(current: before, label: actionName, coalesceWindow: 0)
+        var mt = before
         body(&mt)
         mt.syncActiveSequenceFromTopLevel()
         project.multitrack = mt

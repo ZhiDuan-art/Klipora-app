@@ -14,6 +14,7 @@ swiftc -swift-version 5 -module-cache-path "/tmp/md-v5-module-cache" -parse-as-l
   "$here/src/KliporaStartupViews.swift" \
   "$here/src/Studio.swift" \
   "$here/src/MultitrackModels.swift" \
+  "$here/src/MultitrackHistory.swift" \
   "$here/src/MultitrackViews.swift" \
   "$here/src/TransitionAndMediaEngine.swift" \
   "$here/src/GenerationDockViews.swift" \

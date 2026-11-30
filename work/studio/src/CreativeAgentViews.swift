@@ -66,6 +66,13 @@ enum CreativeExecutionMode: String, CaseIterable, Identifiable {
     }
 }
 
+struct CreativeActivityStep: Identifiable, Equatable {
+    let id = UUID()
+    let text: String
+    var isDone: Bool = false
+    let timestamp = Date()
+}
+
 struct CreativeChatMessage: Identifiable, Equatable {
     enum Role: String {
         case user
@@ -79,6 +86,8 @@ struct CreativeChatMessage: Identifiable, Equatable {
     var deliverables: [String] = []
     var timelineSummary: String? = nil
     var activityNote: String = ""
+    var activitySteps: [CreativeActivityStep] = []
+    var elapsedSeconds: Int = 0
     var isStreaming: Bool = false
     var isError: Bool = false
     var agentName: String? = nil
@@ -454,8 +463,34 @@ final class CreativeAgentManager: ObservableObject {
         switch event {
         case "status", "tool":
             let txt = (obj["text"] as? String) ?? ""
+            guard !txt.isEmpty else { return }
             updateAssistant(id: assistantID) { msg in
                 msg.activityNote = txt
+                for i in msg.activitySteps.indices {
+                    msg.activitySteps[i].isDone = true
+                }
+                if msg.activitySteps.last?.text != txt {
+                    msg.activitySteps.append(CreativeActivityStep(text: txt, isDone: false))
+                    if msg.activitySteps.count > 12 {
+                        msg.activitySteps.removeFirst(msg.activitySteps.count - 12)
+                    }
+                }
+            }
+        case "heartbeat":
+            let elapsed = (obj["elapsed"] as? Int) ?? 0
+            let hint = (obj["hint"] as? String) ?? ""
+            updateAssistant(id: assistantID) { msg in
+                msg.elapsedSeconds = elapsed
+                if !hint.isEmpty {
+                    msg.activityNote = hint
+                    if msg.activitySteps.last?.text != hint {
+                        for i in msg.activitySteps.indices { msg.activitySteps[i].isDone = true }
+                        msg.activitySteps.append(CreativeActivityStep(text: hint, isDone: false))
+                        if msg.activitySteps.count > 12 {
+                            msg.activitySteps.removeFirst(msg.activitySteps.count - 12)
+                        }
+                    }
+                }
             }
         case "delta":
             let chunk = (obj["text"] as? String) ?? ""
@@ -504,6 +539,9 @@ final class CreativeAgentManager: ObservableObject {
             updateAssistant(id: assistantID) { msg in
                 msg.isStreaming = false
                 msg.activityNote = ""
+                for i in msg.activitySteps.indices {
+                    msg.activitySteps[i].isDone = true
+                }
             }
         default:
             break
@@ -572,146 +610,388 @@ final class CreativeAgentManager: ObservableObject {
         }
     }
 
+    private var activeAssemblyTask: Task<Void, Never>? = nil
+
     private func applyCreativeTimelineActions(_ actions: [String: Any], app: Studio) -> String {
+        activeAssemblyTask?.cancel()
+        activeAssemblyTask = nil
+
         let clearExisting = (actions["clearExisting"] as? Bool) ?? false
-        if let aspect = actions["aspect"] as? String, !aspect.isEmpty {
+        let requestedAspect = (actions["aspect"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines)
+
+        let replaceAudioSpecs = (actions["replaceAudioClips"] as? [[String: Any]]) ?? []
+        let videoSpecs = (actions["videoClips"] as? [[String: Any]]) ?? []
+        let audioSpecs = (actions["audioClips"] as? [[String: Any]]) ?? []
+        let subtitleSpecs = (actions["subtitles"] as? [[String: Any]]) ?? []
+
+        let hasOperations = clearExisting || !replaceAudioSpecs.isEmpty || !videoSpecs.isEmpty || !audioSpecs.isEmpty || !subtitleSpecs.isEmpty
+        let shouldSwitch = (actions["switchToEdit"] as? Bool) ?? hasOperations
+        let autoExport = (actions["autoExport"] as? Bool) ?? false
+
+        let existingEnd = clearExisting ? 0.0 : app.currentMultitrackLayout().totalDuration
+        let preserveOffsets = (actions["preserveOffsets"] as? Bool) ?? false
+        let baseOffset = (!clearExisting && !preserveOffsets && existingEnd > 0.05) ? existingEnd : 0.0
+
+        // Pre-register all valid media files into the Media Library immediately
+        var allPaths: [String] = []
+        for s in replaceAudioSpecs {
+            if let p = (s["newPath"] as? String) ?? (s["path"] as? String), FileManager.default.fileExists(atPath: p) {
+                allPaths.append(p)
+            }
+        }
+        for s in videoSpecs {
+            if let p = s["path"] as? String, FileManager.default.fileExists(atPath: p) { allPaths.append(p) }
+        }
+        for s in audioSpecs {
+            if let p = s["path"] as? String, FileManager.default.fileExists(atPath: p) { allPaths.append(p) }
+        }
+        if !allPaths.isEmpty {
+            app.registerMedia(allPaths)
+            if let first = allPaths.first {
+                app.editSelection = first
+            }
+        }
+
+        // Switch immediately to Edit workspace so the user watches Klipora assemble tracks live!
+        if shouldSwitch {
+            withAnimation(.easeInOut(duration: 0.2)) {
+                app.workspace = .edit
+            }
+        }
+
+        // Record ONE clean Undo step before live animated assembly
+        let history = MultitrackHistoryManager.shared
+        let startRevision = app.projectRevision
+        let startSeqID = app.activeSequenceID
+        history.bindProjectIfNeeded(revision: startRevision)
+        history.recordBeforeMutation(current: app.activeMultitrack, label: "AI 自動組裝時間軸", coalesceWindow: 0)
+
+        if let aspect = requestedAspect, !aspect.isEmpty {
             app.project.aspect = aspect
             var out = app.timelineOutput
             out.aspect = aspect
             app.timelineOutput = out
         }
 
-        let videoSpecs = (actions["videoClips"] as? [[String: Any]]) ?? []
-        let audioSpecs = (actions["audioClips"] as? [[String: Any]]) ?? []
-        let subtitleSpecs = (actions["subtitles"] as? [[String: Any]]) ?? []
+        let totalOps = replaceAudioSpecs.count + videoSpecs.count + audioSpecs.count + subtitleSpecs.count
 
-        var registeredPaths: [String] = []
-        var addedVideos = 0
-        var addedAudios = 0
-        var addedSubs = 0
+        let task = Task { @MainActor [weak self] in
+            @MainActor func canContinue() -> Bool {
+                guard !Task.isCancelled else { return false }
+                return app.projectRevision == startRevision && app.activeSequenceID == startSeqID
+            }
+            @MainActor func mutateSuppressed(_ body: (inout MultitrackTimeline) -> Void) {
+                history.suppressRecording = true
+                defer { history.suppressRecording = false }
+                app.mutateMultitrack(body)
+            }
 
-        let existingEnd = clearExisting ? 0.0 : app.currentMultitrackLayout().totalDuration
-        let preserveOffsets = (actions["preserveOffsets"] as? Bool) ?? false
-        let baseOffset = (!clearExisting && !preserveOffsets && existingEnd > 0.05) ? existingEnd : 0.0
-
-        app.mutateMultitrack { mt in
             if clearExisting {
-                mt.videoTracks = [VideoTrack(name: "V1 主軌")]
-                mt.audioTracks = [AudioTrack(name: "A1 旁白/音效")]
-                mt.textTracks = [TextTrack(name: "T1 字幕")]
+                guard canContinue() else { return }
+                history.setPersistentBanner("AI 正在重置並建立全新多軌時間軸…")
+                mutateSuppressed { mt in
+                    mt.videoTracks = [VideoTrack(name: "V1 主軌")]
+                    mt.audioTracks = [AudioTrack(name: "A1 旁白/音效")]
+                    mt.textTracks = [TextTrack(name: "T1 字幕")]
+                    mt.shapeTracks = []
+                }
+                try? await Task.sleep(nanoseconds: 140_000_000)
             }
 
-            if !videoSpecs.isEmpty {
-                for spec in videoSpecs {
-                    guard let path = spec["path"] as? String,
-                          FileManager.default.fileExists(atPath: path) else { continue }
-                    let trackIndex = max(0, (spec["trackIndex"] as? Int) ?? 0)
-                    while mt.videoTracks.count <= trackIndex {
-                        mt.videoTracks.append(VideoTrack(name: "V\(mt.videoTracks.count + 1)"))
+            var stepIdx = 0
+
+            // 1. In-place audio replacements (preserves track layout & timing!)
+            for spec in replaceAudioSpecs {
+                guard canContinue() else { return }
+                guard let newPath = (spec["newPath"] as? String) ?? (spec["path"] as? String),
+                      FileManager.default.fileExists(atPath: newPath) else { continue }
+                stepIdx += 1
+                let fname = URL(fileURLWithPath: newPath).lastPathComponent
+                history.setPersistentBanner("AI 正在替換配音 \(stepIdx)/\(max(1, totalOps)) · \(fname)")
+                let targetTrack = spec["trackIndex"] as? Int
+                let targetClipIdx = spec["clipIndex"] as? Int
+                let oldPath = spec["oldPath"] as? String
+                let matchFilename = spec["matchFilename"] as? String
+                withAnimation(.easeOut(duration: 0.16)) {
+                    mutateSuppressed { mt in
+                        if let tIdx = targetTrack, let cIdx = targetClipIdx,
+                           mt.audioTracks.indices.contains(tIdx),
+                           mt.audioTracks[tIdx].clips.indices.contains(cIdx) {
+                            mt.audioTracks[tIdx].clips[cIdx].path = newPath
+                        } else if let old = oldPath {
+                            for tIdx in mt.audioTracks.indices {
+                                for cIdx in mt.audioTracks[tIdx].clips.indices {
+                                    if mt.audioTracks[tIdx].clips[cIdx].path == old {
+                                        mt.audioTracks[tIdx].clips[cIdx].path = newPath
+                                    }
+                                }
+                            }
+                        } else if let mf = matchFilename {
+                            for tIdx in mt.audioTracks.indices {
+                                for cIdx in mt.audioTracks[tIdx].clips.indices {
+                                    if URL(fileURLWithPath: mt.audioTracks[tIdx].clips[cIdx].path).lastPathComponent == mf {
+                                        mt.audioTracks[tIdx].clips[cIdx].path = newPath
+                                    }
+                                }
+                            }
+                        }
                     }
-                    let startAt = baseOffset + max(0, (spec["start"] as? Double) ?? 0)
-                    var clip = VideoClip(path: path, timelineStart: MultitrackLayout.roundTime(startAt))
-                    if let trimStart = spec["trimStart"] as? Double, trimStart > 0 {
-                        clip.start = TimelineLayout.formatTrimSeconds(trimStart)
-                    }
-                    if let trimEnd = spec["trimEnd"] as? Double, trimEnd > 0 {
-                        clip.end = TimelineLayout.formatTrimSeconds(trimEnd)
-                    } else if let dur = spec["duration"] as? Double, dur > 0 {
-                        let baseStart = (spec["trimStart"] as? Double) ?? 0
-                        clip.end = TimelineLayout.formatTrimSeconds(baseStart + dur)
-                    }
-                    if let vol = spec["volume"] as? Double {
-                        clip.volume = max(0, min(2.0, vol))
-                    }
-                    if let spd = spec["speed"] as? Double, spd >= 0.25, spd <= 4.0 {
-                        clip.speed = spd
-                    }
-                    if let filter = spec["filterPreset"] as? String, !filter.isEmpty {
-                        clip.filterPreset = filter
-                    }
-                    mt.videoTracks[trackIndex].clips.append(clip)
-                    registeredPaths.append(path)
-                    addedVideos += 1
                 }
+                try? await Task.sleep(nanoseconds: 140_000_000)
             }
 
-            if !audioSpecs.isEmpty {
-                for spec in audioSpecs {
-                    guard let path = spec["path"] as? String,
-                          FileManager.default.fileExists(atPath: path) else { continue }
-                    let trackIndex = max(0, (spec["trackIndex"] as? Int) ?? 0)
-                    while mt.audioTracks.count <= trackIndex {
-                        mt.audioTracks.append(AudioTrack(name: "A\(mt.audioTracks.count + 1)"))
+            // 2. Video clips
+            for spec in videoSpecs {
+                guard canContinue() else { return }
+                guard let path = spec["path"] as? String,
+                      FileManager.default.fileExists(atPath: path) else { continue }
+                stepIdx += 1
+                let fname = URL(fileURLWithPath: path).lastPathComponent
+                history.setPersistentBanner("AI 正在放入影像 \(stepIdx)/\(max(1, totalOps)) · \(fname)")
+                withAnimation(.easeOut(duration: 0.16)) {
+                    mutateSuppressed { mt in
+                        let trackIndex = max(0, (spec["trackIndex"] as? Int) ?? 0)
+                        while mt.videoTracks.count <= trackIndex {
+                            mt.videoTracks.append(VideoTrack(name: "V\(mt.videoTracks.count + 1)"))
+                        }
+                        let startAt = baseOffset + max(0, (spec["start"] as? Double) ?? 0)
+                        var clip = VideoClip(path: path, timelineStart: MultitrackLayout.roundTime(startAt))
+                        if let trimStart = spec["trimStart"] as? Double, trimStart > 0 {
+                            clip.start = TimelineLayout.formatTrimSeconds(trimStart)
+                        }
+                        if let trimEnd = spec["trimEnd"] as? Double, trimEnd > 0 {
+                            clip.end = TimelineLayout.formatTrimSeconds(trimEnd)
+                        } else if let dur = spec["duration"] as? Double, dur > 0 {
+                            let baseStart = (spec["trimStart"] as? Double) ?? 0
+                            clip.end = TimelineLayout.formatTrimSeconds(baseStart + dur)
+                        }
+                        if let vol = spec["volume"] as? Double {
+                            clip.volume = max(0, min(2.0, vol))
+                        }
+                        if let spd = spec["speed"] as? Double, spd >= 0.25, spd <= 4.0 {
+                            clip.speed = spd
+                        }
+                        if let filter = spec["filterPreset"] as? String, !filter.isEmpty {
+                            clip.filterPreset = filter
+                        }
+                        mt.videoTracks[trackIndex].clips.append(clip)
                     }
-                    let startAt = baseOffset + max(0, (spec["start"] as? Double) ?? 0)
-                    let srcStart = max(0, (spec["sourceStart"] as? Double) ?? 0)
-                    let srcEnd = spec["sourceEnd"] as? Double
-                    let vol = max(0, min(2.0, (spec["volume"] as? Double) ?? 1.0))
-                    let fadeIn = max(0, (spec["fadeIn"] as? Double) ?? 0)
-                    let fadeOut = max(0, (spec["fadeOut"] as? Double) ?? 0)
-                    let clip = AudioClip(
-                        path: path,
-                        timelineStart: MultitrackLayout.roundTime(startAt),
-                        sourceStart: srcStart,
-                        sourceEnd: srcEnd,
-                        volume: vol,
-                        fadeIn: fadeIn,
-                        fadeOut: fadeOut
-                    )
-                    mt.audioTracks[trackIndex].clips.append(clip)
-                    registeredPaths.append(path)
-                    addedAudios += 1
                 }
+                try? await Task.sleep(nanoseconds: 130_000_000)
             }
 
-            if !subtitleSpecs.isEmpty {
-                if mt.textTracks.isEmpty {
-                    mt.textTracks.append(TextTrack(name: "T1 字幕"))
+            // 3. Audio clips
+            for spec in audioSpecs {
+                guard canContinue() else { return }
+                guard let path = spec["path"] as? String,
+                      FileManager.default.fileExists(atPath: path) else { continue }
+                stepIdx += 1
+                let fname = URL(fileURLWithPath: path).lastPathComponent
+                history.setPersistentBanner("AI 正在放入音訊 \(stepIdx)/\(max(1, totalOps)) · \(fname)")
+                withAnimation(.easeOut(duration: 0.16)) {
+                    mutateSuppressed { mt in
+                        let trackIndex = max(0, (spec["trackIndex"] as? Int) ?? 0)
+                        while mt.audioTracks.count <= trackIndex {
+                            mt.audioTracks.append(AudioTrack(name: "A\(mt.audioTracks.count + 1)"))
+                        }
+                        let startAt = baseOffset + max(0, (spec["start"] as? Double) ?? 0)
+                        let srcStart = max(0, (spec["sourceStart"] as? Double) ?? 0)
+                        let srcEnd = spec["sourceEnd"] as? Double
+                        let vol = max(0, min(2.0, (spec["volume"] as? Double) ?? 1.0))
+                        let fadeIn = max(0, (spec["fadeIn"] as? Double) ?? 0)
+                        let fadeOut = max(0, (spec["fadeOut"] as? Double) ?? 0)
+                        let clip = AudioClip(
+                            path: path,
+                            timelineStart: MultitrackLayout.roundTime(startAt),
+                            sourceStart: srcStart,
+                            sourceEnd: srcEnd,
+                            volume: vol,
+                            fadeIn: fadeIn,
+                            fadeOut: fadeOut
+                        )
+                        mt.audioTracks[trackIndex].clips.append(clip)
+                    }
                 }
-                for spec in subtitleSpecs {
-                    guard let text = spec["text"] as? String,
-                          !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { continue }
-                    let startAt = baseOffset + max(0, (spec["start"] as? Double) ?? 0)
-                    let dur = max(0.3, (spec["duration"] as? Double) ?? 3.0)
-                    let fontSize = max(16, min(120, (spec["fontSize"] as? Double) ?? 44))
-                    let posY = max(0.08, min(0.95, (spec["posY"] as? Double) ?? 0.86))
-                    let sub = TextClip(
-                        text: text,
-                        timelineStart: MultitrackLayout.roundTime(startAt),
-                        duration: MultitrackLayout.roundTime(dur),
-                        fontSize: fontSize,
-                        posY: posY
-                    )
-                    mt.textTracks[0].clips.append(sub)
-                    addedSubs += 1
+                try? await Task.sleep(nanoseconds: 120_000_000)
+            }
+
+            // 4. Subtitles
+            for spec in subtitleSpecs {
+                guard canContinue() else { return }
+                guard let text = spec["text"] as? String,
+                      !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { continue }
+                stepIdx += 1
+                history.setPersistentBanner("AI 正在排入字幕 \(stepIdx)/\(max(1, totalOps)) · \(text.prefix(14))")
+                withAnimation(.easeOut(duration: 0.14)) {
+                    mutateSuppressed { mt in
+                        if mt.textTracks.isEmpty {
+                            mt.textTracks.append(TextTrack(name: "T1 字幕"))
+                        }
+                        let startAt = baseOffset + max(0, (spec["start"] as? Double) ?? 0)
+                        let dur = max(0.3, (spec["duration"] as? Double) ?? 3.0)
+                        let fontSize = max(16, min(120, (spec["fontSize"] as? Double) ?? 44))
+                        let posY = max(0.08, min(0.95, (spec["posY"] as? Double) ?? 0.86))
+                        let sub = TextClip(
+                            text: text,
+                            timelineStart: MultitrackLayout.roundTime(startAt),
+                            duration: MultitrackLayout.roundTime(dur),
+                            fontSize: fontSize,
+                            posY: posY
+                        )
+                        mt.textTracks[0].clips.append(sub)
+                    }
                 }
+                try? await Task.sleep(nanoseconds: 90_000_000)
+            }
+
+            guard canContinue() else { return }
+            await app.loadMultitrackDurations(forceRetry: true)
+            history.showToast("✅ AI 自動剪輯完成（按 ⌘Z 可一鍵還原）", duration: 3.5)
+            self?.activeAssemblyTask = nil
+
+            if autoExport {
+                try? await Task.sleep(nanoseconds: 500_000_000)
+                if canContinue() { app.export() }
             }
         }
-
-        if !registeredPaths.isEmpty {
-            app.registerMedia(registeredPaths)
-            if let first = registeredPaths.first {
-                app.editSelection = first
-            }
-        }
-        Task { await app.loadMultitrackDurations(forceRetry: true) }
-
-        if (actions["switchToEdit"] as? Bool) == true {
-            withAnimation(.easeInOut(duration: 0.18)) {
-                app.workspace = .edit
-            }
-        }
-        if (actions["autoExport"] as? Bool) == true {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
-                app.export()
-            }
+        activeAssemblyTask = task
+        history.onCancelLiveAssembly = { [weak self] in
+            self?.activeAssemblyTask?.cancel()
+            self?.activeAssemblyTask = nil
         }
 
         var parts: [String] = []
-        if addedVideos > 0 { parts.append("\(addedVideos) 段影像") }
-        if addedAudios > 0 { parts.append("\(addedAudios) 段音訊") }
-        if addedSubs > 0 { parts.append("\(addedSubs) 條字幕") }
-        return parts.isEmpty ? "已更新剪輯時間軸設定" : "已直接寫入剪輯時間軸（\(parts.joined(separator: " · "))）"
+        if !replaceAudioSpecs.isEmpty { parts.append("替換 \(replaceAudioSpecs.count) 段配音") }
+        if !videoSpecs.isEmpty { parts.append("\(videoSpecs.count) 段影像") }
+        if !audioSpecs.isEmpty { parts.append("\(audioSpecs.count) 段音訊") }
+        if !subtitleSpecs.isEmpty { parts.append("\(subtitleSpecs.count) 條字幕") }
+        return parts.isEmpty ? "已更新剪輯時間軸設定" : "已即時同步至剪輯時間軸（\(parts.joined(separator: " · "))）"
+    }
+}
+
+// MARK: - IME-Aware Placeholder TextEditor (Zero CJK Marked-Text Overlap)
+
+private final class IMEPlaceholderNSTextView: NSTextView {
+    var placeholderText: String = "" {
+        didSet { needsDisplay = true }
+    }
+    var onCommandReturn: (() -> Void)? = nil
+
+    override func setMarkedText(_ string: Any, selectedRange: NSRange, replacementRange: NSRange) {
+        super.setMarkedText(string, selectedRange: selectedRange, replacementRange: replacementRange)
+        needsDisplay = true
+    }
+
+    override func unmarkText() {
+        super.unmarkText()
+        needsDisplay = true
+    }
+
+    override func insertText(_ string: Any, replacementRange: NSRange) {
+        super.insertText(string, replacementRange: replacementRange)
+        needsDisplay = true
+    }
+
+    override func didChangeText() {
+        super.didChangeText()
+        needsDisplay = true
+    }
+
+    override func keyDown(with event: NSEvent) {
+        let mods = event.modifierFlags.intersection(.deviceIndependentFlagsMask)
+        if mods.contains(.command) && (event.keyCode == 36 || event.keyCode == 76) {
+            if hasMarkedText() {
+                unmarkText()
+                didChangeText()
+            }
+            onCommandReturn?()
+            return
+        }
+        super.keyDown(with: event)
+    }
+
+    override func draw(_ dirtyRect: NSRect) {
+        super.draw(dirtyRect)
+        if string.isEmpty && !hasMarkedText() && !placeholderText.isEmpty {
+            let pad = textContainer?.lineFragmentPadding ?? 5
+            let inset = textContainerInset
+            let rect = NSRect(
+                x: inset.width + pad,
+                y: inset.height,
+                width: max(0, bounds.width - (inset.width + pad) * 2),
+                height: max(0, bounds.height - inset.height * 2)
+            )
+            let attrs: [NSAttributedString.Key: Any] = [
+                .font: font ?? NSFont.systemFont(ofSize: 14),
+                .foregroundColor: NSColor.white.withAlphaComponent(0.38)
+            ]
+            (placeholderText as NSString).draw(in: rect, withAttributes: attrs)
+        }
+    }
+}
+
+private struct IMEAwarePlaceholderTextEditor: NSViewRepresentable {
+    @Binding var text: String
+    let placeholder: String
+    var onCommandReturn: (() -> Void)? = nil
+
+    func makeCoordinator() -> Coordinator {
+        Coordinator(self)
+    }
+
+    func makeNSView(context: Context) -> NSScrollView {
+        let scrollView = NSScrollView()
+        scrollView.hasVerticalScroller = true
+        scrollView.autohidesScrollers = true
+        scrollView.borderType = .noBorder
+        scrollView.drawsBackground = false
+
+        let textView = IMEPlaceholderNSTextView()
+        textView.delegate = context.coordinator
+        textView.font = NSFont.systemFont(ofSize: 14)
+        textView.textColor = NSColor.white.withAlphaComponent(0.94)
+        textView.insertionPointColor = NSColor.white
+        textView.drawsBackground = false
+        textView.isRichText = false
+        textView.allowsUndo = true
+        textView.isAutomaticQuoteSubstitutionEnabled = false
+        textView.isAutomaticDashSubstitutionEnabled = false
+        textView.isVerticallyResizable = true
+        textView.isHorizontallyResizable = false
+        textView.autoresizingMask = [.width]
+        textView.textContainerInset = NSSize(width: 2, height: 6)
+        textView.textContainer?.widthTracksTextView = true
+        textView.placeholderText = placeholder
+        textView.onCommandReturn = onCommandReturn
+        textView.string = text
+
+        scrollView.documentView = textView
+        return scrollView
+    }
+
+    func updateNSView(_ nsView: NSScrollView, context: Context) {
+        guard let textView = nsView.documentView as? IMEPlaceholderNSTextView else { return }
+        context.coordinator.parent = self
+        textView.placeholderText = placeholder
+        textView.onCommandReturn = onCommandReturn
+        // Never clobber active CJK IME marked text composition
+        if !textView.hasMarkedText() && textView.string != text {
+            textView.string = text
+            textView.needsDisplay = true
+        }
+    }
+
+    final class Coordinator: NSObject, NSTextViewDelegate {
+        var parent: IMEAwarePlaceholderTextEditor
+        init(_ parent: IMEAwarePlaceholderTextEditor) { self.parent = parent }
+
+        func textDidChange(_ notification: Notification) {
+            guard let tv = notification.object as? NSTextView else { return }
+            if !tv.hasMarkedText() {
+                parent.text = tv.string
+            }
+            tv.needsDisplay = true
+        }
     }
 }
 
@@ -1014,11 +1294,48 @@ struct CreativeAgentWorkspaceView: View {
                                     .font(.system(size: 11))
                                     .foregroundStyle(StudioTheme.neutralAccent)
                                     .lineLimit(1)
+                                if msg.elapsedSeconds > 0 {
+                                    Text("· \(msg.elapsedSeconds)s")
+                                        .font(.system(size: 10.5, design: .monospaced))
+                                        .foregroundStyle(StudioTheme.textMuted)
+                                }
                             }
                             .padding(.horizontal, 8)
                             .padding(.vertical, 2)
                             .background(StudioTheme.neutralAccent.opacity(0.12), in: Capsule())
                         }
+                    }
+
+                    if !msg.activitySteps.isEmpty {
+                        VStack(alignment: .leading, spacing: 4) {
+                            ForEach(msg.activitySteps.suffix(5)) { step in
+                                HStack(spacing: 6) {
+                                    if step.isDone || !msg.isStreaming {
+                                        Image(systemName: "checkmark.circle.fill")
+                                            .font(.system(size: 10.5))
+                                            .foregroundStyle(StudioTheme.success)
+                                    } else {
+                                        ProgressView()
+                                            .controlSize(.mini)
+                                            .scaleEffect(0.75)
+                                            .frame(width: 11, height: 11)
+                                    }
+                                    Text(step.text)
+                                        .font(.system(size: 11.5))
+                                        .foregroundStyle(step.isDone ? StudioTheme.textMuted : StudioTheme.textPrimary)
+                                        .lineLimit(1)
+                                        .truncationMode(.tail)
+                                }
+                            }
+                        }
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 7)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(Color.white.opacity(0.035), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                                .strokeBorder(Color.white.opacity(0.07), lineWidth: 1)
+                        )
                     }
 
                     if !msg.text.isEmpty {
@@ -1142,55 +1459,54 @@ struct CreativeAgentWorkspaceView: View {
 
     // MARK: Composer Card (Matches Reference Layout)
 
-    private var composerCard: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            if !manager.attachments.isEmpty {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 6) {
-                        ForEach(manager.attachments) { item in
-                            HStack(spacing: 5) {
-                                Image(systemName: item.iconName)
-                                    .font(.system(size: 10.5))
-                                    .foregroundStyle(StudioTheme.neutralAccent)
-                                Text(item.filename)
+    @ViewBuilder
+    private var attachmentsStrip: some View {
+        if !manager.attachments.isEmpty {
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 6) {
+                    ForEach(manager.attachments) { item in
+                        HStack(spacing: 5) {
+                            Image(systemName: item.iconName)
+                                .font(.system(size: 10.5))
+                                .foregroundStyle(StudioTheme.neutralAccent)
+                            Text(item.filename)
+                                .font(.system(size: 11))
+                                .foregroundStyle(StudioTheme.textPrimary)
+                                .lineLimit(1)
+                                .truncationMode(.middle)
+                                .frame(maxWidth: 160, alignment: .leading)
+                            Button {
+                                manager.removeAttachment(item)
+                            } label: {
+                                Image(systemName: "xmark.circle.fill")
                                     .font(.system(size: 11))
-                                    .foregroundStyle(StudioTheme.textPrimary)
-                                    .lineLimit(1)
-                                    .truncationMode(.middle)
-                                    .frame(maxWidth: 160, alignment: .leading)
-                                Button {
-                                    manager.removeAttachment(item)
-                                } label: {
-                                    Image(systemName: "xmark.circle.fill")
-                                        .font(.system(size: 11))
-                                        .foregroundStyle(StudioTheme.textMuted)
-                                }
-                                .buttonStyle(.plain)
+                                    .foregroundStyle(StudioTheme.textMuted)
                             }
-                            .padding(.horizontal, 9)
-                            .padding(.vertical, 5)
-                            .background(Color.white.opacity(0.08), in: Capsule())
+                            .buttonStyle(.plain)
                         }
+                        .padding(.horizontal, 9)
+                        .padding(.vertical, 5)
+                        .background(Color.white.opacity(0.08), in: Capsule())
                     }
                 }
             }
+        }
+    }
 
-            ZStack(alignment: .topLeading) {
-                if manager.draftText.isEmpty {
-                    Text("輸入你想創作的內容，或拖放圖片、影片、文件進來（⌘ + Return 送出）")
-                        .font(.system(size: 14))
-                        .foregroundStyle(StudioTheme.textMuted)
-                        .padding(.top, 7)
-                        .padding(.leading, 5)
-                        .allowsHitTesting(false)
+    private var composerCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            attachmentsStrip
+
+            IMEAwarePlaceholderTextEditor(
+                text: $manager.draftText,
+                placeholder: "輸入你想創作的內容，或拖放圖片、影片、文件進來（⌘ + Return 送出）",
+                onCommandReturn: {
+                    if !manager.isRunning && (!manager.draftText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || !manager.attachments.isEmpty) {
+                        manager.sendCurrentMessage(app: app)
+                    }
                 }
-                TextEditor(text: $manager.draftText)
-                    .font(.system(size: 14))
-                    .foregroundStyle(StudioTheme.textPrimary)
-                    .scrollContentBackground(.hidden)
-                    .frame(minHeight: 54, maxHeight: 150)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
+            )
+            .frame(minHeight: 54, maxHeight: 150)
 
             HStack(spacing: 10) {
                 // "+" Attachment Button

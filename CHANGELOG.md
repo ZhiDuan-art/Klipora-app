@@ -10,6 +10,10 @@
   - 自動解析 `SKILL.md` YAML frontmatter（名稱、描述、版本、相容性），支援於介面中啟用／停用、重新掃描，以及從資料夾或 ZIP 匯入自訂 Skill；原生橋接 `papercraft` 3D 紙雕場景與語音驅動分鏡流程。
 - **AI Agent 直接操作多軌時間軸與自動回流剪輯（`project_snapshot.json` + `timeline_actions.json`）**：
   - Agent 可即時讀取目前專案的軌道快照，並透過 `timeline_actions.json` 直接將生成的影片、紙雕場景、旁白音軌、配樂與字幕批次寫入 Klipora 多軌時間軸（預設採安全非破壞性 `append` 策略，完整保留使用者既有剪輯）。
+- **編輯器與創作工作台體驗升級（`v1.2.0` 體驗更新 · 經 Codex CLI 審查與實機驗證）**：
+  - **即時視覺化 AI 自動組軌**：即時監聽 `timeline_actions.json`（含 `replaceAudioClips` 原位替換配音），自動切至剪輯頁、素材同步入庫並逐段動畫組裝軌道，合併為單一 Undo 步驟。
+  - **步驟記錄器（60 步 Undo/Redo）與完整快捷鍵**：時間軸工具列加入 `↩` / `↪` / `步驟` 歷史記錄彈窗；支援 `⌘Z` / `⇧⌘Z` / `⌘C` / `⌘X` / `⌘V` / `⌘D` / `⌘A` / `⌘B` / `⌘1`–`⌘3` / `Esc`（含文字輸入框焦點保護），並將刪除預設改為「保留空位、不自動移動後方素材」（`自動接合` 預設關閉）。
+  - **創作畫面即時工具進度與中文 IME 輸入修復**：即時顯示工具執行步驟與耗時心跳（自動辨識 BreezyVoice / Colab / Papercraft / FFmpeg）；改用原生 `NSTextView` 偵測中文組字狀態，輸入注音／漢字當下立刻隱藏提示文字不再重疊，並支援原生草稿 Undo 與組字中 `⌘+Return` 提交。
 - **App 內全模型下載健檢與修復（`v1.2.0` 熱修）**：
   - **BreezyVoice 台灣國語**：改用 `uv` 建立 CPython 3.11 隔離環境、自動重建舊版 Python 3.9 壞環境、`WeTextProcessing`（`pynini`）改為 Apple Silicon 容錯安裝，並於語音工作室下載條即時顯示階段與內嵌錯誤原因。
   - **新手引導大檔下載**：修復 `Krea-2 Turbo BF16` 3 個 404 HuggingFace 連結（移除多餘 `split_files/` 並更新精確容量）；改為 `/usr/bin/curl -fSL -C -` 搭配 `.part` 暫存檔，支援斷點續傳、每 0.5 秒更新真實 `GB / %` 進度、即時取消與自動帶入 `HF_TOKEN`。

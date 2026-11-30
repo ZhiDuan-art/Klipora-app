@@ -140,7 +140,7 @@ enum MultitrackInspectorTab: String, CaseIterable, Identifiable {
     @Published var activeTextTrackID: UUID? = nil
     @Published var activeShapeTrackID: UUID? = nil
     @Published var librarySearchQuery: String = ""
-    @Published var rippleDelete: Bool = true
+    @Published var rippleDelete: Bool = false
     @Published var snapThresholdPx: CGFloat = 10
     @Published var activeSnapGuideTime: Double? = nil
     @Published var dragPreviewHint: String? = nil
@@ -2440,6 +2440,7 @@ struct MultitrackTimelineDockView: View {
     @ObservedObject var app: Studio
     @ObservedObject var state: MultitrackEditState
     @ObservedObject var playback: MultitrackPlaybackController
+    @ObservedObject private var history = MultitrackHistoryManager.shared
 
     private let headerWidth: CGFloat = 152
     private let rulerHeight: CGFloat = 22
@@ -2816,6 +2817,45 @@ struct MultitrackTimelineDockView: View {
 
     private var toolbar: some View {
         HStack(spacing: 5) {
+            Button {
+                history.undo(app: app, state: state, playback: playback)
+            } label: {
+                Image(systemName: "arrow.uturn.backward")
+            }
+            .controlSize(.small)
+            .disabled(app.busy || !history.canUndo)
+            .help("還原上一步（⌘Z）")
+
+            Button {
+                history.redo(app: app, state: state, playback: playback)
+            } label: {
+                Image(systemName: "arrow.uturn.forward")
+            }
+            .controlSize(.small)
+            .disabled(app.busy || !history.canRedo)
+            .help("重做下一步（⇧⌘Z）")
+
+            Button {
+                history.showHistoryPopover.toggle()
+            } label: {
+                HStack(spacing: 3) {
+                    Image(systemName: "clock.arrow.circlepath")
+                    Text("步驟")
+                    if !history.undoStack.isEmpty {
+                        Text("\(history.undoStack.count)")
+                            .font(.caption2.monospacedDigit())
+                            .foregroundStyle(.secondary)
+                    }
+                }
+            }
+            .controlSize(.small)
+            .popover(isPresented: $history.showHistoryPopover, arrowEdge: .top) {
+                MultitrackHistoryPopoverView(history: history, app: app, state: state, playback: playback)
+            }
+            .help("開啟步驟記錄器（可跳回任意歷史步驟）")
+
+            Divider().frame(height: 14)
+
             Button { splitSelectedAtPlayhead() } label: {
                 Label("分割", systemImage: "scissors")
             }
@@ -2901,7 +2941,20 @@ struct MultitrackTimelineDockView: View {
             .controlSize(.small)
             .disabled(app.busy)
 
-            if let hint = state.dragPreviewHint {
+            if let liveToast = history.liveEditToast, !liveToast.isEmpty {
+                HStack(spacing: 5) {
+                    Image(systemName: "sparkles")
+                        .font(.system(size: 10))
+                    Text(liveToast)
+                        .font(.caption2.weight(.semibold))
+                        .lineLimit(1)
+                }
+                .foregroundStyle(canvas)
+                .padding(.horizontal, 8)
+                .padding(.vertical, 3)
+                .background(mtCyanAccent, in: Capsule())
+                .transition(.opacity)
+            } else if let hint = state.dragPreviewHint {
                 Text(hint)
                     .font(.caption2.monospacedDigit().weight(.medium))
                     .foregroundStyle(canvas)

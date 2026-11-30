@@ -14,6 +14,7 @@ import re
 import shutil
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -33,9 +34,15 @@ MEDIA_EXT = IMAGE_EXT | VIDEO_EXT | AUDIO_EXT
 DOC_EXT = {".pdf", ".docx", ".doc", ".xlsx", ".xls", ".csv", ".tsv", ".txt", ".md", ".markdown", ".json", ".yaml", ".yml", ".rtf"}
 
 
+_emit_lock = threading.Lock()
+
+
 def emit(event: str, **payload):
     obj = {"event": event, **payload}
-    print(json.dumps(obj, ensure_ascii=False), flush=True)
+    line = json.dumps(obj, ensure_ascii=False) + "\n"
+    with _emit_lock:
+        sys.stdout.write(line)
+        sys.stdout.flush()
 
 
 def extract_preview(path: Path, max_chars: int = 12000) -> str:
@@ -100,17 +107,23 @@ python3 "{h3run_py}" run /path/to/manifest.json --gpu {colab_gpu} --stop-after
 - **Audio AI utilities** (ASR / stem / SFX): `python3 "{audio_py}" --help`
 
 ## 4. Direct Multitrack Timeline Control (`timeline_actions.json`)
-You can **directly edit Klipora's live multitrack editing timeline** (add/arrange video & image clips, trim, set audio tracks/volume/fades, add native editable subtitles, set aspect ratio, and even switch to the Edit workspace or trigger MP4 export)!
+You can **directly edit Klipora's live multitrack editing timeline** (add/arrange video & image clips, replace audio tracks in-place, trim, set audio tracks/volume/fades, add native editable subtitles, set aspect ratio, and switch to the Edit workspace so the user watches Klipora assemble the timeline live)!
+- **IMPORTANT**: Do NOT merely save a standalone `.studio.json` file on disk and stop. ALWAYS write `{session_dir / "timeline_actions.json"}` (with `"switchToEdit": true`) so Klipora visually imports the media and animates every track right in the Edit workspace!
 - Read the current timeline & media library state from: `{session_dir / "project_snapshot.json"}`
 - To modify or build the timeline, write a JSON file to:
 
     {session_dir / "timeline_actions.json"}
 
-Schema example:
+Schema example (supports adding clips/audio/subtitles AND in-place audio replacement via `replaceAudioClips`):
 ```json
 {{
-  "clearExisting": true,
+  "clearExisting": false,
+  "preserveOffsets": true,
   "aspect": "16:9",
+  "replaceAudioClips": [
+    {{"trackIndex": 0, "clipIndex": 0, "newPath": "/abs/path/new_voice_01.wav"}},
+    {{"oldPath": "/abs/path/old_voice_02.wav", "newPath": "/abs/path/new_voice_02.wav"}}
+  ],
   "videoClips": [
     {{"path": "/abs/path/01.mp4", "start": 0.0, "trimStart": 0.0, "trimEnd": 4.0, "trackIndex": 0, "volume": 1.0, "speed": 1.0}},
     {{"path": "/abs/path/02.png", "start": 4.0, "duration": 3.5, "trackIndex": 0}}
@@ -126,7 +139,7 @@ Schema example:
   "autoExport": false
 }}
 ```
-Klipora will immediately apply `timeline_actions.json` to the live multitrack editor when your turn completes!
+Klipora watches `{session_dir / "timeline_actions.json"}` in real time and immediately switches to the Edit workspace to visually assemble each clip & audio track!
 
 ## 5. Video Assembly & FFmpeg
 - `ffmpeg` and `ffprobe` are available on PATH (`/opt/homebrew/bin` or bundled runtime).
@@ -301,6 +314,20 @@ def build_agent_cmd(agent: str, agent_bin: str, instruction: str, session_dir: P
     return [agent_bin, "-p", instruction]
 
 
+def _format_tool_label(name: str, args_obj: object = None) -> str:
+    short_name = name.split(":")[-1].strip() if name else "tool"
+    detail = ""
+    if isinstance(args_obj, dict):
+        for k in ("toolSummary", "command", "CommandLine", "path", "Path", "file_path", "query"):
+            val = args_obj.get(k)
+            if isinstance(val, str) and val.strip():
+                detail = val.strip().splitlines()[0][:64]
+                break
+    if detail:
+        return f"執行工具：{short_name} · {detail}"
+    return f"執行工具：{short_name}"
+
+
 def parse_stream_line(agent: str, raw_line: str) -> tuple[str | None, str | None]:
     """Return (assistant_text_chunk, tool_status_label)."""
     line = raw_line.strip()
@@ -330,18 +357,29 @@ def parse_stream_line(agent: str, raw_line: str) -> tuple[str | None, str | None
                 t = str(part.get("text") or "")
                 if t:
                     parts.append(t)
-            elif ptype == "tool_use":
-                name = str(part.get("name") or "tool")
-                tool_label = f"呼叫工具：{name}"
+            elif ptype in {"tool_use", "tool_call", "function_call"}:
+                name = str(part.get("name") or part.get("tool_name") or "tool")
+                tool_label = _format_tool_label(name, part.get("input") or part.get("args"))
+            elif ptype == "thinking":
+                tool_label = tool_label or "思考與規劃中…"
         return ("".join(parts) if parts else None), tool_label
 
     if ev_type == "result":
         res = str(obj.get("result") or "").strip()
         return (res if res else None), None
 
-    if ev_type in {"tool_use", "tool_result"}:
+    if ev_type in {"tool_use", "tool_call", "function_call"}:
         name = str(obj.get("tool_name") or obj.get("tool") or obj.get("name") or "")
-        return None, (f"執行工具：{name}" if name else "執行工具中…")
+        return None, _format_tool_label(name, obj.get("input") or obj.get("args") or obj)
+
+    if ev_type == "tool_result":
+        name = str(obj.get("tool_name") or obj.get("tool") or obj.get("name") or "")
+        return None, (f"工具完成：{name}" if name else "工具步驟完成，整理結果中…")
+
+    if ev_type == "content_block_start":
+        cb = obj.get("content_block") or {}
+        if isinstance(cb, dict) and cb.get("type") == "tool_use":
+            return None, _format_tool_label(str(cb.get("name") or "tool"), cb.get("input"))
 
     # Codex CLI --json format
     if ev_type in {"item.completed", "item.started"}:
@@ -433,6 +471,61 @@ def main() -> int:
     last_result_text = ""
     accumulated_chunks: list[str] = []
     raw_tail: list[str] = []
+    applied_actions_mtime = before_actions_mtime
+    stop_watcher = threading.Event()
+    started_monotonic = time.monotonic()
+
+    def _detect_active_subtool() -> str:
+        try:
+            out = subprocess.check_output(
+                ["ps", "-eo", "ppid,comm,args"],
+                text=True,
+                stderr=subprocess.DEVNULL,
+                timeout=1.5,
+            )
+            for ln in out.splitlines():
+                low = ln.lower()
+                if "breezyvoice" in low:
+                    return "本機 BreezyVoice 台灣國語語音合成運算中"
+                if "qwen_voicedesign" in low or "mlx_audio" in low:
+                    return "本機 Qwen3-TTS VoiceDesign 語音運算中"
+                if "h3run.py" in low or "colab" in low:
+                    return "Google Colab 雲端 GPU 運算中"
+                if "papercraft" in low or "playwright" in low:
+                    return "Papercraft 3D 紙雕場景渲染中"
+                if "hyperframes" in low:
+                    return "HyperFrames 動態視覺渲染中"
+                if "ffmpeg" in low:
+                    return "FFmpeg 影音處理與轉碼中"
+                if "worker.py" in low:
+                    return "Klipora 本機影像生成引擎執行中"
+        except Exception:
+            pass
+        return ""
+
+    def _watcher_loop():
+        nonlocal applied_actions_mtime
+        while not stop_watcher.wait(2.0):
+            elapsed = int(time.monotonic() - started_monotonic)
+            # Live-apply timeline_actions.json as soon as the agent writes it mid-turn
+            if actions_path.is_file():
+                try:
+                    cur_mtime = actions_path.stat().st_mtime_ns
+                    if cur_mtime != applied_actions_mtime:
+                        actions_obj = json.loads(actions_path.read_text(encoding="utf-8"))
+                        if isinstance(actions_obj, dict):
+                            applied_actions_mtime = cur_mtime
+                            emit("tool", text="偵測到剪輯指令，正在即時同步至剪輯時間軸…")
+                            emit("timeline_actions", actions=actions_obj)
+                except Exception:
+                    pass
+            # Emit live heartbeat + active subtool hint every 4s
+            if elapsed >= 4 and elapsed % 4 < 2:
+                hint = _detect_active_subtool()
+                emit("heartbeat", elapsed=elapsed, hint=hint)
+
+    watcher_thread = threading.Thread(target=_watcher_loop, daemon=True)
+    watcher_thread.start()
 
     try:
         assert proc.stdout is not None
@@ -453,13 +546,18 @@ def main() -> int:
                         emit("delta", text=text_chunk)
         rc = proc.wait()
     except KeyboardInterrupt:
+        stop_watcher.set()
         proc.terminate()
         emit("error", message="已手動停止本次 AI Agent 任務。")
         return 130
     except Exception as exc:
+        stop_watcher.set()
         proc.kill()
         emit("error", message=f"執行 AI Agent 時發生錯誤：{exc}")
         return 1
+    finally:
+        stop_watcher.set()
+        watcher_thread.join(timeout=3.0)
 
     after_outputs = snapshot_outputs(outputs_dir)
     new_files = sorted(
@@ -485,9 +583,10 @@ def main() -> int:
     if actions_path.is_file():
         try:
             after_mtime = actions_path.stat().st_mtime_ns
-            if after_mtime != before_actions_mtime:
+            if after_mtime != applied_actions_mtime:
                 actions_obj = json.loads(actions_path.read_text(encoding="utf-8"))
                 if isinstance(actions_obj, dict):
+                    applied_actions_mtime = after_mtime
                     emit("timeline_actions", actions=actions_obj)
         except Exception as exc:
             emit("status", text=f"讀取時間軸指令失敗：{exc}")

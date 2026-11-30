@@ -4670,17 +4670,110 @@ struct StudioView: View {
     private func installEditKeyMonitor() {
         removeEditKeyMonitor()
         multitrackState.keyMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [app, multitrackState, multitrackPlayback] event in
-            guard app.workspace == .edit,
-                  !app.showPrompt, !app.showLog, app.timelinePreviewPath == nil,
+            guard !app.showPrompt, !app.showLog, app.timelinePreviewPath == nil,
                   !isTextInputFocused() else {
                 return event
             }
             let modifiers = event.modifierFlags.intersection(.deviceIndependentFlagsMask)
+
+            // Global workspace switching shortcuts (⌘1 創作 / ⌘2 生成 / ⌘3 剪輯)
+            if modifiers == [.command], let key = event.charactersIgnoringModifiers?.lowercased() {
+                switch key {
+                case "1":
+                    withAnimation(.easeInOut(duration: 0.16)) { app.workspace = .create }
+                    return nil
+                case "2":
+                    withAnimation(.easeInOut(duration: 0.16)) { app.workspace = .generate }
+                    return nil
+                case "3":
+                    withAnimation(.easeInOut(duration: 0.16)) { app.workspace = .edit }
+                    return nil
+                default:
+                    break
+                }
+            }
+
+            guard app.workspace == .edit else {
+                return event
+            }
+
+            let layout = app.currentMultitrackLayout()
+            let history = MultitrackHistoryManager.shared
+
+            // Command-modified NLE editing shortcuts
+            if modifiers.contains(.command) && !modifiers.contains(.control) && !modifiers.contains(.option) {
+                if let key = event.charactersIgnoringModifiers?.lowercased() {
+                    let hasShift = modifiers.contains(.shift)
+                    switch key {
+                    case "z":
+                        if !app.busy {
+                            if hasShift {
+                                history.redo(app: app, state: multitrackState, playback: multitrackPlayback)
+                            } else {
+                                history.undo(app: app, state: multitrackState, playback: multitrackPlayback)
+                            }
+                            return nil
+                        }
+                    case "y":
+                        if !app.busy && !hasShift {
+                            history.redo(app: app, state: multitrackState, playback: multitrackPlayback)
+                            return nil
+                        }
+                    case "c":
+                        if !hasShift {
+                            history.copySelected(app: app, state: multitrackState)
+                            return nil
+                        }
+                    case "x":
+                        if !app.busy && !hasShift {
+                            history.cutSelected(app: app, state: multitrackState, playback: multitrackPlayback)
+                            return nil
+                        }
+                    case "v":
+                        if !app.busy && !hasShift {
+                            history.pasteAtPlayhead(app: app, state: multitrackState, playback: multitrackPlayback)
+                            return nil
+                        }
+                    case "a":
+                        if !hasShift {
+                            history.selectAllClips(app: app, state: multitrackState)
+                            return nil
+                        }
+                    case "d":
+                        if !app.busy && !hasShift {
+                            history.duplicateSelectedClips(app: app, state: multitrackState, playback: multitrackPlayback)
+                            return nil
+                        }
+                    case "b":
+                        if !app.busy && !layout.isEmpty && !hasShift {
+                            multitrackState.splitSelectedAtPlayhead(app: app, playback: multitrackPlayback)
+                            return nil
+                        }
+                    case "+", "=":
+                        multitrackState.zoomIn()
+                        return nil
+                    case "-":
+                        multitrackState.zoomOut()
+                        return nil
+                    case "0":
+                        multitrackState.fit(totalDuration: layout.totalDuration)
+                        return nil
+                    default:
+                        break
+                    }
+                }
+                return event
+            }
+
             if modifiers.contains(.command) || modifiers.contains(.control) || modifiers.contains(.option) {
                 return event
             }
-            let layout = app.currentMultitrackLayout()
             switch event.keyCode {
+            case 53: // Escape — clear selection
+                if multitrackState.selection != nil || !multitrackState.selectedItems.isEmpty {
+                    multitrackState.clearMultiSelection()
+                    return nil
+                }
             case 49: // Space
                 if !layout.isEmpty {
                     multitrackState.previewMode = .timeline
