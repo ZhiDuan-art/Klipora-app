@@ -25,6 +25,8 @@ swiftc -swift-version 5 -module-cache-path "/tmp/md-v5-module-cache" -parse-as-l
   "$here/src/ProStudioPanels.swift" \
   "$here/src/VoiceboxIntegration.swift" \
   "$here/src/MografySkillIntegration.swift" \
+  "$here/src/LocalSkillRegistry.swift" \
+  "$here/src/CreativeAgentViews.swift" \
   "$here/src/PortabilitySetupViews.swift" \
   -o "$app/Contents/MacOS/Klipora"
 
@@ -66,6 +68,7 @@ ditto "$here/resources/colab" "$resources/colab"
 
 # Copy Python worker, single-source-of-truth workflow engine, multitrack renderer, audio AI engine, and active model workflows
 cp "$here/resources/worker.py" \
+   "$here/resources/creative_agent.py" \
    "$here/resources/comfy_workflows.py" \
    "$here/resources/online_image.py" \
    "$here/resources/timeline_render.py" \

@@ -3980,7 +3980,7 @@ extension Studio {
         }
     }
 
-    private func mutateMultitrack(_ body: (inout MultitrackTimeline) -> Void) {
+    func mutateMultitrack(_ body: (inout MultitrackTimeline) -> Void) {
         var mt = activeMultitrack
         body(&mt)
         mt.syncActiveSequenceFromTopLevel()

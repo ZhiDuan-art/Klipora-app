@@ -1,5 +1,20 @@
 # Changelog & Debug Log / 更新與除錯紀錄
 
+## v1.2.0 — 2026-11-30 12:00 (UTC+8)
+### AI Agent Create Home, Cross-Mac Dynamic Local Skills Hub (Papercraft & Agent Skills), Direct Multitrack Timeline Editing & Fairytale Papercraft Promo / 全新「創作」AI Agent 首頁、跨機動態本機 Skills 中心（原生支援 Codex `papercraft` 與多平台 Agent Skills）、AI Agent 直接操作多軌時間軸與 1.2 童話紙雕宣傳片
+- **全新「創作」AI Agent 首頁（`CreativeAgentViews.swift` & `creative_agent.py`）**：
+  - 頂部分頁升級為置中三段式 **`[ 創作 | 生成 | 剪輯 ]`**（採獨立三欄平衡置中布局，任何視窗寬度皆與創作輸入框嚴格對齊），開啟 Klipora 預設進入「創作」工作台。
+  - 提供逐字淡入標語「一句話開始你的創作」、`+` 多檔拖放／附件、本機 AI Agent 切換（**Antigravity** / **Claude Code** / **Codex CLI**）與首次接入引導（`AgentOnboardingSheet`）、`Auto` / `先確認計畫` 雙模式，以及基於行程群組（`killpg`）的即時取消機制。
+- **跨機動態本機 Skills 中心（`LocalSkillRegistry.swift`）**：
+  - 全程以動態 `~` 路徑探索本機已安裝的 Agent Skills（`~/.codex/skills`、`~/.agents/skills`、`~/.claude/skills`、`~/.gemini/antigravity/skills`、`~/Library/Application Support/Klipora/skills`），**零寫死個人使用者路徑**，確保不同台 Mac 皆能正確偵測與去重。
+  - 自動解析 `SKILL.md` YAML frontmatter（名稱、描述、版本、相容性），支援於介面中啟用／停用、重新掃描，以及從資料夾或 ZIP 匯入自訂 Skill；原生橋接 `papercraft` 3D 紙雕場景與語音驅動分鏡流程。
+- **AI Agent 直接操作多軌時間軸與自動回流剪輯（`project_snapshot.json` + `timeline_actions.json`）**：
+  - Agent 可即時讀取目前專案的軌道快照，並透過 `timeline_actions.json` 直接將生成的影片、紙雕場景、旁白音軌、配樂與字幕批次寫入 Klipora 多軌時間軸（預設採安全非破壞性 `append` 策略，完整保留使用者既有剪輯）。
+- **整合 `v1.1.8` 更新**：包含 `Z-Image Turbo FP8（16GB 輕量版）`、本機模型硬體建議標註、Colab 影片模型毛玻璃懸停選單與設定頁晶片資訊修復。
+- **Affected Files**：`work/studio/Info.plist`, `work/studio/build-app.sh`, `work/studio/src/Studio.swift`, `work/studio/src/CreativeAgentViews.swift`, `work/studio/src/LocalSkillRegistry.swift`, `work/studio/src/MultitrackModels.swift`, `work/studio/resources/creative_agent.py`
+
+---
+
 ## v1.1.8 — 2026-11-30 00:30 (UTC+8)
 ### Z-Image Turbo FP8 (16GB Lite Edition), Hardware Requirement Badges, Translucent Colab Model Hover Picker & Device Info Display Fix / 新增 Z-Image Turbo FP8（16GB 輕量版）、本機模型硬體建議標註、Colab 影片模型毛玻璃懸停說明浮窗與設備資訊截斷修復
 - **新增 `Z-Image Turbo FP8（16GB 輕量版）`（`zimage_fp8`）**：

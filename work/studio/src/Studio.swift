@@ -185,6 +185,7 @@ let styles = [
 ]
 
 enum Workspace: String {
+    case create
     case generate
     case edit
 }
@@ -1130,7 +1131,7 @@ struct MonitorOverlayHostView<Content: View>: NSViewRepresentable {
 
 @MainActor final class Studio: ObservableObject {
     @Published var project = Project()
-    @Published var workspace: Workspace = .generate
+    @Published var workspace: Workspace = .create
     @Published var generateSelection = ""
     @Published var libraryBatchSelection: Set<String>? = nil
     @Published var editSelection = ""
@@ -4453,7 +4454,9 @@ struct StudioView: View {
         VStack(spacing: 0) {
             top
             Divider()
-            if app.workspace == .generate {
+            if app.workspace == .create {
+                CreativeAgentWorkspaceView(app: app)
+            } else if app.workspace == .generate {
                 generateWorkspaceView
             } else {
                 editWorkspaceView
@@ -4757,86 +4760,99 @@ struct StudioView: View {
             return NSApp.applicationIconImage
         }()
         return HStack(spacing: 12) {
-            Image(nsImage: headerLogo).renderingMode(.original).resizable().scaledToFit()
-                .frame(width: 42, height: 42).accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(l10n.text("app.name", fallback: "Klipora")).font(.system(size: 19, weight: .semibold))
-                HStack(spacing: 4) {
-                    if app.isEditingProjectTitle {
-                        TextField(
-                            l10n.text("app.untitled", fallback: "未命名專案"),
-                            text: Binding(
-                                get: {
-                                    let t = app.project.title.trimmingCharacters(in: .whitespacesAndNewlines)
-                                    if !t.isEmpty { return app.project.title }
-                                    return app.projectURL?.deletingPathExtension().lastPathComponent ?? ""
-                                },
-                                set: { app.project.title = $0 }
+            HStack(spacing: 12) {
+                Image(nsImage: headerLogo).renderingMode(.original).resizable().scaledToFit()
+                    .frame(width: 42, height: 42).accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(l10n.text("app.name", fallback: "Klipora"))
+                        .font(.system(size: 19, weight: .semibold))
+                        .lineLimit(1)
+                    HStack(spacing: 4) {
+                        if app.isEditingProjectTitle {
+                            TextField(
+                                l10n.text("app.untitled", fallback: "未命名專案"),
+                                text: Binding(
+                                    get: {
+                                        let t = app.project.title.trimmingCharacters(in: .whitespacesAndNewlines)
+                                        if !t.isEmpty { return app.project.title }
+                                        return app.projectURL?.deletingPathExtension().lastPathComponent ?? ""
+                                    },
+                                    set: { app.project.title = $0 }
+                                )
                             )
-                        )
-                        .textFieldStyle(.plain)
-                        .font(.caption)
-                        .foregroundStyle(StudioTheme.textPrimary)
-                        .frame(minWidth: 100, idealWidth: 145, maxWidth: 210)
-                        .focused($projectTitleFocused)
-                        .onSubmit {
-                            app.isEditingProjectTitle = false
-                            projectTitleFocused = false
-                            NSApp.keyWindow?.makeFirstResponder(nil)
-                        }
-                        .onExitCommand {
-                            app.isEditingProjectTitle = false
-                            projectTitleFocused = false
-                            NSApp.keyWindow?.makeFirstResponder(nil)
-                        }
-                        .onChange(of: projectTitleFocused) { _, focused in
-                            if !focused {
+                            .textFieldStyle(.plain)
+                            .font(.caption)
+                            .foregroundStyle(StudioTheme.textPrimary)
+                            .frame(minWidth: 80, idealWidth: 145, maxWidth: 210)
+                            .focused($projectTitleFocused)
+                            .onSubmit {
                                 app.isEditingProjectTitle = false
+                                projectTitleFocused = false
+                                NSApp.keyWindow?.makeFirstResponder(nil)
                             }
+                            .onExitCommand {
+                                app.isEditingProjectTitle = false
+                                projectTitleFocused = false
+                                NSApp.keyWindow?.makeFirstResponder(nil)
+                            }
+                            .onChange(of: projectTitleFocused) { _, focused in
+                                if !focused {
+                                    app.isEditingProjectTitle = false
+                                }
+                            }
+                            .accessibilityLabel("專案名稱")
+                        } else {
+                            let shownTitle: String = {
+                                let t = app.project.title.trimmingCharacters(in: .whitespacesAndNewlines)
+                                if !t.isEmpty { return t }
+                                let fromURL = app.projectURL?.deletingPathExtension().lastPathComponent ?? ""
+                                return fromURL.isEmpty ? l10n.text("app.untitled", fallback: "未命名專案") : fromURL
+                            }()
+                            Button {
+                                app.isEditingProjectTitle = true
+                                DispatchQueue.main.async {
+                                    projectTitleFocused = true
+                                }
+                            } label: {
+                                HStack(spacing: 4) {
+                                    Text(shownTitle)
+                                        .font(.caption)
+                                        .foregroundStyle(StudioTheme.textSecondary)
+                                        .lineLimit(1)
+                                        .truncationMode(.tail)
+                                    Image(systemName: "pencil")
+                                        .font(.system(size: 9))
+                                        .foregroundStyle(StudioTheme.textMuted)
+                                }
+                                .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel("編輯專案名稱：\(shownTitle)")
+                            .help("點選可編輯專案名稱")
                         }
-                        .accessibilityLabel("專案名稱")
-                    } else {
-                        let shownTitle: String = {
-                            let t = app.project.title.trimmingCharacters(in: .whitespacesAndNewlines)
-                            if !t.isEmpty { return t }
-                            let fromURL = app.projectURL?.deletingPathExtension().lastPathComponent ?? ""
-                            return fromURL.isEmpty ? l10n.text("app.untitled", fallback: "未命名專案") : fromURL
-                        }()
-                        Button {
-                            app.isEditingProjectTitle = true
-                            DispatchQueue.main.async {
-                                projectTitleFocused = true
-                            }
-                        } label: {
-                            HStack(spacing: 4) {
-                                Text(shownTitle)
-                                    .font(.caption)
-                                    .foregroundStyle(StudioTheme.textSecondary)
-                                    .lineLimit(1)
-                                    .truncationMode(.tail)
-                                Image(systemName: "pencil")
-                                    .font(.system(size: 9))
-                                    .foregroundStyle(StudioTheme.textMuted)
-                            }
-                            .contentShape(Rectangle())
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel("編輯專案名稱：\(shownTitle)")
-                        .help("點選可編輯專案名稱")
                     }
                 }
             }
-            Spacer()
+            .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
+            .layoutPriority(0)
+
             HStack(spacing: 3) {
-                ForEach([Workspace.generate, Workspace.edit], id: \.self) { ws in
+                ForEach([Workspace.create, Workspace.generate, Workspace.edit], id: \.self) { ws in
                     let isSelected = app.workspace == ws
+                    let tabLabel: String = {
+                        switch ws {
+                        case .create: return l10n.text("workspace.create", fallback: "創作")
+                        case .generate: return l10n.text("workspace.generate", fallback: "生成")
+                        case .edit: return l10n.text("workspace.edit", fallback: "剪輯")
+                        }
+                    }()
                     Button {
                         app.isEditingProjectTitle = false
                         projectTitleFocused = false
                         NSApp.keyWindow?.makeFirstResponder(nil)
                         withAnimation(.easeInOut(duration: 0.16)) { app.workspace = ws }
                     } label: {
-                        Text(ws == .generate ? l10n.text("workspace.generate", fallback: "生成") : l10n.text("workspace.edit", fallback: "剪輯"))
+                        Text(tabLabel)
                             .font(.system(size: 12.5, weight: isSelected ? .semibold : .medium))
                             .foregroundStyle(isSelected ? .white : StudioTheme.textSecondary)
                             .frame(width: 74, height: 28)
@@ -4853,23 +4869,30 @@ struct StudioView: View {
             .background(Color.white.opacity(0.06), in: Capsule())
             .overlay(Capsule().strokeBorder(Color.white.opacity(0.08), lineWidth: 1))
             .accessibilityLabel("工作區")
-            Spacer()
-            PortabilitySetupToolbarButton(app: app)
-            Button(action: app.open) { Label(l10n.text("toolbar.open", fallback: "開啟專案"), systemImage: "folder") }
-                .buttonStyle(KliporaPillButtonStyle(variant: .subtle, compact: true))
-                .disabled(app.busy).keyboardShortcut("o")
-            Button(action: app.save) { Label(l10n.text("toolbar.save", fallback: "儲存專案"), systemImage: "tray.and.arrow.down") }
-                .buttonStyle(KliporaPillButtonStyle(variant: .subtle, compact: true))
-                .keyboardShortcut("s")
-            if app.workspace == .edit {
-                Button(l10n.text("toolbar.preview", fallback: "預覽成片"), action: app.previewTimeline)
-                    .buttonStyle(KliporaPillButtonStyle(variant: .secondary, compact: true))
-                    .disabled(app.busy || mtLayout.isEmpty || mtLayout.hasInvalidTransitions)
-                    .help("依目前多軌疊合、音訊混音、字幕與轉場產生低解析度預覽")
-                Button { app.export() } label: { Label(l10n.text("toolbar.export", fallback: "匯出 MP4"), systemImage: "square.and.arrow.up") }
-                    .buttonStyle(KliporaPillButtonStyle(variant: .primary, compact: true))
-                    .disabled(app.busy || mtLayout.isEmpty || mtLayout.hasInvalidTransitions)
+            .fixedSize(horizontal: true, vertical: false)
+            .layoutPriority(2)
+
+            HStack(spacing: 8) {
+                PortabilitySetupToolbarButton(app: app)
+                Button(action: app.open) { Label(l10n.text("toolbar.open", fallback: "開啟專案"), systemImage: "folder").lineLimit(1) }
+                    .buttonStyle(KliporaPillButtonStyle(variant: .subtle, compact: true))
+                    .disabled(app.busy).keyboardShortcut("o")
+                Button(action: app.save) { Label(l10n.text("toolbar.save", fallback: "儲存專案"), systemImage: "tray.and.arrow.down").lineLimit(1) }
+                    .buttonStyle(KliporaPillButtonStyle(variant: .subtle, compact: true))
+                    .keyboardShortcut("s")
+                if app.workspace == .edit {
+                    Button(l10n.text("toolbar.preview", fallback: "預覽成片"), action: app.previewTimeline)
+                        .buttonStyle(KliporaPillButtonStyle(variant: .secondary, compact: true))
+                        .lineLimit(1)
+                        .disabled(app.busy || mtLayout.isEmpty || mtLayout.hasInvalidTransitions)
+                        .help("依目前多軌疊合、音訊混音、字幕與轉場產生低解析度預覽")
+                    Button { app.export() } label: { Label(l10n.text("toolbar.export", fallback: "匯出 MP4"), systemImage: "square.and.arrow.up").lineLimit(1) }
+                        .buttonStyle(KliporaPillButtonStyle(variant: .primary, compact: true))
+                        .disabled(app.busy || mtLayout.isEmpty || mtLayout.hasInvalidTransitions)
+                }
             }
+            .frame(minWidth: 0, maxWidth: .infinity, alignment: .trailing)
+            .layoutPriority(0)
         }.padding(.horizontal, 16).frame(height: 66).background(StudioWarmGlowBackground(intensity: 0.9, base: panel))
     }
 
