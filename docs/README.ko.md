@@ -40,13 +40,24 @@ https://github.com/user-attachments/assets/cc1d94fc-a790-42d0-917a-f2ca4bbc4517
 
 ## 인터페이스 미리보기 (`v1.2.0` 실기 캡처)
 
-| "창작" AI Agent 홈 & 로컬 Skills 허브 | AI 이미지·영상 생성 작업 공간 (9 비율·1K–8K·FP8) |
-| :---: | :---: |
-| ![창작 AI Agent 홈](screenshots/01-startup-selfcheck.png) | ![이미지 생성 작업 공간](screenshots/02-generate-workspace.png) |
-
-| 멀티트랙 편집기 (AI 자동 조립 동화 페이퍼크래프트 타임라인) | 구성요소·4단계 설정·5개국어 |
-| :---: | :---: |
-| ![영상 편집기](screenshots/03-edit-workspace.png) | ![구성요소 및 연결 설정](screenshots/04-settings-connections.png) |
+<table>
+  <tr>
+    <th width="50%" align="center">"창작" AI Agent 홈 &amp; 로컬 Skills 허브</th>
+    <th width="50%" align="center">AI 이미지·영상 생성 작업 공간 (9 비율·1K–8K·FP8)</th>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="screenshots/01-startup-selfcheck.png" alt="창작 AI Agent 홈" width="100%" /></td>
+    <td width="50%" align="center"><img src="screenshots/02-generate-workspace.png" alt="이미지 생성 작업 공간" width="100%" /></td>
+  </tr>
+  <tr>
+    <th width="50%" align="center">멀티트랙 편집기 (AI 자동 조립 동화 페이퍼크래프트 타임라인)</th>
+    <th width="50%" align="center">구성요소·4단계 설정·5개국어</th>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="screenshots/03-edit-workspace.png" alt="영상 편집기" width="100%" /></td>
+    <td width="50%" align="center"><img src="screenshots/04-settings-connections.png" alt="구성요소 및 연결 설정" width="100%" /></td>
+  </tr>
+</table>
 
 ---
 

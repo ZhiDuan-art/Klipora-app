@@ -40,13 +40,24 @@ https://github.com/user-attachments/assets/cc1d94fc-a790-42d0-917a-f2ca4bbc4517
 
 ## インターフェース紹介（`v1.2.0` 実機スクリーンショット）
 
-| 「作成」AI Agent ホーム＆ローカル Skills ハブ | AI 画像・動画生成ワークスペース（9 比率・1K–8K・FP8） |
-| :---: | :---: |
-| ![作成 AI Agent ホーム](screenshots/01-startup-selfcheck.png) | ![画像生成ワークスペース](screenshots/02-generate-workspace.png) |
-
-| マルチトラック編集（AI 自動組込・童話ペーパークラフト） | 環境設定・4 ステップ導入・5 言語切替 |
-| :---: | :---: |
-| ![動画編集ワークスペース](screenshots/03-edit-workspace.png) | ![環境・接続設定](screenshots/04-settings-connections.png) |
+<table>
+  <tr>
+    <th width="50%" align="center">「作成」AI Agent ホーム＆ローカル Skills ハブ</th>
+    <th width="50%" align="center">AI 画像・動画生成ワークスペース（9 比率・1K–8K・FP8）</th>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="screenshots/01-startup-selfcheck.png" alt="作成 AI Agent ホーム" width="100%" /></td>
+    <td width="50%" align="center"><img src="screenshots/02-generate-workspace.png" alt="画像生成ワークスペース" width="100%" /></td>
+  </tr>
+  <tr>
+    <th width="50%" align="center">マルチトラック編集（AI 自動組込・童話ペーパークラフト）</th>
+    <th width="50%" align="center">環境設定・4 ステップ導入・5 言語切替</th>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="screenshots/03-edit-workspace.png" alt="動画編集ワークスペース" width="100%" /></td>
+    <td width="50%" align="center"><img src="screenshots/04-settings-connections.png" alt="環境・接続設定" width="100%" /></td>
+  </tr>
+</table>
 
 ---
 

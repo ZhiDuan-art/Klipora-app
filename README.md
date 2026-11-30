@@ -40,13 +40,24 @@ https://github.com/user-attachments/assets/cc1d94fc-a790-42d0-917a-f2ca4bbc4517
 
 ## Interface Showcase (`v1.2.0` Live Captures)
 
-| "Create" AI Agent Home & Cross-Mac Local Skills Hub | AI Image & Video Generation Workspace (9 Ratios · 1K–8K · FP8) |
-| :---: | :---: |
-| ![Create AI Agent Home](docs/screenshots/01-startup-selfcheck.png) | ![Generate Workspace](docs/screenshots/02-generate-workspace.png) |
-
-| Multitrack Editor — AI-Assembled Papercraft Fairytale Timeline | Setup, 4-Step Onboarding & 5-Language Connections |
-| :---: | :---: |
-| ![Edit Workspace](docs/screenshots/03-edit-workspace.png) | ![Setup & Connections](docs/screenshots/04-settings-connections.png) |
+<table>
+  <tr>
+    <th width="50%" align="center">"Create" AI Agent Home &amp; Cross-Mac Local Skills Hub</th>
+    <th width="50%" align="center">AI Image &amp; Video Generation Workspace (9 Ratios · 1K–8K · FP8)</th>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="docs/screenshots/01-startup-selfcheck.png" alt="Create AI Agent Home" width="100%" /></td>
+    <td width="50%" align="center"><img src="docs/screenshots/02-generate-workspace.png" alt="Generate Workspace" width="100%" /></td>
+  </tr>
+  <tr>
+    <th width="50%" align="center">Multitrack Editor — AI-Assembled Papercraft Fairytale Timeline</th>
+    <th width="50%" align="center">Setup, 4-Step Onboarding &amp; 5-Language Connections</th>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="docs/screenshots/03-edit-workspace.png" alt="Edit Workspace" width="100%" /></td>
+    <td width="50%" align="center"><img src="docs/screenshots/04-settings-connections.png" alt="Setup &amp; Connections" width="100%" /></td>
+  </tr>
+</table>
 
 ---
 

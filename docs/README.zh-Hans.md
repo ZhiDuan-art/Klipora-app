@@ -40,13 +40,24 @@ https://github.com/user-attachments/assets/bf69e029-05c9-402c-bed3-113a92874e94
 
 ## 界面展示（`v1.2.0` 实机截图）
 
-| “创作” AI Agent 首页与跨机本地 Skills 中心 | AI 图像生成工作区（9 种比例・1K–8K・FP8） |
-| :---: | :---: |
-| ![创作 AI Agent 首页](screenshots/01-startup-selfcheck.png) | ![生成工作区](screenshots/02-generate-workspace.png) |
-
-| 多轨专业剪辑工作区（AI Agent 自动组轨童话纸雕宣传片） | 设置页、四步快速补装与 5 国语言 |
-| :---: | :---: |
-| ![剪辑工作区](screenshots/03-edit-workspace.png) | ![组件与连接设置](screenshots/04-settings-connections.png) |
+<table>
+  <tr>
+    <th width="50%" align="center">“创作” AI Agent 首页与跨机本地 Skills 中心</th>
+    <th width="50%" align="center">AI 图像生成工作区（9 种比例・1K–8K・FP8）</th>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="screenshots/01-startup-selfcheck.png" alt="创作 AI Agent 首页" width="100%" /></td>
+    <td width="50%" align="center"><img src="screenshots/02-generate-workspace.png" alt="生成工作区" width="100%" /></td>
+  </tr>
+  <tr>
+    <th width="50%" align="center">多轨专业剪辑工作区（AI Agent 自动组轨童话纸雕宣传片）</th>
+    <th width="50%" align="center">设置页、四步快速补装与 5 国语言</th>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="screenshots/03-edit-workspace.png" alt="剪辑工作区" width="100%" /></td>
+    <td width="50%" align="center"><img src="screenshots/04-settings-connections.png" alt="组件与连接设置" width="100%" /></td>
+  </tr>
+</table>
 
 ---
 
