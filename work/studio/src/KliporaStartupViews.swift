@@ -516,28 +516,28 @@ struct StarterModelOption: Identifiable, Equatable {
             group: "圖片",
             category: "diffusion_models",
             filename: "krea2_turbo_bf16.safetensors",
-            sizeGB: 19.05,
-            minRAMGB: 24,
-            summary: "8 步攝影光影文生圖（含 Krea-2 DiT + Qwen3-VL-4B + Qwen Image VAE）。",
-            officialURL: URL(string: "https://huggingface.co/Comfy-Org/Krea-2/resolve/main/split_files/diffusion_models/krea2_turbo_bf16.safetensors"),
+            sizeGB: 35.41,
+            minRAMGB: 48,
+            summary: "8 步攝影光影文生圖（含 Krea-2 DiT 26.28 GB + Qwen3-VL-4B 8.88 GB + Qwen Image VAE）。",
+            officialURL: URL(string: "https://huggingface.co/Comfy-Org/Krea-2/resolve/main/diffusion_models/krea2_turbo_bf16.safetensors"),
             files: [
                 StarterModelFile(
                     category: "diffusion_models",
                     filename: "krea2_turbo_bf16.safetensors",
-                    sizeGB: 11.60,
-                    officialURL: URL(string: "https://huggingface.co/Comfy-Org/Krea-2/resolve/main/split_files/diffusion_models/krea2_turbo_bf16.safetensors")
+                    sizeGB: 26.28,
+                    officialURL: URL(string: "https://huggingface.co/Comfy-Org/Krea-2/resolve/main/diffusion_models/krea2_turbo_bf16.safetensors")
                 ),
                 StarterModelFile(
                     category: "text_encoders",
                     filename: "qwen3vl_4b_bf16.safetensors",
-                    sizeGB: 7.20,
-                    officialURL: URL(string: "https://huggingface.co/Comfy-Org/Krea-2/resolve/main/split_files/text_encoders/qwen3vl_4b_bf16.safetensors")
+                    sizeGB: 8.88,
+                    officialURL: URL(string: "https://huggingface.co/Comfy-Org/Krea-2/resolve/main/text_encoders/qwen3vl_4b_bf16.safetensors")
                 ),
                 StarterModelFile(
                     category: "vae",
                     filename: "qwen_image_vae.safetensors",
                     sizeGB: 0.25,
-                    officialURL: URL(string: "https://huggingface.co/Comfy-Org/Krea-2/resolve/main/split_files/vae/qwen_image_vae.safetensors")
+                    officialURL: URL(string: "https://huggingface.co/Comfy-Org/Krea-2/resolve/main/vae/qwen_image_vae.safetensors")
                 )
             ]
         ),
@@ -646,6 +646,7 @@ final class KliporaOnboardingViewModel: ObservableObject {
     @Published var downloadStatus: String = ""
     @Published var skippedColab: Bool = false
     private var downloadTask: Task<Void, Never>? = nil
+    private var activeDownloadProcess: Process? = nil
     private var engineTask: Task<Void, Never>? = nil
 
     private init() {
@@ -660,8 +661,9 @@ final class KliporaOnboardingViewModel: ObservableObject {
         comfyDetectedPath = ["/Applications/Comfy Desktop.app", "/Applications/ComfyUI.app"]
             .first { fm.fileExists(atPath: $0) }
             ?? (fm.fileExists(atPath: managedComfy) ? managedComfy : nil)
-        let audioPy = home.appendingPathComponent("Library/Application Support/MotionDesk/ai-audio-venv/bin/python3").path
-        audioVenvReady = fm.isExecutableFile(atPath: audioPy)
+        let audioPyKlipora = home.appendingPathComponent("Library/Application Support/Klipora/ai-audio-venv/bin/python3").path
+        let audioPyLegacy = home.appendingPathComponent("Library/Application Support/MotionDesk/ai-audio-venv/bin/python3").path
+        audioVenvReady = fm.isExecutableFile(atPath: audioPyKlipora) || fm.isExecutableFile(atPath: audioPyLegacy)
         let colabBin = home.appendingPathComponent(".local/bin/colab").path
         colabCLIReady = fm.isExecutableFile(atPath: colabBin)
     }
@@ -822,12 +824,14 @@ final class KliporaOnboardingViewModel: ObservableObject {
             }
             let totalCount = max(1, pendingFiles.count)
             var failedNames: [String] = []
+            var startedBackgroundVoice = false
             for (idx, item) in pendingFiles.enumerated() {
                 if Task.isCancelled { break }
                 let file = item.file
                 if file.category == "breezyvoice" {
-                    downloadStatus = "[\(idx + 1)/\(totalCount)] 正在背景安裝 MediaTek BreezyVoice…"
+                    downloadStatus = "[\(idx + 1)/\(totalCount)] 已啟動背景安裝 MediaTek BreezyVoice（約 2.8 GB）…"
                     VoiceboxServiceController.shared.installBreezyVoice()
+                    startedBackgroundVoice = true
                     downloadProgress = Double(idx + 1) / Double(totalCount)
                     continue
                 }
@@ -843,56 +847,146 @@ final class KliporaOnboardingViewModel: ObservableObject {
                     let mgr = PortabilitySetupManager.shared
                     if let cacheItem = mgr.voiceboxModelItems.first(where: { $0.repoID.lowercased().contains("1.7b-base") }) {
                         mgr.downloadVoiceModel(cacheItem, app: app)
+                        startedBackgroundVoice = true
                     }
                     downloadProgress = Double(idx + 1) / Double(totalCount)
                     continue
                 }
                 guard let url = file.officialURL else { continue }
-                downloadStatus = "[\(idx + 1)/\(totalCount)] 正在下載 \(file.filename)（\(String(format: "%.2f", file.sizeGB)) GB）…"
+                let dir = file.destinationDirectory()
                 do {
-                    let (tempURL, response) = try await URLSession.shared.download(from: url)
-                    let code = (response as? HTTPURLResponse)?.statusCode ?? 0
-                    guard (200...299).contains(code) else {
-                        failedNames.append(file.filename)
-                        downloadStatus = "\(file.filename) 下載失敗（HTTP \(code)）。"
-                        continue
-                    }
-                    let dir = file.destinationDirectory()
                     try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-                    let dest = dir.appendingPathComponent(file.filename)
-                    if FileManager.default.fileExists(atPath: dest.path) {
-                        try FileManager.default.removeItem(at: dest)
-                    }
-                    try FileManager.default.moveItem(at: tempURL, to: dest)
+                } catch {
+                    failedNames.append(file.filename)
+                    downloadStatus = "無法建立目錄：\(error.localizedDescription)"
+                    continue
+                }
+                let dest = dir.appendingPathComponent(file.filename)
+                let part = dir.appendingPathComponent(file.filename + ".part")
+                let expectedBytes = max(Int64(1), Int64(file.sizeGB * 1_000_000_000))
+                let hfToken = VoiceboxServiceController.readStoredHuggingFaceToken()
+                downloadStatus = "[\(idx + 1)/\(totalCount)] 正在下載 \(file.filename)（\(String(format: "%.2f", file.sizeGB)) GB，支援斷點續傳）…"
+
+                let ok = await downloadFileWithCurl(
+                    url: url,
+                    partURL: part,
+                    destURL: dest,
+                    expectedBytes: expectedBytes,
+                    hfToken: hfToken,
+                    fileIndex: idx,
+                    totalCount: totalCount,
+                    filename: file.filename
+                )
+                if Task.isCancelled {
+                    downloadStatus = "已取消下載（保留 .part 暫存以便續傳）。"
+                    break
+                }
+                if ok {
                     downloadProgress = Double(idx + 1) / Double(totalCount)
                     downloadStatus = "[\(idx + 1)/\(totalCount)] 已完成下載：\(file.filename)"
-                } catch {
-                    if Task.isCancelled {
-                        downloadStatus = "已取消下載。"
-                    } else {
-                        failedNames.append(file.filename)
-                        downloadStatus = "\(file.filename) 下載中斷：\(error.localizedDescription)"
-                    }
+                } else {
+                    failedNames.append(file.filename)
+                    downloadStatus = "\(file.filename) 下載失敗，請確認網路連線或 HuggingFace 權限後重試。"
                 }
             }
             refreshEnvironment()
             PortabilitySetupManager.shared.refreshAllLocalStates(app: app, userInitiated: false)
             isDownloading = false
             if !Task.isCancelled {
-                if failedNames.isEmpty {
-                    downloadStatus = "✅ 所選模型下載／背景安裝任務已完成。"
+                if !failedNames.isEmpty {
+                    downloadStatus = "⚠️ 部分項目下載失敗：\(failedNames.joined(separator: "、"))，可重試（大檔支援斷點續傳）。"
+                } else if startedBackgroundVoice {
+                    downloadStatus = "✅ 權重下載已完成；語音引擎正於背景安裝中，可至語音工作室或設定頁查看進度。"
                 } else {
-                    downloadStatus = "⚠️ 部分項目下載失敗：\(failedNames.joined(separator: "、"))，請確認網路後重試。"
+                    downloadStatus = "✅ 所選模型均已下載完成。"
                 }
             }
         }
     }
 
+    private func downloadFileWithCurl(
+        url: URL,
+        partURL: URL,
+        destURL: URL,
+        expectedBytes: Int64,
+        hfToken: String?,
+        fileIndex: Int,
+        totalCount: Int,
+        filename: String
+    ) async -> Bool {
+        let proc = Process()
+        proc.executableURL = URL(fileURLWithPath: "/usr/bin/curl")
+        var args = [
+            "-fSL",
+            "-C", "-",
+            "--retry", "3",
+            "--retry-delay", "3",
+            "--connect-timeout", "30",
+            "-A", "Klipora/1.2",
+            "-o", partURL.path,
+            url.absoluteString
+        ]
+        if let token = hfToken, !token.isEmpty {
+            args.insert(contentsOf: ["-H", "Authorization: Bearer \(token)"], at: args.count - 1)
+        }
+        proc.arguments = args
+        proc.standardOutput = FileHandle.nullDevice
+        proc.standardError = FileHandle.nullDevice
+        activeDownloadProcess = proc
+
+        // Poll .part file size every 0.5s for smooth live byte-level progress
+        let pollTask = Task { @MainActor [weak self] in
+            let fm = FileManager.default
+            while !Task.isCancelled {
+                if let attrs = try? fm.attributesOfItem(atPath: partURL.path),
+                   let bytes = attrs[.size] as? Int64, bytes > 0 {
+                    let frac = min(0.99, Double(bytes) / Double(expectedBytes))
+                    let doneGB = Double(bytes) / 1_000_000_000.0
+                    let totalGB = Double(expectedBytes) / 1_000_000_000.0
+                    self?.downloadProgress = (Double(fileIndex) + frac) / Double(totalCount)
+                    self?.downloadStatus = String(
+                        format: "[%d/%d] 下載 %@ — %.2f / %.2f GB (%.0f%%)",
+                        fileIndex + 1, totalCount, filename, doneGB, totalGB, frac * 100.0
+                    )
+                }
+                try? await Task.sleep(nanoseconds: 500_000_000)
+            }
+        }
+
+        let exitCode: Int32 = await Task.detached(priority: .utility) {
+            do {
+                try proc.run()
+                proc.waitUntilExit()
+                return proc.terminationStatus
+            } catch {
+                return -1
+            }
+        }.value
+
+        pollTask.cancel()
+        activeDownloadProcess = nil
+
+        guard exitCode == 0 else { return false }
+        let fm = FileManager.default
+        guard fm.fileExists(atPath: partURL.path) else { return false }
+        do {
+            if fm.fileExists(atPath: destURL.path) {
+                try fm.removeItem(at: destURL)
+            }
+            try fm.moveItem(at: partURL, to: destURL)
+            return true
+        } catch {
+            return false
+        }
+    }
+
     func cancelDownloads() {
+        activeDownloadProcess?.terminate()
+        activeDownloadProcess = nil
         downloadTask?.cancel()
         downloadTask = nil
         isDownloading = false
-        downloadStatus = "已取消下載。"
+        downloadStatus = "已取消下載（保留 .part 暫存以便續傳）。"
     }
 }
 

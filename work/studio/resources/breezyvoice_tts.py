@@ -3,6 +3,7 @@
 Klipora Local BreezyVoice Runner (MediaTek-Research/BreezyVoice)
 Zero-shot Taiwanese Mandarin TTS sharing Klipora's 68-voice profile library.
 """
+from __future__ import annotations
 
 import argparse
 import json
@@ -11,6 +12,7 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+from typing import Optional
 
 APP_SUPPORT = Path.home() / "Library" / "Application Support" / "Klipora"
 VENV_DIR = APP_SUPPORT / "breezyvoice-venv"
@@ -76,6 +78,35 @@ def cmd_status(_args):
     )
 
 
+def find_uv() -> Optional[str]:
+    for c in (
+        shutil.which("uv"),
+        str(Path.home() / ".local" / "bin" / "uv"),
+        "/opt/homebrew/bin/uv",
+        "/usr/local/bin/uv",
+    ):
+        if c and os.path.isfile(c) and os.access(c, os.X_OK):
+            return c
+    return None
+
+
+def is_venv_python_supported() -> bool:
+    vpy = venv_python()
+    if not vpy.is_file():
+        return False
+    try:
+        out = subprocess.check_output(
+            [str(vpy), "-c", "import sys; print(sys.version_info.major, sys.version_info.minor)"],
+            stderr=subprocess.DEVNULL,
+            text=True,
+            timeout=5,
+        ).strip()
+        maj, minor = map(int, out.split())
+        return maj == 3 and 10 <= minor <= 12
+    except Exception:
+        return False
+
+
 def find_suitable_python() -> str:
     candidates = [
         "/opt/homebrew/bin/python3.11",
@@ -99,24 +130,32 @@ def find_suitable_python() -> str:
                     return c
             except Exception:
                 continue
-    return sys.executable
+    raise RuntimeError("找不到 Python 3.10–3.12（請先安裝 uv 或 Homebrew python@3.11）。")
 
 
 def cmd_install(_args):
     APP_SUPPORT.mkdir(parents=True, exist_ok=True)
+    uv = find_uv()
 
-    # 1. Python venv
+    # 1. Python venv (auto-rebuild if an old Python 3.9 venv exists)
+    if VENV_DIR.exists() and not is_venv_python_supported():
+        emit({"stage": "偵測到舊版 Python 3.9 環境，正在重建 Python 3.11 隔離環境…", "progress": 0.06})
+        shutil.rmtree(VENV_DIR, ignore_errors=True)
+
     if not is_venv_ready():
-        py = find_suitable_python()
-        emit({"stage": f"正在建立 BreezyVoice 獨立環境 ({Path(py).name})…", "progress": 0.08})
-        subprocess.run([py, "-m", "venv", str(VENV_DIR)], check=True)
+        if uv:
+            emit({"stage": "正在透過 uv 建立 BreezyVoice Python 3.11 隔離環境…", "progress": 0.08})
+            subprocess.run([uv, "venv", "--python", "3.11", "--seed", str(VENV_DIR)], check=True)
+        else:
+            py = find_suitable_python()
+            emit({"stage": f"正在建立 BreezyVoice 獨立環境 ({Path(py).name})…", "progress": 0.08})
+            subprocess.run([py, "-m", "venv", str(VENV_DIR)], check=True)
 
     vpy = str(venv_python())
     emit({"stage": "正在安裝 PyTorch / ONNX / BreezyVoice 依賴套件…", "progress": 0.18})
-    subprocess.run([vpy, "-m", "pip", "install", "--upgrade", "pip", "wheel"], check=True)
 
     # Apple Silicon compatible dependency set (no CUDA/deepspeed/Linux-only ttsfrd wheel)
-    pkgs = [
+    core_pkgs = [
         "torch>=2.3.0,<2.7.0",
         "torchaudio>=2.3.0,<2.7.0",
         "onnxruntime",
@@ -132,13 +171,19 @@ def cmd_install(_args):
         "scipy",
         "opencc-python-reimplemented",
         "g2pw",
-        "WeTextProcessing",
         "pyarrow",
         "pydantic",
         "rich",
         "openai-whisper",
     ]
-    subprocess.run([vpy, "-m", "pip", "install", "--prefer-binary", *pkgs], check=True)
+    if uv:
+        subprocess.run([uv, "pip", "install", "--python", vpy, *core_pkgs], check=True)
+        # WeTextProcessing depends on pynini which may lack arm64 wheels; install best-effort
+        subprocess.run([uv, "pip", "install", "--python", vpy, "WeTextProcessing"], check=False)
+    else:
+        subprocess.run([vpy, "-m", "pip", "install", "--upgrade", "pip", "wheel"], check=True)
+        subprocess.run([vpy, "-m", "pip", "install", "--prefer-binary", *core_pkgs], check=True)
+        subprocess.run([vpy, "-m", "pip", "install", "--prefer-binary", "WeTextProcessing"], check=False)
 
     # 2. Clone mtkresearch/BreezyVoice
     if not is_repo_ready():

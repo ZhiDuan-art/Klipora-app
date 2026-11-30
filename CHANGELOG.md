@@ -10,6 +10,10 @@
   - 自動解析 `SKILL.md` YAML frontmatter（名稱、描述、版本、相容性），支援於介面中啟用／停用、重新掃描，以及從資料夾或 ZIP 匯入自訂 Skill；原生橋接 `papercraft` 3D 紙雕場景與語音驅動分鏡流程。
 - **AI Agent 直接操作多軌時間軸與自動回流剪輯（`project_snapshot.json` + `timeline_actions.json`）**：
   - Agent 可即時讀取目前專案的軌道快照，並透過 `timeline_actions.json` 直接將生成的影片、紙雕場景、旁白音軌、配樂與字幕批次寫入 Klipora 多軌時間軸（預設採安全非破壞性 `append` 策略，完整保留使用者既有剪輯）。
+- **App 內全模型下載健檢與修復（`v1.2.0` 熱修）**：
+  - **BreezyVoice 台灣國語**：改用 `uv` 建立 CPython 3.11 隔離環境、自動重建舊版 Python 3.9 壞環境、`WeTextProcessing`（`pynini`）改為 Apple Silicon 容錯安裝，並於語音工作室下載條即時顯示階段與內嵌錯誤原因。
+  - **新手引導大檔下載**：修復 `Krea-2 Turbo BF16` 3 個 404 HuggingFace 連結（移除多餘 `split_files/` 並更新精確容量）；改為 `/usr/bin/curl -fSL -C -` 搭配 `.part` 暫存檔，支援斷點續傳、每 0.5 秒更新真實 `GB / %` 進度、即時取消與自動帶入 `HF_TOKEN`。
+  - **設定頁語音模型管理 & VoiceDesign**：自動帶入 `KLIPORA_HF_TOKEN`、補齊 stderr 錯誤回顯與 `voicedesign-venv` 舊版 Python 自動重建。
 - **整合 `v1.1.8` 更新**：包含 `Z-Image Turbo FP8（16GB 輕量版）`、本機模型硬體建議標註、Colab 影片模型毛玻璃懸停選單與設定頁晶片資訊修復。
 - **Affected Files**：`work/studio/Info.plist`, `work/studio/build-app.sh`, `work/studio/src/Studio.swift`, `work/studio/src/CreativeAgentViews.swift`, `work/studio/src/LocalSkillRegistry.swift`, `work/studio/src/MultitrackModels.swift`, `work/studio/resources/creative_agent.py`
 

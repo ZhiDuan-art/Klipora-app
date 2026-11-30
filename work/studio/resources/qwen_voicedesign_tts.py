@@ -107,10 +107,31 @@ def cmd_status():
     })
 
 
+def is_venv_python_supported() -> bool:
+    vpy = venv_python()
+    if not vpy.is_file():
+        return False
+    try:
+        out = subprocess.check_output(
+            [str(vpy), "-c", "import sys; print(sys.version_info.major, sys.version_info.minor)"],
+            stderr=subprocess.DEVNULL,
+            text=True,
+            timeout=5,
+        ).strip()
+        maj, minor = map(int, out.split())
+        return maj == 3 and minor >= 10
+    except Exception:
+        return False
+
+
 def cmd_install():
     APP_SUPPORT.mkdir(parents=True, exist_ok=True)
     vpy = venv_python()
     uv = find_uv()
+
+    if VENV_DIR.exists() and not is_venv_python_supported():
+        emit({"stage": "偵測到不相容的舊版 Python 環境，正在重建 VoiceDesign 隔離環境…", "progress": 0.05})
+        shutil.rmtree(VENV_DIR, ignore_errors=True)
 
     emit({"stage": "建立 VoiceDesign MLX 隔離環境…", "progress": 0.08})
     if not vpy.is_file():

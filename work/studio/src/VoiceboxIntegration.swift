@@ -572,7 +572,7 @@ final class VoiceboxServiceController: ObservableObject {
     private var configChangeObserver: NSObjectProtocol? = nil
     private var activeServerHFTokenSet: Bool = false
 
-    private static func readStoredHuggingFaceToken() -> String? {
+    nonisolated static func readStoredHuggingFaceToken() -> String? {
         if let token = KeychainCredentialsStore.read(account: "huggingface_token"),
            !token.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             return token.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -2107,16 +2107,25 @@ final class VoiceboxServiceController: ObservableObject {
             await MainActor.run { self?.breezyVoiceProcess = proc }
 
             let handle = pipe.fileHandleForReading
+            let errLock = NSLock()
+            var capturedErrorDetail: String? = nil
+            var lastNonEmptyLine: String = ""
             handle.readabilityHandler = { fh in
                 let data = fh.availableData
                 guard !data.isEmpty, let chunk = String(data: data, encoding: .utf8) else { return }
                 for rawLine in chunk.split(separator: "\n") {
                     let line = String(rawLine).trimmingCharacters(in: .whitespacesAndNewlines)
+                    if line.isEmpty { continue }
                     if line.hasPrefix("{"),
                        let d = line.data(using: .utf8),
                        let obj = try? JSONSerialization.jsonObject(with: d) as? [String: Any] {
                         let stage = obj["stage"] as? String
                         let prog = obj["progress"] as? Double
+                        if let errMsg = obj["error"] as? String, !errMsg.isEmpty {
+                            errLock.lock()
+                            capturedErrorDetail = errMsg
+                            errLock.unlock()
+                        }
                         Task { @MainActor [weak self] in
                             guard let self else { return }
                             if let stage { self.breezyVoiceInstallStage = stage }
@@ -2131,6 +2140,10 @@ final class VoiceboxServiceController: ObservableObject {
                                 filename: self.breezyVoiceInstallStage
                             )
                         }
+                    } else {
+                        errLock.lock()
+                        lastNonEmptyLine = line
+                        errLock.unlock()
                     }
                 }
             }
@@ -2140,6 +2153,9 @@ final class VoiceboxServiceController: ObservableObject {
                 proc.waitUntilExit()
                 handle.readabilityHandler = nil
                 let exitCode = proc.terminationStatus
+                let errDetail = errLock.withLock {
+                    capturedErrorDetail ?? (lastNonEmptyLine.isEmpty ? nil : lastNonEmptyLine)
+                }
                 await MainActor.run { [weak self] in
                     guard let self else { return }
                     self.breezyVoiceProcess = nil
@@ -2151,7 +2167,8 @@ final class VoiceboxServiceController: ObservableObject {
                         self.breezyVoiceInstallStage = "BreezyVoice 台灣國語已就緒"
                         self.statusMessage = "MediaTek BreezyVoice（台灣國語 · 共用 68 聲線）安裝完成！"
                     } else if exitCode != 15 && exitCode != 9 {
-                        self.lastError = "BreezyVoice 安裝失敗（代碼 \(exitCode)），請確認網路連線與磁碟空間後重試。"
+                        let suffix = errDetail.map { "：\($0)" } ?? "，請確認網路連線與磁碟空間後重試。"
+                        self.lastError = "BreezyVoice 安裝失敗（代碼 \(exitCode)）\(suffix)"
                     }
                 }
             } catch {
@@ -2242,16 +2259,23 @@ final class VoiceboxServiceController: ObservableObject {
             await MainActor.run { self?.voiceDesignProcess = proc }
 
             let handle = pipe.fileHandleForReading
+            let errLock = NSLock()
+            var capturedErrorDetail: String? = nil
+            var lastNonEmptyLine: String = ""
             handle.readabilityHandler = { fh in
                 let data = fh.availableData
                 guard !data.isEmpty, let chunk = String(data: data, encoding: .utf8) else { return }
                 for rawLine in chunk.split(separator: "\n") {
                     let line = String(rawLine).trimmingCharacters(in: .whitespacesAndNewlines)
+                    if line.isEmpty { continue }
                     if line.hasPrefix("{"),
                        let d = line.data(using: .utf8),
                        let obj = try? JSONSerialization.jsonObject(with: d) as? [String: Any] {
                         let stage = obj["stage"] as? String
                         let prog = obj["progress"] as? Double
+                        if let errMsg = obj["error"] as? String, !errMsg.isEmpty {
+                            errLock.withLock { capturedErrorDetail = errMsg }
+                        }
                         Task { @MainActor [weak self] in
                             guard let self else { return }
                             if let stage { self.voiceDesignInstallStage = stage }
@@ -2266,6 +2290,8 @@ final class VoiceboxServiceController: ObservableObject {
                                 filename: self.voiceDesignInstallStage
                             )
                         }
+                    } else {
+                        errLock.withLock { lastNonEmptyLine = line }
                     }
                 }
             }
@@ -2274,6 +2300,9 @@ final class VoiceboxServiceController: ObservableObject {
                 proc.waitUntilExit()
                 handle.readabilityHandler = nil
                 let ok = proc.terminationStatus == 0
+                let errDetail = errLock.withLock {
+                    capturedErrorDetail ?? (lastNonEmptyLine.isEmpty ? nil : lastNonEmptyLine)
+                }
                 await MainActor.run { [weak self] in
                     guard let self else { return }
                     self.voiceDesignProcess = nil
@@ -2284,8 +2313,9 @@ final class VoiceboxServiceController: ObservableObject {
                         self.voiceDesignInstallProgress = 1.0
                         self.voiceDesignInstallStage = "Qwen3-TTS 1.7B VoiceDesign 已安裝完成！"
                         self.statusMessage = "Qwen3-TTS 1.7B VoiceDesign 安裝完成，現在可用文字描述自創聲線！"
-                    } else {
-                        self.lastError = "Qwen3-TTS 1.7B VoiceDesign 安裝未完成（代碼 \(proc.terminationStatus)），請確認網路後重試。"
+                    } else if proc.terminationStatus != 15 && proc.terminationStatus != 9 {
+                        let suffix = errDetail.map { "：\($0)" } ?? "，請確認網路後重試。"
+                        self.lastError = "Qwen3-TTS 1.7B VoiceDesign 安裝未完成（代碼 \(proc.terminationStatus)）\(suffix)"
                     }
                 }
             } catch {
@@ -3835,6 +3865,10 @@ struct VoiceboxStudioSectionView: View {
 
                     if isDownloading {
                         let progText: String = {
+                            if let fn = activeDL?.filename, !fn.isEmpty,
+                               let p = activeDL?.progress, p > 0 {
+                                return String(format: "%.0f%% · %@", p, fn)
+                            }
                             if let p = activeDL?.progress, p > 0 {
                                 return String(format: "下載中 %.0f%%", p)
                             }
@@ -3844,6 +3878,7 @@ struct VoiceboxStudioSectionView: View {
                             .font(.system(size: 11.5, weight: .semibold))
                             .foregroundStyle(vbCyan)
                             .lineLimit(1)
+                            .truncationMode(.tail)
                     } else {
                         Text("模型尚未下載")
                             .font(.system(size: 11.5))
@@ -3877,6 +3912,19 @@ struct VoiceboxStudioSectionView: View {
                 .padding(.vertical, 5)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(vbDarkWell, in: RoundedRectangle(cornerRadius: StudioTheme.Radius.well, style: .continuous))
+            }
+
+            if let err = controller.lastError, !err.isEmpty {
+                HStack(alignment: .top, spacing: 5) {
+                    Image(systemName: "exclamationmark.triangle.fill")
+                        .font(.system(size: 11.5))
+                        .foregroundStyle(vbRose)
+                    Text(err)
+                        .font(.system(size: 11))
+                        .foregroundStyle(vbRose)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
 
             if let caveat = option.caveat, !caveat.isEmpty {

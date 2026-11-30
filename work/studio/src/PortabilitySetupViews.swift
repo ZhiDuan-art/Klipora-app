@@ -664,6 +664,10 @@ final class PortabilitySetupManager: ObservableObject {
             repo_id = sys.argv[1]
             hub_root = Path(sys.argv[2])
             hub_root.mkdir(parents=True, exist_ok=True)
+            hf_token = (os.environ.get("KLIPORA_HF_TOKEN") or "").strip()
+            base_headers = {"User-Agent": "Klipora/1.2"}
+            if hf_token:
+                base_headers["Authorization"] = f"Bearer {hf_token}"
 
             repo_dir = hub_root / ("models--" + repo_id.replace("/", "--"))
             refs_dir = repo_dir / "refs"
@@ -671,7 +675,7 @@ final class PortabilitySetupManager: ObservableObject {
 
             # Fetch repo metadata for commit SHA
             meta_url = f"https://huggingface.co/api/models/{repo_id}"
-            with urllib.request.urlopen(meta_url, timeout=30) as r:
+            with urllib.request.urlopen(urllib.request.Request(meta_url, headers=base_headers), timeout=30) as r:
                 meta = json.loads(r.read().decode("utf-8"))
             sha = meta.get("sha") or "main"
             (refs_dir / "main").write_text(sha, encoding="utf-8")
@@ -681,7 +685,7 @@ final class PortabilitySetupManager: ObservableObject {
 
             def list_files(prefix=""):
                 url = f"https://huggingface.co/api/models/{repo_id}/tree/main" + (f"/{urllib.parse.quote(prefix)}" if prefix else "")
-                with urllib.request.urlopen(url, timeout=30) as r:
+                with urllib.request.urlopen(urllib.request.Request(url, headers=base_headers), timeout=30) as r:
                     items = json.loads(r.read().decode("utf-8"))
                 out = []
                 for it in items:
@@ -708,7 +712,7 @@ final class PortabilitySetupManager: ObservableObject {
                     continue
                 dl_url = f"https://huggingface.co/{repo_id}/resolve/main/{urllib.parse.quote(rel_path)}"
                 tmp = dest.with_suffix(dest.suffix + ".part")
-                req = urllib.request.Request(dl_url, headers={"User-Agent": "Klipora/1.1"})
+                req = urllib.request.Request(dl_url, headers=base_headers)
                 with urllib.request.urlopen(req, timeout=120) as resp, open(tmp, "wb") as f:
                     file_done = 0
                     while True:
@@ -728,11 +732,17 @@ final class PortabilitySetupManager: ObservableObject {
             let proc = Process()
             proc.executableURL = URL(fileURLWithPath: "/usr/bin/python3")
             proc.arguments = ["-u", "-c", script, repoID, cacheRoot]
+            var env = ProcessInfo.processInfo.environment
+            if let token = VoiceboxServiceController.readStoredHuggingFaceToken(), !token.isEmpty {
+                env["KLIPORA_HF_TOKEN"] = token
+            }
+            proc.environment = env
             let pipe = Pipe()
             proc.standardOutput = pipe
             proc.standardError = pipe
 
             let handle = pipe.fileHandleForReading
+            var lastErrorLine = ""
             do {
                 try proc.run()
                 var buffer = Data()
@@ -744,8 +754,9 @@ final class PortabilitySetupManager: ObservableObject {
                         let lineData = buffer.subdata(in: buffer.startIndex..<nl)
                         buffer.removeSubrange(buffer.startIndex...nl)
                         if let line = String(data: lineData, encoding: .utf8) {
-                            if line.hasPrefix("PROGRESS|") {
-                                let parts = line.split(separator: "|", maxSplits: 2)
+                            let trimmed = line.trimmingCharacters(in: .whitespacesAndNewlines)
+                            if trimmed.hasPrefix("PROGRESS|") {
+                                let parts = trimmed.split(separator: "|", maxSplits: 2)
                                 if parts.count == 3, let pct = Double(parts[1]) {
                                     let msg = String(parts[2])
                                     await MainActor.run {
@@ -753,19 +764,25 @@ final class PortabilitySetupManager: ObservableObject {
                                         self?.voiceModelDownloadStatus = msg
                                     }
                                 }
+                            } else if !trimmed.isEmpty {
+                                lastErrorLine = trimmed
                             }
                         }
                     }
                 }
                 proc.waitUntilExit()
                 let ok = proc.terminationStatus == 0
+                let errDetail = lastErrorLine
                 await MainActor.run {
                     self?.downloadingVoiceModelRepoID = nil
                     self?.voiceModelDownloadProgress = ok ? 1.0 : 0
                     self?.voiceModelDownloadStatus = ""
-                    self?.statusBannerMessage = ok
-                        ? "語音模型「\(displayName)」下載完成並已驗證就緒！"
-                        : "語音模型「\(displayName)」下載未完成，請確認網路後重試。"
+                    if ok {
+                        self?.statusBannerMessage = "語音模型「\(displayName)」下載完成並已驗證就緒！"
+                    } else {
+                        let suffix = errDetail.isEmpty ? "，請確認網路後重試。" : "：\(errDetail)"
+                        self?.statusBannerMessage = "語音模型「\(displayName)」下載未完成\(suffix)"
+                    }
                     self?.refreshAllLocalStates(app: app, userInitiated: true)
                 }
             } catch {
