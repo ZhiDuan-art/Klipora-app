@@ -1,5 +1,27 @@
 # Changelog & Debug Log / 更新與除錯紀錄
 
+## v1.2.1 — 2026-11-30 18:30 (UTC+8)
+### Live Animated AI Timeline Assembly, 60-Step History & Shortcuts, Pitch-Preserving Audio Speed, VideoToolbox / AV1 Export Fix, BreezyVoice Official G2PW & In-App Model Downloader Audit / 即時視覺化 AI 自動組軌、60 步步驟記錄器與完整快捷鍵、音訊變速不變調、硬體加速／AV1 匯出修復、BreezyVoice 官方注音前處理與 App 內模型下載全健檢
+- **硬體編碼器與 AV1 匯出修復（`timeline_render.py` & `MultitrackViews.swift`）**：
+  - 補齊 `H.264 硬體`（`h264_videotoolbox`）、`HEVC 硬體`（`hevc_videotoolbox` 8-bit / 10-bit）與 `AV1 (SVT-AV1)`（`libsvtav1` 8-bit / 10-bit）編碼器對應，並修正切換 `10-bit` 時覆蓋 `AV1` 選擇的問題，全部 8 組編碼／位元深度組合皆已實測正常輸出。
+- **即時視覺化 AI 自動組軌與原位替換配音（`CreativeAgentViews.swift` & `creative_agent.py`）**：
+  - 即時監聽 `timeline_actions.json`（含 `replaceAudioClips` 原位替換配音），AI 剪輯時自動切至剪輯頁、素材同步入庫並逐段動畫組裝時間軸軌道，且整段自動組軌合併為單一 Undo 步驟（具專案版本與序列防呆保護）。
+- **步驟記錄器（60 步 Undo/Redo）與完整剪輯快捷鍵（`MultitrackHistory.swift` & `Studio.swift`）**：
+  - 時間軸工具列新增 `↩` / `↪` / `步驟` 歷史記錄彈窗；支援 `⌘Z` / `⇧⌘Z` / `⌘Y` / `⌘C` / `⌘X` / `⌘V` / `⌘D` / `⌘A` / `⌘B` / `⌘+` / `⌘-` / `⌘0` / `⌘1`–`⌘3` / `Esc`（含文字輸入框焦點保護）。
+  - 刪除預設改為「保留空位、不自動移動後方素材」（`自動接合` 預設關閉）。
+- **音訊片段調速（`0.25x–4.0x` 變速不變調）（`MultitrackModels.swift` & `MultitrackViews.swift` & `timeline_render.py`）**：
+  - `AudioClip` 新增 `speed` 屬性，右側 Inspector 提供調速滑桿與 `0.75x / 1x / 1.15x / 1.25x / 1.5x / 2x` 快速預設；預覽採用原生 `.timeDomain` 保持原音高，匯出自動串接 `atempo` 濾鏡。
+- **創作畫面即時工具進度與中文 IME 輸入修復（`CreativeAgentViews.swift`）**：
+  - 創作對話即時顯示工具執行步驟與耗時心跳（自動辨識 BreezyVoice / Colab / Papercraft / FFmpeg）。
+  - 改用原生 `NSTextView`（`IMEAwarePlaceholderTextEditor`）精準偵測中文組字狀態，輸入注音／漢字當下立刻隱藏提示文字不再重疊，並支援原生草稿 Undo 與組字中 `⌘+Return` 提交。
+- **BreezyVoice 台灣國語官方注音前處理與 Apple Silicon 環境修復（`breezyvoice_tts.py`）**：
+  - 改用 `uv` 建立 CPython 3.11 隔離環境並自動重建舊版 Python 3.9 壞環境；接上聯發科官方 `text_normalize_new` + `G2PWConverter`（台灣破音字注音標註）+ 純 Python 數字正規化（免 `pynini`），補齊 `lightning` / `gdown` / `wget` 並鎖定 `diffusers<0.33` 與 `matplotlib<3.10`（避免 macOS 27 字型掃描報錯）。
+- **App 內全模型下載健檢與斷點續傳（`KliporaStartupViews.swift` & `PortabilitySetupViews.swift` & `VoiceboxIntegration.swift`）**：
+  - 修復 `Krea-2 Turbo BF16` 3 個 404 HuggingFace 連結；大檔下載改用 `/usr/bin/curl -fSL -C -` 搭配 `.part` 暫存檔，支援斷點續傳、即時 `GB / %` 進度、一鍵取消與自動帶入 `HF_TOKEN`，並補齊設定頁與語音工作室錯誤內嵌回顯。
+- **Affected Files**：`work/studio/Info.plist`, `work/studio/resources/dependency_manifest.json`, `work/studio/resources/timeline_render.py`, `work/studio/resources/creative_agent.py`, `work/studio/resources/breezyvoice_tts.py`, `work/studio/resources/qwen_voicedesign_tts.py`, `work/studio/src/Studio.swift`, `work/studio/src/MultitrackModels.swift`, `work/studio/src/MultitrackHistory.swift`, `work/studio/src/MultitrackViews.swift`, `work/studio/src/CreativeAgentViews.swift`, `work/studio/src/KliporaStartupViews.swift`, `work/studio/src/PortabilitySetupViews.swift`, `work/studio/src/VoiceboxIntegration.swift`
+
+---
+
 ## v1.2.0 — 2026-11-30 12:00 (UTC+8)
 ### AI Agent Create Home, Cross-Mac Dynamic Local Skills Hub (Papercraft & Agent Skills), Direct Multitrack Timeline Editing & Fairytale Papercraft Promo / 全新「創作」AI Agent 首頁、跨機動態本機 Skills 中心（原生支援 Codex `papercraft` 與多平台 Agent Skills）、AI Agent 直接操作多軌時間軸與 1.2 童話紙雕宣傳片
 - **全新「創作」AI Agent 首頁（`CreativeAgentViews.swift` & `creative_agent.py`）**：
@@ -10,17 +32,6 @@
   - 自動解析 `SKILL.md` YAML frontmatter（名稱、描述、版本、相容性），支援於介面中啟用／停用、重新掃描，以及從資料夾或 ZIP 匯入自訂 Skill；原生橋接 `papercraft` 3D 紙雕場景與語音驅動分鏡流程。
 - **AI Agent 直接操作多軌時間軸與自動回流剪輯（`project_snapshot.json` + `timeline_actions.json`）**：
   - Agent 可即時讀取目前專案的軌道快照，並透過 `timeline_actions.json` 直接將生成的影片、紙雕場景、旁白音軌、配樂與字幕批次寫入 Klipora 多軌時間軸（預設採安全非破壞性 `append` 策略，完整保留使用者既有剪輯）。
-- **BreezyVoice 台灣國語品質與依賴強化 ＋ 剪輯器音訊調速（`v1.2.0` 更新）**：
-  - **BreezyVoice 官方注音前處理與 Apple Silicon 相容**：接上聯發科 `text_normalize_new` + `G2PWConverter`（台灣破音字注音標註）+ 純 Python 數字正規化（免 `pynini`），補齊 `lightning` / `gdown` / `wget` 並鎖定 `diffusers<0.33` 與 `matplotlib<3.10`（避免 macOS 27 字型掃描報錯）。
-  - **音訊片段調速（`0.25x–4.0x` 變速不變調）**：`AudioClip` 支援 `speed`（含右側 Inspector 滑桿與 `0.75x / 1x / 1.15x / 1.25x / 1.5x / 2x` 快速鍵、原生 `.timeDomain` 保持原音高預覽，以及 `timeline_render.py` 匯出 `atempo` 串接）。
-- **編輯器與創作工作台體驗升級（`v1.2.0` 體驗更新 · 經 Codex CLI 審查與實機驗證）**：
-  - **即時視覺化 AI 自動組軌**：即時監聽 `timeline_actions.json`（含 `replaceAudioClips` 原位替換配音），自動切至剪輯頁、素材同步入庫並逐段動畫組裝軌道，合併為單一 Undo 步驟。
-  - **步驟記錄器（60 步 Undo/Redo）與完整快捷鍵**：時間軸工具列加入 `↩` / `↪` / `步驟` 歷史記錄彈窗；支援 `⌘Z` / `⇧⌘Z` / `⌘C` / `⌘X` / `⌘V` / `⌘D` / `⌘A` / `⌘B` / `⌘1`–`⌘3` / `Esc`（含文字輸入框焦點保護），並將刪除預設改為「保留空位、不自動移動後方素材」（`自動接合` 預設關閉）。
-  - **創作畫面即時工具進度與中文 IME 輸入修復**：即時顯示工具執行步驟與耗時心跳（自動辨識 BreezyVoice / Colab / Papercraft / FFmpeg）；改用原生 `NSTextView` 偵測中文組字狀態，輸入注音／漢字當下立刻隱藏提示文字不再重疊，並支援原生草稿 Undo 與組字中 `⌘+Return` 提交。
-- **App 內全模型下載健檢與修復（`v1.2.0` 熱修）**：
-  - **BreezyVoice 台灣國語**：改用 `uv` 建立 CPython 3.11 隔離環境、自動重建舊版 Python 3.9 壞環境、`WeTextProcessing`（`pynini`）改為 Apple Silicon 容錯安裝，並於語音工作室下載條即時顯示階段與內嵌錯誤原因。
-  - **新手引導大檔下載**：修復 `Krea-2 Turbo BF16` 3 個 404 HuggingFace 連結（移除多餘 `split_files/` 並更新精確容量）；改為 `/usr/bin/curl -fSL -C -` 搭配 `.part` 暫存檔，支援斷點續傳、每 0.5 秒更新真實 `GB / %` 進度、即時取消與自動帶入 `HF_TOKEN`。
-  - **設定頁語音模型管理 & VoiceDesign**：自動帶入 `KLIPORA_HF_TOKEN`、補齊 stderr 錯誤回顯與 `voicedesign-venv` 舊版 Python 自動重建。
 - **整合 `v1.1.8` 更新**：包含 `Z-Image Turbo FP8（16GB 輕量版）`、本機模型硬體建議標註、Colab 影片模型毛玻璃懸停選單與設定頁晶片資訊修復。
 - **Affected Files**：`work/studio/Info.plist`, `work/studio/build-app.sh`, `work/studio/src/Studio.swift`, `work/studio/src/CreativeAgentViews.swift`, `work/studio/src/LocalSkillRegistry.swift`, `work/studio/src/MultitrackModels.swift`, `work/studio/resources/creative_agent.py`
 

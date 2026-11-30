@@ -12,7 +12,7 @@
 
 [![Platform](https://img.shields.io/badge/macOS-14.0%2B%20Apple%20Silicon-111113?style=flat-square)](#硬體需求建議)
 [![Languages](https://img.shields.io/badge/支援語言-繁中%20%7C%20简中%20%7C%20EN%20%7C%20日本語%20%7C%20한국어-4F8BFF?style=flat-square)](#5-國語言在地化)
-[![Release](https://img.shields.io/badge/下載-v1.2.0%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.0)
+[![Release](https://img.shields.io/badge/下載-v1.2.1%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.1)
 [![贊助支持](https://img.shields.io/badge/%E8%B4%8A%E5%8A%A9%E6%94%AF%E6%8C%81-%E2%9D%A4%20Portaly-EA4AAA?style=flat-square)](https://portaly.cc/chihtuan)
 [![更新與除錯紀錄](https://img.shields.io/badge/%E6%9B%B4%E6%96%B0%E8%88%87%E9%99%A4%E9%8C%AF%E7%B4%80%E9%8C%84-CHANGELOG-2B2B30?style=flat-square)](../CHANGELOG.md)
 
@@ -20,7 +20,7 @@
 
 ---
 
-> **最新發布 — `v1.2.0`（2026-11-30）**：全新推出 **「創作」AI Agent 首頁（`[ 創作 | 生成 | 剪輯 ]`）**、**跨機動態本機 Skills 中心**（自動偵測 Codex `papercraft` / `.agents` / Claude Code / Antigravity 技能並支援資料夾與 ZIP 匯入，零寫死路徑）、**AI Agent 直接操作多軌時間軸**（安全非破壞性自動把影片、旁白、配樂與字幕組軌進剪輯台）；同步納入 **`Z-Image Turbo FP8`（16GB 輕量版）**、本機模型硬體建議標註與 Colab 毛玻璃懸停選單。查看完整 **[更新與除錯紀錄（CHANGELOG.md）](../CHANGELOG.md)** · **[下載 v1.2.0 DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.0)**。
+> **最新發布 — `v1.2.1`（2026-11-30）**：修復 **H.264 / HEVC 硬體加速與 AV1 (SVT-AV1, 8/10-bit) 匯出**，新增 **即時視覺化 AI 自動組軌**、**60 步步驟記錄器與完整剪輯快捷鍵**、**音訊片段變速不變調（`0.25x–4.0x`）**、**中文 IME 輸入框修復**、**BreezyVoice 官方注音前處理與 Apple Silicon 安裝修復**，以及 **App 內模型斷點續傳下載**。查看完整 **[更新與除錯紀錄（CHANGELOG.md）](../CHANGELOG.md)** · **[下載 v1.2.1 DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.1)**。
 
 ## 實機操作宣傳影片（`v1.2.0` 童話紙雕版）
 
@@ -96,7 +96,7 @@ https://github.com/user-attachments/assets/e8b7f079-5c4e-4485-b661-e9e10f96c248
 ## 安裝方式
 
 ### 方式一：直接下載 `.dmg` 安裝檔（推薦）
-1. 前往 [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.0) 下載 **`Klipora-1.2.0-arm64.dmg`**。
+1. 前往 [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.1) 下載 **`Klipora-1.2.1-arm64.dmg`**。
 2. 將 **Klipora.app** 拖曳至 **Applications** 資料夾。
 3. 首次開啟時若 macOS 提示無法驗證開發者（內測簽章版），請對 `Klipora.app` **按右鍵 → 打開 → 打開**。
 4. 跟著內建 4 步驟安裝引導即可完成硬體檢測、ComfyUI 連線與模型下載。

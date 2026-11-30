@@ -12,7 +12,7 @@
 
 [![Platform](https://img.shields.io/badge/macOS-14.0%2B%20Apple%20Silicon-111113?style=flat-square)](#推奨動作環境)
 [![Languages](https://img.shields.io/badge/対応言語-繁中%20%7C%20简中%20%7C%20EN%20%7C%20日本語%20%7C%20한국어-4F8BFF?style=flat-square)](#5ヶ国語ローカライズ)
-[![Release](https://img.shields.io/badge/ダウンロード-v1.2.0%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.0)
+[![Release](https://img.shields.io/badge/ダウンロード-v1.2.1%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.1)
 [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4%20Support%20Klipora-EA4AAA?style=flat-square)](https://portaly.cc/chihtuan)
 [![更新・デバッグ履歴](https://img.shields.io/badge/Changelog-Debug%20Log-2B2B30?style=flat-square)](../CHANGELOG.md)
 
@@ -20,7 +20,7 @@
 
 ---
 
-> **最新リリース — `v1.2.0`（2026-11-30）**：新設の **「作成（Create）」AI Agent ホーム（`[ 作成 | 生成 | 編集 ]`）**、**クロス Mac 動的ローカル Skills ハブ**（Codex `papercraft`・`.agents`・Claude Code・Antigravity のスキルをハードコードなしで自動検出＋フォルダ/ZIP インポート）、**AI Agent によるマルチトラックタイムライン直接編集**（映像・ナレーション・BGM・字幕を非破壊で自動配置）を搭載。さらに **`Z-Image Turbo FP8`（16GB 軽量版）**、ハードウェア推奨バッジ、Colab 半透明ホバー解説メニューも統合しました。詳細は **[CHANGELOG.md](../CHANGELOG.md)** · **[v1.2.0 DMG をダウンロード](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.0)**。
+> **最新リリース — `v1.2.1`（2026-11-30）**：**H.264 / HEVC ハードウェア（VideoToolbox）＆ AV1（SVT-AV1, 8/10-bit）書き出し修正**、**リアルタイム視覚化 AI 自動タイムライン編集**、**60 ステップ履歴（Undo/Redo）＆フル NLE ショートカット**、**ピッチ保持オーディオ速度調整（`0.25x–4.0x`）**、**IME プレースホルダー重なり修正**、**BreezyVoice 公式 G2PW＆Apple Silicon インストーラー修正**、および **レジューム対応アプリ内モデルダウンローダー**を搭載。詳細は **[CHANGELOG.md](../CHANGELOG.md)** · **[v1.2.1 DMG をダウンロード](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.1)**。
 
 ## 実機デモ動画（`v1.2.0` 童話ペーパークラフト版）
 
@@ -90,7 +90,7 @@ https://github.com/user-attachments/assets/cc1d94fc-a790-42d0-917a-f2ca4bbc4517
 
 ## インストール方法
 
-1. [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.0) から **`Klipora-1.2.0-arm64.dmg`** をダウンロードし、**Klipora.app** を **Applications** へドラッグします。
+1. [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.1) から **`Klipora-1.2.1-arm64.dmg`** をダウンロードし、**Klipora.app** を **Applications** へドラッグします。
 2. 初回起動時に警告が表示された場合は、**Klipora.app を右クリック → 開く → 開く** で起動してください。
 3. Codex や各種 AI エージェントに `https://github.com/ZhiDuan-art/Klipora-app` を渡し、**[DEPLOY_WITH_AI.md](../DEPLOY_WITH_AI.md)** に従って自動セットアップすることも可能です。
 
