@@ -1334,6 +1334,7 @@ struct AudioClip: Codable, Identifiable, Equatable {
     var fadeOut: Double
     var voiceCleanup: Bool
     var audioEffect: String
+    var speed: Double
     var keyframes: [ClipKeyframe]
 
     init(
@@ -1348,6 +1349,7 @@ struct AudioClip: Codable, Identifiable, Equatable {
         fadeOut: Double = 0,
         voiceCleanup: Bool = false,
         audioEffect: String = "none",
+        speed: Double = 1.0,
         keyframes: [ClipKeyframe] = []
     ) {
         self.id = id
@@ -1361,12 +1363,13 @@ struct AudioClip: Codable, Identifiable, Equatable {
         self.fadeOut = fadeOut
         self.voiceCleanup = voiceCleanup
         self.audioEffect = audioEffect
+        self.speed = min(4.0, max(0.25, speed.isFinite ? speed : 1.0))
         self.keyframes = keyframes
     }
 
     private enum CodingKeys: String, CodingKey {
         case id, path, timelineStart, sourceStart, sourceEnd, volume, muted, fadeIn, fadeOut
-        case voiceCleanup, audioEffect, keyframes
+        case voiceCleanup, audioEffect, speed, keyframes
     }
 
     init(from decoder: Decoder) throws {
@@ -1382,6 +1385,8 @@ struct AudioClip: Codable, Identifiable, Equatable {
         fadeOut = try c.decodeIfPresent(Double.self, forKey: .fadeOut) ?? 0
         voiceCleanup = try c.decodeIfPresent(Bool.self, forKey: .voiceCleanup) ?? false
         audioEffect = try c.decodeIfPresent(String.self, forKey: .audioEffect) ?? "none"
+        let rawSpeed = try c.decodeIfPresent(Double.self, forKey: .speed) ?? 1.0
+        speed = min(4.0, max(0.25, rawSpeed.isFinite ? rawSpeed : 1.0))
         keyframes = try c.decodeIfPresent([ClipKeyframe].self, forKey: .keyframes) ?? []
     }
 }
@@ -1966,6 +1971,7 @@ struct MultitrackTimeline: Codable, Equatable {
                     "fadeOut": MultitrackLayout.roundTime(seg.clip.fadeOut),
                     "voiceCleanup": seg.clip.voiceCleanup,
                     "audioEffect": seg.clip.audioEffect,
+                    "speed": min(4.0, max(0.25, seg.clip.speed.isFinite ? seg.clip.speed : 1.0)),
                     "keyframes": seg.clip.keyframes.map { $0.toDict() }
                 ]
                 if seg.clip.sourceEnd == nil && seg.sourceDuration == nil {
@@ -2518,7 +2524,9 @@ struct MultitrackLayout: Equatable {
                 let rawLen = srcEnd - srcStart
                 let withinSource = probed.map { srcEnd <= $0 + 0.15 } ?? true
                 let valid = srcStart >= 0 && rawLen >= TimelineLayout.minClipDuration - 1e-4 && withinSource
-                let safeLen = max(TimelineLayout.minClipDuration, rawLen.isFinite ? rawLen : TimelineLayout.defaultStillDuration)
+                let safeSourceLen = max(TimelineLayout.minClipDuration, rawLen.isFinite ? rawLen : TimelineLayout.defaultStillDuration)
+                let safeSpeed = min(4.0, max(0.25, clip.speed.isFinite ? clip.speed : 1.0))
+                let timelineLen = max(TimelineLayout.minClipDuration, safeSourceLen / safeSpeed)
                 let gain = (track.muted || clip.muted) ? 0.0 : max(0, min(2.0, clip.volume) * max(0, min(2.0, track.volume)))
                 return AudioSegmentLayout(
                     id: clip.id,
@@ -2526,11 +2534,11 @@ struct MultitrackLayout: Equatable {
                     trackIndex: trackIdx,
                     clip: clip,
                     sourceStart: srcStart,
-                    sourceEnd: srcStart + safeLen,
+                    sourceEnd: srcStart + safeSourceLen,
                     sourceDuration: probed,
-                    duration: safeLen,
+                    duration: timelineLen,
                     timelineStart: tStart,
-                    timelineEnd: tStart + safeLen,
+                    timelineEnd: tStart + timelineLen,
                     effectiveVolume: gain,
                     isTrimValid: valid,
                     loadError: durationErrors[clip.path]
@@ -2948,7 +2956,8 @@ struct MultitrackLayout: Equatable {
                     fadeFactor = min(fadeFactor, max(0, remaining / seg.clip.fadeOut))
                 }
 
-                var sourceTime = seg.sourceStart + localTime
+                let safeSpeed = min(4.0, max(0.25, seg.clip.speed.isFinite ? seg.clip.speed : 1.0))
+                var sourceTime = seg.sourceStart + localTime * safeSpeed
                 if let maxDur = seg.sourceDuration, maxDur > 0 {
                     sourceTime = min(max(0, sourceTime), max(0, maxDur - 0.002))
                 }
@@ -3330,6 +3339,7 @@ struct MultitrackLayout: Equatable {
             asset = created
         }
         let item = AVPlayerItem(asset: asset)
+        item.audioTimePitchAlgorithm = .timeDomain
         slot.itemGeneration &+= 1
         let expectedGen = slot.itemGeneration
         slot.itemReady = false
@@ -3784,10 +3794,11 @@ struct MultitrackLayout: Equatable {
                     continue
                 }
             }
+            let targetAudioRate = Float(min(4.0, max(0.25, aLayer.segment.clip.speed.isFinite ? aLayer.segment.clip.speed : 1.0)))
             s.syncedClipID = aLayer.segment.id
             s.desiredSourceTime = max(0, aLayer.sourceTime)
             s.desiredExactSeek = true
-            s.desiredPlayRate = 1.0
+            s.desiredPlayRate = targetAudioRate
             s.shouldStayPaused = false
             s.player.isMuted = aLayer.currentGain <= 0.0001
             s.player.volume = aLayer.currentGain
@@ -3811,11 +3822,11 @@ struct MultitrackLayout: Equatable {
                                 return
                             }
                             guard let self, self.isPlaying, !s.shouldStayPaused, s.syncedClipID == aLayer.segment.id else { return }
-                            s.player.play()
+                            s.player.rate = targetAudioRate
                         }
                     }
-                } else if s.player.rate == 0 {
-                    s.player.play()
+                } else if abs(s.player.rate - targetAudioRate) > 0.01 {
+                    s.player.rate = targetAudioRate
                 }
             }
         }
@@ -4940,7 +4951,8 @@ extension Studio {
             status = "播放頭距離音訊邊緣過近（每段需至少 0.1 秒）。"
             return nil
         }
-        let splitSource = MultitrackLayout.roundTime(seg.sourceStart + offset)
+        let safeSpeed = min(4.0, max(0.25, seg.clip.speed.isFinite ? seg.clip.speed : 1.0))
+        let splitSource = MultitrackLayout.roundTime(seg.sourceStart + offset * safeSpeed)
         var left = seg.clip
         left.sourceEnd = splitSource
         left.fadeOut = 0

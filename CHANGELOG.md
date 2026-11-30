@@ -10,6 +10,9 @@
   - 自動解析 `SKILL.md` YAML frontmatter（名稱、描述、版本、相容性），支援於介面中啟用／停用、重新掃描，以及從資料夾或 ZIP 匯入自訂 Skill；原生橋接 `papercraft` 3D 紙雕場景與語音驅動分鏡流程。
 - **AI Agent 直接操作多軌時間軸與自動回流剪輯（`project_snapshot.json` + `timeline_actions.json`）**：
   - Agent 可即時讀取目前專案的軌道快照，並透過 `timeline_actions.json` 直接將生成的影片、紙雕場景、旁白音軌、配樂與字幕批次寫入 Klipora 多軌時間軸（預設採安全非破壞性 `append` 策略，完整保留使用者既有剪輯）。
+- **BreezyVoice 台灣國語品質與依賴強化 ＋ 剪輯器音訊調速（`v1.2.0` 更新）**：
+  - **BreezyVoice 官方注音前處理與 Apple Silicon 相容**：接上聯發科 `text_normalize_new` + `G2PWConverter`（台灣破音字注音標註）+ 純 Python 數字正規化（免 `pynini`），補齊 `lightning` / `gdown` / `wget` 並鎖定 `diffusers<0.33` 與 `matplotlib<3.10`（避免 macOS 27 字型掃描報錯）。
+  - **音訊片段調速（`0.25x–4.0x` 變速不變調）**：`AudioClip` 支援 `speed`（含右側 Inspector 滑桿與 `0.75x / 1x / 1.15x / 1.25x / 1.5x / 2x` 快速鍵、原生 `.timeDomain` 保持原音高預覽，以及 `timeline_render.py` 匯出 `atempo` 串接）。
 - **編輯器與創作工作台體驗升級（`v1.2.0` 體驗更新 · 經 Codex CLI 審查與實機驗證）**：
   - **即時視覺化 AI 自動組軌**：即時監聽 `timeline_actions.json`（含 `replaceAudioClips` 原位替換配音），自動切至剪輯頁、素材同步入庫並逐段動畫組裝軌道，合併為單一 Undo 步驟。
   - **步驟記錄器（60 步 Undo/Redo）與完整快捷鍵**：時間軸工具列加入 `↩` / `↪` / `步驟` 歷史記錄彈窗；支援 `⌘Z` / `⇧⌘Z` / `⌘C` / `⌘X` / `⌘V` / `⌘D` / `⌘A` / `⌘B` / `⌘1`–`⌘3` / `Esc`（含文字輸入框焦點保護），並將刪除預設改為「保留空位、不自動移動後方素材」（`自動接合` 預設關閉）。

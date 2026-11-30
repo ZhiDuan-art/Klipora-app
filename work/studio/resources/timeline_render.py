@@ -937,6 +937,7 @@ class _PreparedAudioClip:
     track_volume: float = 1.0
     voice_cleanup: bool = False
     audio_effect: str = "none"
+    speed: float = 1.0
     keyframes: list[dict[str, Any]] = field(default_factory=list)
 
 
@@ -2172,10 +2173,12 @@ def export_multitrack(
                     f"音訊軌「{track_name}」片段 {path.name} 時間範圍無效（來源長度 {probed_dur:.2f} 秒）。"
                 )
 
+            a_speed = _clamp(_parse_float(raw_clip.get("speed"), 1.0), 0.25, 4.0)
+            timeline_dur = max(0.01, clip_dur / a_speed)
             clip_vol = _clamp(_parse_float(raw_clip.get("volume"), 1.0), 0.0, 2.0)
             eff_vol = max(0.0, track_vol * clip_vol)
-            fade_in = min(max(0.0, _parse_float(raw_clip.get("fadeIn"), 0.0)), clip_dur)
-            fade_out = min(max(0.0, _parse_float(raw_clip.get("fadeOut"), 0.0)), clip_dur)
+            fade_in = min(max(0.0, _parse_float(raw_clip.get("fadeIn"), 0.0)), timeline_dur)
+            fade_out = min(max(0.0, _parse_float(raw_clip.get("fadeOut"), 0.0)), timeline_dur)
             a_voice_cleanup = bool(raw_clip.get("voiceCleanup", False))
             a_audio_effect = _parse_audio_effect(raw_clip.get("audioEffect"))
             a_keyframes = _parse_keyframes(raw_clip.get("keyframes"))
@@ -2188,13 +2191,14 @@ def export_multitrack(
                     timeline_start=t_start,
                     source_start=s_start,
                     source_end=min(s_end, probed_dur),
-                    duration=clip_dur,
+                    duration=timeline_dur,
                     effective_volume=eff_vol,
                     track_volume=track_vol,
                     fade_in=fade_in,
                     fade_out=fade_out,
                     voice_cleanup=a_voice_cleanup,
                     audio_effect=a_audio_effect,
+                    speed=a_speed,
                     keyframes=a_keyframes,
                 )
             )
@@ -2598,6 +2602,16 @@ def export_multitrack(
             f"atrim=start={aclip.source_start:.9f}:end={aclip.source_end:.9f}",
             "asetpts=PTS-STARTPTS",
         ]
+        if abs(aclip.speed - 1.0) > 1e-3:
+            rem_spd = aclip.speed
+            while rem_spd > 2.0 + 1e-6:
+                achain.append("atempo=2.0")
+                rem_spd /= 2.0
+            while rem_spd < 0.5 - 1e-6:
+                achain.append("atempo=0.5")
+                rem_spd /= 0.5
+            achain.append(f"atempo={rem_spd:.6f}")
+            achain.append("asetpts=PTS-STARTPTS")
         achain.extend(_build_audio_fx_filters(aclip.voice_cleanup, aclip.audio_effect))
         kf_vol = _build_keyframe_expr(aclip.keyframes, "volume", aclip.effective_volume, 0.0, time_var="t")
         if kf_vol is not None:

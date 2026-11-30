@@ -5370,6 +5370,32 @@ struct MultitrackInspectorView: View {
                     disabled: app.busy || locked || clip.muted
                 )
                 compactSliderRow(
+                    title: "速度",
+                    valueText: String(format: "%.2fx", clip.speed),
+                    value: Binding(
+                        get: { clip.speed },
+                        set: { val in
+                            let snapped = (min(4.0, max(0.25, val)) * 20).rounded() / 20
+                            app.updateAudioClipProperties(id: seg.id) { $0.speed = snapped }
+                        }
+                    ),
+                    range: 0.25...4.0,
+                    disabled: app.busy || locked
+                )
+                HStack(spacing: 4) {
+                    ForEach([0.75, 1.0, 1.15, 1.25, 1.5, 2.0], id: \.self) { preset in
+                        let isCur = abs(clip.speed - preset) < 0.02
+                        Button(String(format: preset == floor(preset) ? "%.0fx" : "%.2gx", preset)) {
+                            app.updateAudioClipProperties(id: seg.id) { $0.speed = preset }
+                        }
+                        .buttonStyle(.bordered)
+                        .buttonBorderShape(.capsule)
+                        .controlSize(.mini)
+                        .tint(isCur ? mtCyanAccent : .secondary)
+                        .disabled(app.busy || locked)
+                    }
+                }
+                compactSliderRow(
                     title: "淡入",
                     valueText: String(format: "%.1fs", clip.fadeIn),
                     value: Binding(get: { clip.fadeIn }, set: { val in app.updateAudioClipProperties(id: seg.id) { $0.fadeIn = min(seg.duration * 0.5, max(0, val)) } }),

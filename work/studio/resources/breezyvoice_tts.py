@@ -161,8 +161,12 @@ def cmd_install(_args):
         "onnxruntime",
         "huggingface_hub",
         "HyperPyYAML",
+        "lightning",
+        "gdown",
+        "matplotlib<3.10",
+        "wget",
         "conformer==0.3.2",
-        "diffusers>=0.29.0",
+        "diffusers>=0.29.0,<0.33.0",
         "hydra-core",
         "omegaconf",
         "inflect",
@@ -264,6 +268,56 @@ def cmd_synthesize(args):
     if matcha_dir.is_dir():
         sys.path.insert(0, str(matcha_dir))
 
+    os.environ["MPLBACKEND"] = "Agg"
+
+    # Install lightweight pure-Python `tn` shim when WeTextProcessing/pynini is unavailable on Apple Silicon
+    try:
+        import tn.chinese.normalizer  # type: ignore  # noqa: F401
+    except Exception:
+        import re
+        import types
+
+        _DIGITS = {"0": "零", "1": "一", "2": "二", "3": "三", "4": "四", "5": "五", "6": "六", "7": "七", "8": "八", "9": "九"}
+
+        def _zh_num_str(raw: str) -> str:
+            if "." in raw:
+                int_part, frac_part = raw.split(".", 1)
+                return _zh_num_str(int_part) + "點" + "".join(_DIGITS.get(c, c) for c in frac_part)
+            if len(raw) == 2 and raw.isdigit():
+                a, b = raw[0], raw[1]
+                tens = "十" if a == "1" else (_DIGITS[a] + "十")
+                return tens + ("" if b == "0" else _DIGITS[b])
+            return "".join(_DIGITS.get(c, c) for c in raw)
+
+        class _ZhNormalizer:
+            def __init__(self, *a, **kw):
+                pass
+
+            def normalize(self, text: str) -> str:
+                s = re.sub(r"(\d+(?:\.\d+)?)%", lambda m: "百分之" + _zh_num_str(m.group(1)), text)
+                s = re.sub(r"\d+(?:\.\d+)?", lambda m: _zh_num_str(m.group(0)), s)
+                return s
+
+        class _EnNormalizer:
+            def __init__(self, *a, **kw):
+                pass
+
+            def normalize(self, text: str) -> str:
+                return text
+
+        tn_mod = types.ModuleType("tn")
+        tn_zh = types.ModuleType("tn.chinese")
+        tn_zh_norm = types.ModuleType("tn.chinese.normalizer")
+        tn_en = types.ModuleType("tn.english")
+        tn_en_norm = types.ModuleType("tn.english.normalizer")
+        tn_zh_norm.Normalizer = _ZhNormalizer
+        tn_en_norm.Normalizer = _EnNormalizer
+        sys.modules["tn"] = tn_mod
+        sys.modules["tn.chinese"] = tn_zh
+        sys.modules["tn.chinese.normalizer"] = tn_zh_norm
+        sys.modules["tn.english"] = tn_en
+        sys.modules["tn.english.normalizer"] = tn_en_norm
+
     import inspect
     import torch
     import torchaudio
@@ -272,16 +326,24 @@ def cmd_synthesize(args):
     if args.seed is not None:
         torch.manual_seed(int(args.seed))
 
-    emit({"stage": "正在載入 MediaTek BreezyVoice 模型…", "progress": 0.25})
-    # mtkresearch/BreezyVoice defines CustomCosyVoice in single_inference.py with the updated frontend signature
+    emit({"stage": "正在載入 MediaTek BreezyVoice 模型與台灣國語注音引擎…", "progress": 0.25})
+    # mtkresearch/BreezyVoice defines CustomCosyVoice + get_bopomofo_rare in single_inference.py
+    get_bopomofo_rare = None
+    g2pw_conv = None
     try:
-        from single_inference import CustomCosyVoice
+        from single_inference import CustomCosyVoice, get_bopomofo_rare as _gbr
         cosyvoice = CustomCosyVoice(str(MODEL_DIR))
+        get_bopomofo_rare = _gbr
+        try:
+            from g2pw import G2PWConverter
+            g2pw_conv = G2PWConverter()
+        except Exception:
+            g2pw_conv = None
     except Exception:
         from cosyvoice.cli.cosyvoice import CosyVoice
         cosyvoice = CosyVoice(str(MODEL_DIR))
 
-    # Load reference audio at 16 kHz mono as expected by CosyVoice / BreezyVoice
+    # Load full reference audio at 16 kHz mono so it matches ref_text 1:1 (truncating audio without truncating ref_text causes LLM hallucination/stretching)
     prompt_speech_16k = load_wav(str(ref_audio), 16000)
     prompt_text = (args.ref_text or "").strip()
 
@@ -296,12 +358,31 @@ def cmd_synthesize(args):
         except Exception:
             prompt_text = ""
 
-    emit({"stage": "正在以台灣國語聲紋合成語音…", "progress": 0.55})
+    emit({"stage": "正在以台灣國語注音標註與聲紋合成語音…", "progress": 0.55})
     target_text = args.text.strip()
+
+    # Apply MediaTek official text_normalize_new + G2PWConverter Taiwanese Bopomofo disambiguation
+    use_no_normalize = False
+    if prompt_text and hasattr(cosyvoice, "inference_zero_shot_no_normalize"):
+        try:
+            if hasattr(cosyvoice.frontend, "text_normalize_new"):
+                norm_prompt = cosyvoice.frontend.text_normalize_new(prompt_text, split=False)
+                norm_target = cosyvoice.frontend.text_normalize_new(target_text, split=False)
+            else:
+                norm_prompt = prompt_text
+                norm_target = target_text
+            if get_bopomofo_rare is not None and g2pw_conv is not None:
+                norm_prompt = get_bopomofo_rare(norm_prompt, g2pw_conv)
+                norm_target = get_bopomofo_rare(norm_target, g2pw_conv)
+            prompt_text = norm_prompt
+            target_text = norm_target
+            use_no_normalize = True
+        except Exception:
+            use_no_normalize = False
 
     chunks = []
     if prompt_text:
-        fn = cosyvoice.inference_zero_shot
+        fn = cosyvoice.inference_zero_shot_no_normalize if use_no_normalize else cosyvoice.inference_zero_shot
         sig = inspect.signature(fn)
         if "stream" in sig.parameters:
             res = fn(target_text, prompt_text, prompt_speech_16k, stream=False)
@@ -330,6 +411,15 @@ def cmd_synthesize(args):
 
     wav = torch.cat(chunks, dim=1) if len(chunks) > 1 else chunks[0]
     sr = getattr(cosyvoice, "sample_rate", 22050)
+    # Trim leading/trailing near-silence (keep 40ms natural breath padding)
+    abs_wav = wav.abs().max(dim=0).values
+    nz = torch.nonzero(abs_wav > 0.008, as_tuple=False).flatten()
+    if nz.numel() > 0:
+        pad = int(sr * 0.04)
+        s0 = max(0, int(nz[0].item()) - pad)
+        s1 = min(int(wav.shape[1]), int(nz[-1].item()) + pad)
+        if s1 - s0 > int(sr * 0.15):
+            wav = wav[:, s0:s1]
     torchaudio.save(str(out_path), wav.cpu(), sr)
     duration = float(wav.shape[1]) / float(sr)
     emit({"ok": True, "output": str(out_path), "duration": round(duration, 3), "sample_rate": sr})
