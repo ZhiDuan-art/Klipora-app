@@ -2,6 +2,9 @@
 
 ## v1.2.1 — 2026-11-30 18:30 (UTC+8)
 ### Live Animated AI Timeline Assembly, 60-Step History & Shortcuts, Pitch-Preserving Audio Speed, VideoToolbox / AV1 Export Fix, BreezyVoice Official G2PW & In-App Model Downloader Audit / 即時視覺化 AI 自動組軌、60 步步驟記錄器與完整快捷鍵、音訊變速不變調、硬體加速／AV1 匯出修復、BreezyVoice 官方注音前處理與 App 內模型下載全健檢
+- **首次安裝引導 Google Colab 連線修復（`KliporaStartupViews.swift` & `colab_login.py`）**：
+  - 首次安裝引導第 3 步補齊 **Google OAuth 授權碼貼上欄位與「送出授權碼」按鈕**、取消登入流程與重開授權頁按鈕，並補上 CLI 安裝進度與錯誤回饋顯示。
+  - 一鍵安裝 `google-colab-cli` 新增 **自動補裝 `uv`**（全新 Mac 免預裝 `uv`），並強化 `colab_login.py` 在 GUI App 精簡 `PATH` 下解析 Python 的穩定性。
 - **硬體編碼器與 AV1 匯出修復（`timeline_render.py` & `MultitrackViews.swift`）**：
   - 補齊 `H.264 硬體`（`h264_videotoolbox`）、`HEVC 硬體`（`hevc_videotoolbox` 8-bit / 10-bit）與 `AV1 (SVT-AV1)`（`libsvtav1` 8-bit / 10-bit）編碼器對應，並修正切換 `10-bit` 時覆蓋 `AV1` 選擇的問題，全部 8 組編碼／位元深度組合皆已實測正常輸出。
 - **即時視覺化 AI 自動組軌與原位替換配音（`CreativeAgentViews.swift` & `creative_agent.py`）**：

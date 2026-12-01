@@ -27,8 +27,28 @@ REDIRECT = "https://sdk.cloud.google.com/applicationdefaultauthcode.html"
 
 def tool_python():
     """The interpreter of the uv-installed google-colab-cli (it carries the OAuth libraries)."""
+    # 1. Resolve via ~/.local/bin/colab (or Homebrew) symlink directly — works even without `uv` on GUI PATH
+    for bin_cand in (
+        Path.home() / ".local" / "bin" / "colab",
+        Path("/opt/homebrew/bin/colab"),
+        Path("/usr/local/bin/colab"),
+    ):
+        if bin_cand.exists():
+            try:
+                resolved = bin_cand.resolve()
+                sib_py = resolved.parent / "python"
+                if sib_py.exists():
+                    return sib_py
+            except Exception:
+                pass
+    # 2. Ask uv using explicit candidate paths (GUI apps often lack ~/.local/bin in PATH)
+    uv_bin = next(
+        (c for c in (str(Path.home() / ".local" / "bin" / "uv"), "/opt/homebrew/bin/uv", "/usr/local/bin/uv", "uv")
+         if (c == "uv" or Path(c).is_file())),
+        "uv",
+    )
     try:
-        root = Path(subprocess.run(["uv", "tool", "dir"], capture_output=True, text=True, check=True).stdout.strip())
+        root = Path(subprocess.run([uv_bin, "tool", "dir"], capture_output=True, text=True, check=True).stdout.strip())
     except Exception:
         root = Path(os.environ.get("APPDATA", Path.home() / ".local" / "share")) / "uv" / "tools"
     for p in (root / "google-colab-cli" / "Scripts" / "python.exe", root / "google-colab-cli" / "bin" / "python"):

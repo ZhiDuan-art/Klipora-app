@@ -664,8 +664,12 @@ final class KliporaOnboardingViewModel: ObservableObject {
         let audioPyKlipora = home.appendingPathComponent("Library/Application Support/Klipora/ai-audio-venv/bin/python3").path
         let audioPyLegacy = home.appendingPathComponent("Library/Application Support/MotionDesk/ai-audio-venv/bin/python3").path
         audioVenvReady = fm.isExecutableFile(atPath: audioPyKlipora) || fm.isExecutableFile(atPath: audioPyLegacy)
-        let colabBin = home.appendingPathComponent(".local/bin/colab").path
-        colabCLIReady = fm.isExecutableFile(atPath: colabBin)
+        let colabCandidates = [
+            home.appendingPathComponent(".local/bin/colab").path,
+            "/opt/homebrew/bin/colab",
+            "/usr/local/bin/colab"
+        ]
+        colabCLIReady = colabCandidates.contains { fm.isExecutableFile(atPath: $0) }
     }
 
     /// Deduplicated remaining size across all checked models.
@@ -723,11 +727,14 @@ final class KliporaOnboardingViewModel: ObservableObject {
                 if !ok { failures.append("音訊 AI 隔離環境") }
             }
             if doColab {
-                engineSetupStatus = "⏳ 正在檢查並安裝 google-colab-cli…"
-                let ok = await Self.installColabCLI()
-                if !ok { failures.append("google-colab-cli") }
+                engineSetupStatus = "⏳ 正在檢查並安裝 google-colab-cli（若缺少 uv 會自動安裝）…"
+                let res = await Self.installColabCLI()
+                if !res.ok {
+                    failures.append(res.detail.map { "google-colab-cli（\($0)）" } ?? "google-colab-cli")
+                }
             }
             refreshEnvironment()
+            PortabilitySetupManager.shared.inspectGoogleColabCLI()
             PortabilitySetupManager.shared.refreshAllLocalStates(app: app, userInitiated: false)
             isSettingUpEngines = false
             if failures.isEmpty {
@@ -741,13 +748,19 @@ final class KliporaOnboardingViewModel: ObservableObject {
     func installColabCLIOnly(app: Studio) {
         guard !isSettingUpEngines else { return }
         isSettingUpEngines = true
-        engineSetupStatus = "⏳ 正在安裝 google-colab-cli…"
+        engineSetupStatus = "⏳ 正在安裝 google-colab-cli（若本機無 uv 將自動補裝，約需 15–40 秒）…"
         Task {
-            _ = await Self.installColabCLI()
+            let res = await Self.installColabCLI()
             refreshEnvironment()
+            PortabilitySetupManager.shared.inspectGoogleColabCLI()
             PortabilitySetupManager.shared.refreshAllLocalStates(app: app, userInitiated: true)
             isSettingUpEngines = false
-            engineSetupStatus = colabCLIReady ? "✅ google-colab-cli 已安裝就緒。" : "⚠️ 自動安裝未完成，請確認已安裝 uv 或至終端機執行 uv tool install google-colab-cli。"
+            if colabCLIReady {
+                engineSetupStatus = "✅ google-colab-cli 已安裝就緒，請點選下方「啟動瀏覽器登入…」。"
+            } else {
+                let reason = res.detail.map { "（\($0)）" } ?? ""
+                engineSetupStatus = "⚠️ 自動安裝未完成\(reason)。請確認網路連線後重試，或於終端機執行：curl -LsSf https://astral.sh/uv/install.sh | sh && uv tool install google-colab-cli"
+            }
         }
     }
 
@@ -771,7 +784,7 @@ final class KliporaOnboardingViewModel: ObservableObject {
     }
 
     @discardableResult
-    private nonisolated static func installColabCLI() async -> Bool {
+    private nonisolated static func installColabCLI() async -> (ok: Bool, detail: String?) {
         return await Task.detached(priority: .utility) {
             let fm = FileManager.default
             let home = fm.homeDirectoryForCurrentUser.path
@@ -780,21 +793,47 @@ final class KliporaOnboardingViewModel: ObservableObject {
                 "/opt/homebrew/bin/uv",
                 "/usr/local/bin/uv"
             ]
-            guard let uvPath = uvCandidates.first(where: { fm.isExecutableFile(atPath: $0) }) else {
-                return false
+            var env = ProcessInfo.processInfo.environment
+            let basePath = env["PATH"] ?? "/usr/bin:/bin:/usr/sbin:/sbin"
+            env["PATH"] = "\(home)/.local/bin:/opt/homebrew/bin:/usr/local/bin:\(basePath)"
+            env["HOME"] = home
+
+            func runCapture(_ executable: String, _ args: [String]) -> (code: Int32, output: String) {
+                let proc = Process()
+                proc.executableURL = URL(fileURLWithPath: executable)
+                proc.arguments = args
+                proc.environment = env
+                let pipe = Pipe()
+                proc.standardOutput = pipe
+                proc.standardError = pipe
+                do {
+                    try proc.run()
+                    let data = pipe.fileHandleForReading.readDataToEndOfFile()
+                    proc.waitUntilExit()
+                    let text = String(data: data, encoding: .utf8) ?? ""
+                    return (proc.terminationStatus, text.trimmingCharacters(in: .whitespacesAndNewlines))
+                } catch {
+                    return (-1, error.localizedDescription)
+                }
             }
-            let proc = Process()
-            proc.executableURL = URL(fileURLWithPath: uvPath)
-            proc.arguments = ["tool", "install", "--upgrade", "google-colab-cli"]
-            proc.standardOutput = FileHandle.nullDevice
-            proc.standardError = FileHandle.nullDevice
-            do {
-                try proc.run()
-                proc.waitUntilExit()
-                return proc.terminationStatus == 0
-            } catch {
-                return false
+
+            var uvPath = uvCandidates.first(where: { fm.isExecutableFile(atPath: $0) })
+            if uvPath == nil {
+                // Auto-bootstrap uv for fresh Macs so one-click Colab CLI install works out of the box.
+                let boot = runCapture("/bin/sh", ["-c", "/usr/bin/curl -LsSf https://astral.sh/uv/install.sh | /bin/sh"])
+                uvPath = uvCandidates.first(where: { fm.isExecutableFile(atPath: $0) })
+                if uvPath == nil {
+                    let snippet = boot.output.components(separatedBy: .newlines).last(where: { !$0.trimmingCharacters(in: .whitespaces).isEmpty }) ?? "uv 安裝失敗"
+                    return (false, String(snippet.prefix(120)))
+                }
             }
+
+            let install = runCapture(uvPath!, ["tool", "install", "--upgrade", "google-colab-cli"])
+            if install.code == 0 {
+                return (true, nil)
+            }
+            let snippet = install.output.components(separatedBy: .newlines).last(where: { !$0.trimmingCharacters(in: .whitespaces).isEmpty }) ?? "代碼 \(install.code)"
+            return (false, String(snippet.prefix(120)))
         }.value
     }
 
@@ -1331,9 +1370,23 @@ struct KliporaOnboardingSheet: View {
                         .font(.callout.weight(.medium))
                     Spacer()
                     if !vm.colabCLIReady {
-                        Button("一鍵安裝 CLI") { vm.installColabCLIOnly(app: app) }
-                            .buttonStyle(KliporaPillButtonStyle(variant: .secondary, compact: true))
-                            .disabled(vm.isSettingUpEngines)
+                        Button(vm.isSettingUpEngines ? "安裝中…" : "一鍵安裝 CLI") {
+                            vm.installColabCLIOnly(app: app)
+                        }
+                        .buttonStyle(KliporaPillButtonStyle(variant: .secondary, compact: true))
+                        .disabled(vm.isSettingUpEngines)
+                    }
+                }
+
+                if vm.isSettingUpEngines || !vm.engineSetupStatus.isEmpty {
+                    HStack(spacing: 6) {
+                        if vm.isSettingUpEngines {
+                            ProgressView().controlSize(.small)
+                        }
+                        Text(vm.engineSetupStatus)
+                            .font(.caption)
+                            .foregroundStyle(vm.engineSetupStatus.hasPrefix("⚠️") ? StudioTheme.warning : StudioTheme.textSecondary)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                 }
 
@@ -1350,15 +1403,53 @@ struct KliporaOnboardingSheet: View {
                 }
 
                 HStack(spacing: 8) {
-                    Button("啟動瀏覽器登入…") {
-                        portability.startColabBrowserAuthentication()
+                    if portability.colabIsLaunchingAuth || portability.colabIsSubmittingCode {
+                        Button("取消登入流程") {
+                            portability.cancelColabBrowserAuthentication()
+                        }
+                        .buttonStyle(KliporaPillButtonStyle(variant: .subtle, compact: true))
+                    } else {
+                        Button("啟動瀏覽器登入…") {
+                            portability.startColabBrowserAuthentication()
+                        }
+                        .buttonStyle(KliporaPillButtonStyle(variant: .primary, compact: true))
+                        .disabled(!vm.colabCLIReady)
+                        .help(vm.colabCLIReady ? "開啟瀏覽器進行 Google Colab OAuth 登入並取得授權碼" : "請先點擊上方「一鍵安裝 CLI」")
                     }
-                    .buttonStyle(KliporaPillButtonStyle(variant: .primary, compact: true))
 
-                    Button("檢查登入與額度") {
+                    Button(portability.colabIsCheckingAuth ? "驗證中…" : "檢查登入與額度") {
                         Task { await portability.checkColabLoginStatus() }
                     }
                     .buttonStyle(KliporaPillButtonStyle(variant: .secondary, compact: true))
+                    .disabled(!vm.colabCLIReady || portability.colabIsCheckingAuth)
+
+                    if let pendingURLStr = portability.colabPendingAuthURL, let pendingURL = URL(string: pendingURLStr) {
+                        Button("重開授權頁") {
+                            NSWorkspace.shared.open(pendingURL)
+                        }
+                        .buttonStyle(KliporaPillButtonStyle(variant: .subtle, compact: true))
+                    }
+                }
+
+                if vm.colabCLIReady && (!portability.colabTokenFileExists || portability.colabPendingAuthURL != nil || !portability.colabManualAuthCode.isEmpty) {
+                    HStack(spacing: 8) {
+                        SecureField("貼上瀏覽器顯示的 Google 授權碼 (4/0A...)", text: $portability.colabManualAuthCode)
+                            .textFieldStyle(.roundedBorder)
+                            .font(.system(size: 11, design: .monospaced))
+                            .onSubmit {
+                                if !portability.colabManualAuthCode.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                                    portability.submitColabAuthorizationCode()
+                                }
+                            }
+                        Button(portability.colabIsSubmittingCode ? "驗證中…" : "送出授權碼") {
+                            portability.submitColabAuthorizationCode()
+                        }
+                        .buttonStyle(KliporaPillButtonStyle(variant: .primary, compact: true))
+                        .disabled(
+                            portability.colabIsSubmittingCode
+                            || portability.colabManualAuthCode.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                        )
+                    }
                 }
 
                 Divider().overlay(StudioTheme.border)
@@ -1386,6 +1477,10 @@ struct KliporaOnboardingSheet: View {
         }
         .padding(12)
         .background(StudioTheme.surface, in: RoundedRectangle(cornerRadius: StudioTheme.Radius.card, style: .continuous))
+        .onAppear {
+            vm.refreshEnvironment()
+            portability.inspectGoogleColabCLI()
+        }
     }
 
     private var step4Summary: some View {
