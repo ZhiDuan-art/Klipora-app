@@ -203,8 +203,12 @@ final class KliporaStartupController: ObservableObject {
         )
 
         // 6. Cloud / Optional API (strictly offline-safe local check)
-        let colabBin = home.appendingPathComponent(".local/bin/colab").path
-        let hasColab = fm.isExecutableFile(atPath: colabBin)
+        let colabCandidates = [
+            home.appendingPathComponent(".local/bin/colab").path,
+            "/opt/homebrew/bin/colab",
+            "/usr/local/bin/colab"
+        ]
+        let hasColab = colabCandidates.contains { fm.isExecutableFile(atPath: $0) }
         let hasOpenAI = KeychainCredentialsStore.hasCredential(account: SupportedAPIProvider.openai_image.keychainAccount)
         let hasGemini = KeychainCredentialsStore.hasCredential(account: SupportedAPIProvider.gemini_image.keychainAccount)
         let cloudSummary = [
@@ -368,12 +372,24 @@ struct StarterModelFile: Equatable {
         if category == "tts" {
             let hubs = [
                 home.appendingPathComponent("Library/Application Support/MotionDesk/models/huggingface/hub"),
-                home.appendingPathComponent("Library/Application Support/Klipora/models/huggingface/hub")
+                home.appendingPathComponent("Library/Application Support/Klipora/models/huggingface/hub"),
+                home.appendingPathComponent(".cache/huggingface/hub")
             ]
             for hub in hubs {
                 let entries = (try? fm.contentsOfDirectory(atPath: hub.path)) ?? []
-                if entries.contains(where: { $0.lowercased().contains(filename.lowercased()) }) {
-                    return true
+                for name in entries where name.lowercased().contains(filename.lowercased()) {
+                    let snapshotsDir = hub.appendingPathComponent(name).appendingPathComponent("snapshots")
+                    let snaps = (try? fm.contentsOfDirectory(atPath: snapshotsDir.path)) ?? []
+                    for snap in snaps {
+                        let snapURL = snapshotsDir.appendingPathComponent(snap)
+                        let files = (try? fm.contentsOfDirectory(atPath: snapURL.path)) ?? []
+                        let hasWeights = files.contains { f in
+                            guard f.hasSuffix(".safetensors") || f.hasSuffix(".bin") else { return false }
+                            let sz = (try? fm.attributesOfItem(atPath: snapURL.appendingPathComponent(f).path)[.size] as? NSNumber)?.int64Value ?? 0
+                            return sz > 1_000_000
+                        }
+                        if hasWeights { return true }
+                    }
                 }
             }
             return false
@@ -647,6 +663,7 @@ final class KliporaOnboardingViewModel: ObservableObject {
     @Published var skippedColab: Bool = false
     private var downloadTask: Task<Void, Never>? = nil
     private var activeDownloadProcess: Process? = nil
+    private var activeDownloadRunID = UUID()
     private var engineTask: Task<Void, Never>? = nil
 
     private init() {
@@ -768,9 +785,39 @@ final class KliporaOnboardingViewModel: ObservableObject {
     private nonisolated static func runBundledPythonTool(scriptName: String, args: [String]) async -> Bool {
         guard let scriptURL = Bundle.main.url(forResource: scriptName, withExtension: "py") else { return false }
         return await Task.detached(priority: .utility) {
+            let fm = FileManager.default
+            let home = fm.homeDirectoryForCurrentUser.path
+            let pyCandidates = [
+                "\(home)/Library/Application Support/Klipora/ai-audio-venv/bin/python3",
+                "\(home)/Library/Application Support/MotionDesk/ai-audio-venv/bin/python3",
+                "\(home)/.local/share/uv/tools/google-colab-cli/bin/python",
+                "/opt/homebrew/bin/python3.11",
+                "/opt/homebrew/bin/python3.12",
+                "/opt/homebrew/bin/python3",
+                "/usr/local/bin/python3",
+                "/usr/bin/python3"
+            ]
+            let uvCandidates = [
+                "\(home)/.local/bin/uv",
+                "/opt/homebrew/bin/uv",
+                "/usr/local/bin/uv"
+            ]
             let proc = Process()
-            proc.executableURL = URL(fileURLWithPath: "/usr/bin/python3")
-            proc.arguments = ["-u", scriptURL.path] + args
+            if let py = pyCandidates.first(where: { fm.isExecutableFile(atPath: $0) }) {
+                proc.executableURL = URL(fileURLWithPath: py)
+                proc.arguments = ["-u", scriptURL.path] + args
+            } else if let uv = uvCandidates.first(where: { fm.isExecutableFile(atPath: $0) }) {
+                proc.executableURL = URL(fileURLWithPath: uv)
+                proc.arguments = ["run", "--python", "3.11", "python", "-u", scriptURL.path] + args
+            } else {
+                proc.executableURL = URL(fileURLWithPath: "/usr/bin/python3")
+                proc.arguments = ["-u", scriptURL.path] + args
+            }
+            var env = ProcessInfo.processInfo.environment
+            let basePath = env["PATH"] ?? "/usr/bin:/bin:/usr/sbin:/sbin"
+            env["PATH"] = "\(home)/.local/bin:/opt/homebrew/bin:/usr/local/bin:\(basePath)"
+            env["HOME"] = home
+            proc.environment = env
             proc.standardOutput = FileHandle.nullDevice
             proc.standardError = FileHandle.nullDevice
             do {
@@ -830,6 +877,19 @@ final class KliporaOnboardingViewModel: ObservableObject {
 
             let install = runCapture(uvPath!, ["tool", "install", "--upgrade", "google-colab-cli"])
             if install.code == 0 {
+                // Disable colab-cli background update checks so non-interactive calls never hang.
+                let confDir = URL(fileURLWithPath: home).appendingPathComponent(".config/colab-cli", isDirectory: true)
+                try? fm.createDirectory(at: confDir, withIntermediateDirectories: true)
+                let settingsURL = confDir.appendingPathComponent("settings.json")
+                var settingsObj: [String: Any] = [:]
+                if let existing = try? Data(contentsOf: settingsURL),
+                   let parsed = try? JSONSerialization.jsonObject(with: existing) as? [String: Any] {
+                    settingsObj = parsed
+                }
+                settingsObj["enable_update_check"] = false
+                if let out = try? JSONSerialization.data(withJSONObject: settingsObj, options: [.prettyPrinted]) {
+                    try? out.write(to: settingsURL, options: .atomic)
+                }
                 return (true, nil)
             }
             let snippet = install.output.components(separatedBy: .newlines).last(where: { !$0.trimmingCharacters(in: .whitespaces).isEmpty }) ?? "代碼 \(install.code)"
@@ -847,8 +907,12 @@ final class KliporaOnboardingViewModel: ObservableObject {
             downloadStatus = L10n.t("wizard.models.diskWarn")
             return
         }
+        let runID = UUID()
+        activeDownloadRunID = runID
         isDownloading = true
         downloadProgress = 0.0
+        activeDownloadProcess?.terminate()
+        activeDownloadProcess = nil
         downloadTask?.cancel()
         downloadTask = Task {
             var seenKeys = Set<String>()
@@ -865,7 +929,7 @@ final class KliporaOnboardingViewModel: ObservableObject {
             var failedNames: [String] = []
             var startedBackgroundVoice = false
             for (idx, item) in pendingFiles.enumerated() {
-                if Task.isCancelled { break }
+                if Task.isCancelled || activeDownloadRunID != runID { break }
                 let file = item.file
                 if file.category == "breezyvoice" {
                     downloadStatus = "[\(idx + 1)/\(totalCount)] 已啟動背景安裝 MediaTek BreezyVoice（約 2.8 GB）…"
@@ -875,6 +939,11 @@ final class KliporaOnboardingViewModel: ObservableObject {
                     continue
                 }
                 if file.category == "asr" {
+                    if let pendingEngine = engineTask {
+                        downloadStatus = "[\(idx + 1)/\(totalCount)] 等待基礎音訊環境建置完成後再下載 Breeze-ASR-26…"
+                        await pendingEngine.value
+                    }
+                    if Task.isCancelled || activeDownloadRunID != runID { break }
                     downloadStatus = "[\(idx + 1)/\(totalCount)] 正在下載台灣國語字幕模型 Breeze-ASR-26…"
                     let ok = await Self.runBundledPythonTool(scriptName: "audio_ai", args: ["install", "--module", "asr_breeze26"])
                     if !ok { failedNames.append("Breeze-ASR-26") }
@@ -884,10 +953,25 @@ final class KliporaOnboardingViewModel: ObservableObject {
                 if file.category == "tts" {
                     downloadStatus = "[\(idx + 1)/\(totalCount)] 已啟動背景下載：\(item.optionName)…"
                     let mgr = PortabilitySetupManager.shared
-                    if let cacheItem = mgr.voiceboxModelItems.first(where: { $0.repoID.lowercased().contains("1.7b-base") }) {
-                        mgr.downloadVoiceModel(cacheItem, app: app)
-                        startedBackgroundVoice = true
-                    }
+                    let fallbackItem = VoiceboxModelCacheItem(
+                        id: "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16",
+                        displayName: "Qwen3-TTS 1.7B Base (MLX)",
+                        repoID: "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16",
+                        engineLabel: "MLX · Apple Silicon",
+                        expectedSizeDescription: "~3.5 GB",
+                        requiresSpeechTokenizer: true,
+                        isRecommendedForChinese: true,
+                        isComplete: false,
+                        hasIncompleteBlobs: false,
+                        mainWeightsPresent: false,
+                        speechTokenizerPresent: false,
+                        diskSizeBytes: 0,
+                        snapshotPath: nil,
+                        statusNote: ""
+                    )
+                    let cacheItem = mgr.voiceboxModelItems.first(where: { $0.repoID.lowercased().contains("1.7b-base") }) ?? fallbackItem
+                    mgr.downloadVoiceModel(cacheItem, app: app)
+                    startedBackgroundVoice = true
                     downloadProgress = Double(idx + 1) / Double(totalCount)
                     continue
                 }
@@ -928,6 +1012,7 @@ final class KliporaOnboardingViewModel: ObservableObject {
                     downloadStatus = "\(file.filename) 下載失敗，請確認網路連線或 HuggingFace 權限後重試。"
                 }
             }
+            guard activeDownloadRunID == runID else { return }
             refreshEnvironment()
             PortabilitySetupManager.shared.refreshAllLocalStates(app: app, userInitiated: false)
             isDownloading = false
@@ -1003,7 +1088,9 @@ final class KliporaOnboardingViewModel: ObservableObject {
         }.value
 
         pollTask.cancel()
-        activeDownloadProcess = nil
+        if activeDownloadProcess === proc {
+            activeDownloadProcess = nil
+        }
 
         guard exitCode == 0 else { return false }
         let fm = FileManager.default
@@ -1020,6 +1107,7 @@ final class KliporaOnboardingViewModel: ObservableObject {
     }
 
     func cancelDownloads() {
+        activeDownloadRunID = UUID()
         activeDownloadProcess?.terminate()
         activeDownloadProcess = nil
         downloadTask?.cancel()

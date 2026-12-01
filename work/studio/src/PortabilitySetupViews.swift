@@ -730,7 +730,7 @@ final class PortabilitySetupManager: ObservableObject {
             """
 
             let proc = Process()
-            proc.executableURL = URL(fileURLWithPath: "/usr/bin/python3")
+            proc.executableURL = URL(fileURLWithPath: Self.resolvePythonExecutable(preferColabTool: false))
             proc.arguments = ["-u", "-c", script, repoID, cacheRoot]
             var env = ProcessInfo.processInfo.environment
             if let token = VoiceboxServiceController.readStoredHuggingFaceToken(), !token.isEmpty {
@@ -974,6 +974,35 @@ final class PortabilitySetupManager: ObservableObject {
     @Published var colabAuthCheckSummary: String = "憑證狀態待驗證（點選「檢查登入與額度」確認；開啟設定不配置雲端 GPU）"
     @Published var colabPreferredVideoGPU: String = "L4"
     private var activeColabAuthProcess: Process? = nil
+    private var colabAuthTask: Task<Void, Never>? = nil
+    private var colabAuthGeneration: Int = 0
+
+    nonisolated static func resolvePythonExecutable(preferColabTool: Bool) -> String {
+        let fm = FileManager.default
+        let home = fm.homeDirectoryForCurrentUser.path
+        var candidates: [String] = []
+        if preferColabTool {
+            for bin in ["\(home)/.local/bin/colab", "/opt/homebrew/bin/colab", "/usr/local/bin/colab"] {
+                if fm.fileExists(atPath: bin) {
+                    let resolved = URL(fileURLWithPath: bin).resolvingSymlinksInPath()
+                    candidates.append(resolved.deletingLastPathComponent().appendingPathComponent("python").path)
+                }
+            }
+            candidates.append("\(home)/.local/share/uv/tools/google-colab-cli/bin/python")
+        }
+        candidates.append(contentsOf: [
+            "\(home)/Library/Application Support/Klipora/breezyvoice-venv/bin/python3",
+            "\(home)/Library/Application Support/Klipora/ai-audio-venv/bin/python3",
+            "\(home)/Library/Application Support/MotionDesk/ai-audio-venv/bin/python3",
+            "\(home)/.local/share/uv/tools/google-colab-cli/bin/python",
+            "/opt/homebrew/bin/python3.12",
+            "/opt/homebrew/bin/python3.11",
+            "/opt/homebrew/bin/python3",
+            "/usr/local/bin/python3",
+            "/usr/bin/python3"
+        ])
+        return candidates.first(where: { fm.isExecutableFile(atPath: $0) }) ?? "/usr/bin/python3"
+    }
 
     // Card 5: API Connections & macOS Keychain
     @Published var apiConnections: [SupportedAPIProvider: APIConnectionConfig] = [:]
@@ -2287,15 +2316,19 @@ final class PortabilitySetupManager: ObservableObject {
         }
         guard !colabIsLaunchingAuth else { return }
 
+        colabAuthTask?.cancel()
+        colabAuthGeneration += 1
+        let gen = colabAuthGeneration
         colabIsLaunchingAuth = true
         colabAuthCheckSummary = "正在產生 Google OAuth 授權網址（可隨時取消）…"
 
-        Task { @MainActor in
+        colabAuthTask = Task { @MainActor in
             let res = await Self.runBoundedCommand(
-                executable: "/usr/bin/python3",
+                executable: Self.resolvePythonExecutable(preferColabTool: true),
                 arguments: [scriptURL.path, "url"],
                 timeoutSeconds: 12.0
             )
+            guard self.colabAuthGeneration == gen, !Task.isCancelled else { return }
             self.colabIsLaunchingAuth = false
             if res.timedOut {
                 self.colabAuthCheckSummary = "產生 Google OAuth 授權網址逾時（12 秒），請點選重試。"
@@ -2331,15 +2364,19 @@ final class PortabilitySetupManager: ObservableObject {
         }
         guard !colabIsSubmittingCode else { return }
 
+        colabAuthTask?.cancel()
+        colabAuthGeneration += 1
+        let gen = colabAuthGeneration
         colabIsSubmittingCode = true
         colabAuthCheckSummary = "正在向 Google 驗證授權碼並儲存憑證…"
 
-        Task { @MainActor in
+        colabAuthTask = Task { @MainActor in
             let res = await Self.runBoundedCommand(
-                executable: "/usr/bin/python3",
+                executable: Self.resolvePythonExecutable(preferColabTool: true),
                 arguments: [scriptURL.path, "code", code],
                 timeoutSeconds: 15.0
             )
+            guard self.colabAuthGeneration == gen, !Task.isCancelled else { return }
             self.colabIsSubmittingCode = false
             self.inspectGoogleColabCLI()
             if res.timedOut {
@@ -2360,6 +2397,9 @@ final class PortabilitySetupManager: ObservableObject {
     }
 
     func cancelColabBrowserAuthentication() {
+        colabAuthGeneration += 1
+        colabAuthTask?.cancel()
+        colabAuthTask = nil
         if let proc = activeColabAuthProcess, proc.isRunning {
             proc.terminate()
         }
@@ -2471,7 +2511,9 @@ final class PortabilitySetupManager: ObservableObject {
             cfg.isSecretRevealed = true
         } else {
             cfg.isSecretRevealed = false
-            if cfg.hasStoredCredential {
+            if cfg.hasStoredCredential,
+               let stored = KeychainCredentialsStore.read(account: provider.keychainAccount, service: keychainService),
+               cfg.draftSecret == stored {
                 cfg.draftSecret = ""
             }
         }
@@ -3089,6 +3131,7 @@ struct PortabilitySetupSheetView: View {
     @ObservedObject private var l10n = LocalizationManager.shared
     @ObservedObject private var mografy = MografySkillManager.shared
     @ObservedObject private var voicebox = VoiceboxServiceController.shared
+    @ObservedObject private var onboardingVM = KliporaOnboardingViewModel.shared
     @StateObject private var hardwareStore = HardwareEnvironmentStore()
 
     var body: some View {
@@ -4196,6 +4239,11 @@ struct PortabilitySetupSheetView: View {
                             if voicebox.breezyVoiceInstalling {
                                 ProgressView(value: voicebox.breezyVoiceInstallProgress)
                                     .tint(StudioTheme.neutralAccent)
+                            } else if !voicebox.isBreezyVoiceInstalled, let err = voicebox.lastError, !err.isEmpty {
+                                Text(err)
+                                    .font(.system(size: 9.5))
+                                    .foregroundStyle(setupRose)
+                                    .lineLimit(2)
                             }
                         }
                         .padding(.horizontal, 10)
@@ -4546,6 +4594,19 @@ struct PortabilitySetupSheetView: View {
 
     private var colabPrimaryActionButtons: some View {
         HStack(spacing: 6) {
+            if manager.colabBinaryPath == nil {
+                Button {
+                    onboardingVM.installColabCLIOnly(app: app)
+                } label: {
+                    Label(onboardingVM.isSettingUpEngines ? "安裝 CLI 中…" : "一鍵安裝 Colab CLI", systemImage: "arrow.down.circle.fill")
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(StudioTheme.coral)
+                .controlSize(.small)
+                .disabled(onboardingVM.isSettingUpEngines)
+                .help("自動安裝 uv（若缺少）與 google-colab-cli")
+            }
+
             Button {
                 Task { await manager.checkColabLoginStatus() }
             } label: {

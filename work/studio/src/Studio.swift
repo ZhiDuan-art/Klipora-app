@@ -1576,6 +1576,17 @@ struct MonitorOverlayHostView<Content: View>: NSViewRepresentable {
                 }
                 models["MotionDeskDesktopCore"] = desktopMap
             }
+            let centralComfy = CentralComfyModelStorage.defaultRoot
+            if fs.fileExists(atPath: centralComfy.path) {
+                models["KliporaCentral"] = [
+                    "base_path": centralComfy.path,
+                    "checkpoints": "checkpoints",
+                    "text_encoders": "text_encoders",
+                    "diffusion_models": "diffusion_models",
+                    "vae": "vae",
+                    "loras": "loras"
+                ]
+            }
             let sharedComfy = home.appendingPathComponent("ComfyUI-Shared")
             if fs.fileExists(atPath: sharedComfy.path) {
                 models["MotionDeskShared"] = [

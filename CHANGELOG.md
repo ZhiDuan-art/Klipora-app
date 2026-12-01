@@ -2,9 +2,11 @@
 
 ## v1.2.1 — 2026-11-30 18:30 (UTC+8)
 ### Live Animated AI Timeline Assembly, 60-Step History & Shortcuts, Pitch-Preserving Audio Speed, VideoToolbox / AV1 Export Fix, BreezyVoice Official G2PW & In-App Model Downloader Audit / 即時視覺化 AI 自動組軌、60 步步驟記錄器與完整快捷鍵、音訊變速不變調、硬體加速／AV1 匯出修復、BreezyVoice 官方注音前處理與 App 內模型下載全健檢
-- **首次安裝引導 Google Colab 連線修復（`KliporaStartupViews.swift` & `colab_login.py`）**：
-  - 首次安裝引導第 3 步補齊 **Google OAuth 授權碼貼上欄位與「送出授權碼」按鈕**、取消登入流程與重開授權頁按鈕，並補上 CLI 安裝進度與錯誤回饋顯示。
-  - 一鍵安裝 `google-colab-cli` 新增 **自動補裝 `uv`**（全新 Mac 免預裝 `uv`），並強化 `colab_login.py` 在 GUI App 精簡 `PATH` 下解析 Python 的穩定性。
+- **首次安裝引導與設定頁深度健檢修復（經 Codex CLI 雙重審查 · `KliporaStartupViews.swift`、`PortabilitySetupViews.swift`、`Studio.swift`、`colab_login.py`）**：
+  - 首次安裝引導第 3 步補齊 **Google OAuth 授權碼貼上欄位與「送出授權碼」按鈕**、取消登入流程與重開授權頁按鈕，並補上 CLI 安裝進度與錯誤回饋顯示；設定頁帳號與雲端卡片同步新增「**一鍵安裝 Colab CLI**」按鈕。
+  - 一鍵安裝 `google-colab-cli` 新增 **自動補裝 `uv`**、關閉 `colab-cli` 背景更新檢查（`enable_update_check: false`），並改用已安裝的託管／Homebrew Python 執行 `colab_login.py`、語音模型下載與 `audio_ai.py`，避免全新 Mac 未裝 Xcode Command Line Tools 時 `/usr/bin/python3` 報錯。
+  - 修復首次引導先下載模型、後裝 ComfyUI 時共用模型目錄（`CentralComfyModelStorage.defaultRoot`）未寫入啟動 YAML 的問題；修正 Step 1 與 Step 2 同時建置音訊環境可能互清 `venv` 的競態，以及下載取消／重試與 Colab OAuth 取消的過期回呼覆蓋問題。
+  - 修復 Qwen3-TTS 1.7B Base 下載失敗仍誤判「已安裝」及首次引導列表尚未載入時略過下載的問題；補齊設定頁 BreezyVoice 安裝失敗錯誤顯示，並修正 API 金鑰編輯後切換隱藏時意外清空草稿的 Bug。
 - **硬體編碼器與 AV1 匯出修復（`timeline_render.py` & `MultitrackViews.swift`）**：
   - 補齊 `H.264 硬體`（`h264_videotoolbox`）、`HEVC 硬體`（`hevc_videotoolbox` 8-bit / 10-bit）與 `AV1 (SVT-AV1)`（`libsvtav1` 8-bit / 10-bit）編碼器對應，並修正切換 `10-bit` 時覆蓋 `AV1` 選擇的問題，全部 8 組編碼／位元深度組合皆已實測正常輸出。
 - **即時視覺化 AI 自動組軌與原位替換配音（`CreativeAgentViews.swift` & `creative_agent.py`）**：
