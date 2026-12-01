@@ -28,6 +28,7 @@ import glob
 import json
 import math
 import os
+import signal
 import re
 import shutil
 import ssl
@@ -323,6 +324,36 @@ def find_ffmpeg() -> Optional[str]:
     return None
 
 
+_ACTIVE_CHILDREN: List[subprocess.Popen] = []
+
+
+def _terminate_active_children() -> None:
+    for child in list(_ACTIVE_CHILDREN):
+        try:
+            if child.poll() is None:
+                child.terminate()
+        except Exception:
+            pass
+    for child in list(_ACTIVE_CHILDREN):
+        try:
+            if child.poll() is None:
+                child.wait(timeout=2.0)
+        except Exception:
+            try:
+                child.kill()
+            except Exception:
+                pass
+
+
+def _handle_termination_signal(signum, _frame) -> None:
+    _terminate_active_children()
+    raise SystemExit(128 + int(signum))
+
+
+signal.signal(signal.SIGTERM, _handle_termination_signal)
+signal.signal(signal.SIGINT, _handle_termination_signal)
+
+
 def _run_subprocess(
     cmd: List[str],
     *,
@@ -333,7 +364,6 @@ def _run_subprocess(
 ) -> subprocess.CompletedProcess:
     kwargs: Dict[str, Any] = {
         "stdin": subprocess.DEVNULL,
-        "timeout": timeout,
         "env": env,
     }
     if capture:
@@ -344,7 +374,25 @@ def _run_subprocess(
         # Redirect child stdout to stderr so our JSON stdout is never polluted
         kwargs["stdout"] = sys.stderr
         kwargs["stderr"] = sys.stderr
-    proc = subprocess.run(cmd, **kwargs)
+    child = subprocess.Popen(cmd, **kwargs)
+    _ACTIVE_CHILDREN.append(child)
+    try:
+        stdout_val, stderr_val = child.communicate(timeout=timeout)
+    except BaseException:
+        try:
+            if child.poll() is None:
+                child.terminate()
+                child.wait(timeout=2.0)
+        except Exception:
+            try:
+                child.kill()
+            except Exception:
+                pass
+        raise
+    finally:
+        if child in _ACTIVE_CHILDREN:
+            _ACTIVE_CHILDREN.remove(child)
+    proc = subprocess.CompletedProcess(cmd, child.returncode, stdout_val, stderr_val)
     if check and proc.returncode != 0:
         err_out = ""
         if capture:
