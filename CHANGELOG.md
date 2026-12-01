@@ -9,7 +9,7 @@
 - **ComfyUI 共用模型目錄與下載穩定性修復（`Studio.swift`、`KliporaStartupViews.swift`、`PortabilitySetupViews.swift`）**：
   - 將首次引導下載模型所使用的中央目錄（`CentralComfyModelStorage.defaultRoot`）正式寫入 ComfyUI 啟動 YAML，確保先下載模型、後安裝 ComfyUI 也能直接讀取。
   - 修正 Step 1 音訊環境建置與 Step 2 `Breeze-ASR-26` 同時執行互清 `venv` 的競態，並為模型下載加入 Run ID 保護防止取消後重試互蓋狀態。
-  - 修復 Qwen3-TTS 1.7B Base 下載失敗仍誤判「已安裝」及首次引導列表尚未載入時略過下載的問題；補齊設定頁 BreezyVoice 安裝失敗錯誤顯示，並修正 API 金鑰編輯後切換隱藏時意外清空草稿的 Bug。
+  - 修復 Qwen3-TTS 1.7B Base 下載失敗仍誤判「已安裝」及首次引導列表尚未載入時略過下載的問題（改為嚴格驗證 Base 身分、`config.json`、`speech_tokenizer` 與 >500MB 權重）；補齊設定頁 BreezyVoice 安裝失敗錯誤顯示、修正 API 金鑰編輯後切換隱藏時意外清空草稿的 Bug，並移除舊版自動彈出的首次設定頁避免與四步驟引導重複彈窗、修正 ASR 取消可立即中止子行程及設定頁側欄版本號改為動態讀取。
 - **Affected Files**：`work/studio/Info.plist`, `work/studio/resources/dependency_manifest.json`, `work/studio/src/KliporaStartupViews.swift`, `work/studio/src/PortabilitySetupViews.swift`, `work/studio/src/Studio.swift`, `work/studio/resources/h3/scripts/colab_login.py`
 
 ---

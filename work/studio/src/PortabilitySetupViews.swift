@@ -1135,11 +1135,9 @@ final class PortabilitySetupManager: ObservableObject {
     }
 
     func triggerFirstRunIfNeeded(app: Studio) {
-        guard checkShouldPresentFirstRun() else { return }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { [weak self] in
-            guard let self, self.checkShouldPresentFirstRun() else { return }
-            self.openSetupSheet(firstRun: true, app: app)
-        }
+        // Unified first-run onboarding is now owned by KliporaStartupController / KliporaOnboardingSheet.
+        // Only refresh local states silently in the background so two first-run sheets never collide.
+        refreshAllLocalStates(app: app, userInitiated: false)
     }
 
     func openSetupSheet(firstRun: Bool = false, app: Studio? = nil) {
@@ -3259,7 +3257,7 @@ struct PortabilitySetupSheetView: View {
                     .font(.system(size: 14, weight: .bold))
                     .foregroundStyle(StudioTheme.textPrimary)
                 Spacer()
-                Text("v1.1")
+                Text("v\(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.2.2")")
                     .font(.system(size: 10, weight: .medium, design: .monospaced))
                     .foregroundStyle(StudioTheme.textMuted)
                     .padding(.horizontal, 6)

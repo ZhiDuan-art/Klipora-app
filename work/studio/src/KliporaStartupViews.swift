@@ -375,20 +375,30 @@ struct StarterModelFile: Equatable {
                 home.appendingPathComponent("Library/Application Support/Klipora/models/huggingface/hub"),
                 home.appendingPathComponent(".cache/huggingface/hub")
             ]
+            let targetNeedle = filename.lowercased()
             for hub in hubs {
                 let entries = (try? fm.contentsOfDirectory(atPath: hub.path)) ?? []
-                for name in entries where name.lowercased().contains(filename.lowercased()) {
+                for name in entries {
+                    let lower = name.lowercased()
+                    guard lower.contains(targetNeedle) else { continue }
+                    // Avoid mistaking VoiceDesign / CustomVoice for 1.7B Base
+                    if targetNeedle.contains("1.7b") && !targetNeedle.contains("voicedesign") && !targetNeedle.contains("customvoice") {
+                        guard lower.contains("base") else { continue }
+                    }
                     let snapshotsDir = hub.appendingPathComponent(name).appendingPathComponent("snapshots")
                     let snaps = (try? fm.contentsOfDirectory(atPath: snapshotsDir.path)) ?? []
                     for snap in snaps {
                         let snapURL = snapshotsDir.appendingPathComponent(snap)
+                        let hasConfig = fm.fileExists(atPath: snapURL.appendingPathComponent("config.json").path)
+                        let hasTokenizer = fm.fileExists(atPath: snapURL.appendingPathComponent("speech_tokenizer").path)
+                        guard hasConfig && hasTokenizer else { continue }
                         let files = (try? fm.contentsOfDirectory(atPath: snapURL.path)) ?? []
-                        let hasWeights = files.contains { f in
-                            guard f.hasSuffix(".safetensors") || f.hasSuffix(".bin") else { return false }
+                        let totalWeightBytes = files.reduce(Int64(0)) { acc, f in
+                            guard f.hasSuffix(".safetensors") || f.hasSuffix(".bin") else { return acc }
                             let sz = (try? fm.attributesOfItem(atPath: snapURL.appendingPathComponent(f).path)[.size] as? NSNumber)?.int64Value ?? 0
-                            return sz > 1_000_000
+                            return acc + sz
                         }
-                        if hasWeights { return true }
+                        if totalWeightBytes > 500_000_000 { return true }
                     }
                 }
             }
@@ -738,6 +748,10 @@ final class KliporaOnboardingViewModel: ObservableObject {
                     engineSetupStatus = "⚠️ 寫入 ComfyUI 路徑設定失敗：\(error.localizedDescription)"
                 }
             }
+            if doAudio || doColab {
+                engineSetupStatus = "⏳ 正在確認本機 Python 工具鏈（uv）…"
+                _ = await Self.ensureUVInstalled()
+            }
             if doAudio {
                 engineSetupStatus = "⏳ 正在背景建立音訊 AI 隔離環境（人聲分離／字幕用）…"
                 let ok = await Self.runBundledPythonTool(scriptName: "audio_ai", args: ["install", "--module", "venv"])
@@ -782,11 +796,45 @@ final class KliporaOnboardingViewModel: ObservableObject {
     }
 
     @discardableResult
-    private nonisolated static func runBundledPythonTool(scriptName: String, args: [String]) async -> Bool {
+    private nonisolated static func ensureUVInstalled() async -> String? {
+        return await Task.detached(priority: .utility) {
+            let fm = FileManager.default
+            let home = fm.homeDirectoryForCurrentUser.path
+            let uvCandidates = [
+                "\(home)/.local/bin/uv",
+                "/opt/homebrew/bin/uv",
+                "/usr/local/bin/uv"
+            ]
+            if let existing = uvCandidates.first(where: { fm.isExecutableFile(atPath: $0) }) {
+                return existing
+            }
+            let proc = Process()
+            proc.executableURL = URL(fileURLWithPath: "/bin/sh")
+            proc.arguments = ["-c", "/usr/bin/curl -LsSf https://astral.sh/uv/install.sh | /bin/sh"]
+            var env = ProcessInfo.processInfo.environment
+            let basePath = env["PATH"] ?? "/usr/bin:/bin:/usr/sbin:/sbin"
+            env["PATH"] = "\(home)/.local/bin:/opt/homebrew/bin:/usr/local/bin:\(basePath)"
+            env["HOME"] = home
+            proc.environment = env
+            proc.standardOutput = FileHandle.nullDevice
+            proc.standardError = FileHandle.nullDevice
+            try? proc.run()
+            proc.waitUntilExit()
+            return uvCandidates.first(where: { fm.isExecutableFile(atPath: $0) })
+        }.value
+    }
+
+    @discardableResult
+    private nonisolated static func runBundledPythonTool(
+        scriptName: String,
+        args: [String],
+        onProcessCreated: (@MainActor @Sendable (Process?) -> Void)? = nil
+    ) async -> Bool {
         guard let scriptURL = Bundle.main.url(forResource: scriptName, withExtension: "py") else { return false }
         return await Task.detached(priority: .utility) {
             let fm = FileManager.default
             let home = fm.homeDirectoryForCurrentUser.path
+            // Exclude /usr/bin/python3 here so uv-managed Python 3.11 is preferred over Apple's Xcode CLT stub!
             let pyCandidates = [
                 "\(home)/Library/Application Support/Klipora/ai-audio-venv/bin/python3",
                 "\(home)/Library/Application Support/MotionDesk/ai-audio-venv/bin/python3",
@@ -794,8 +842,7 @@ final class KliporaOnboardingViewModel: ObservableObject {
                 "/opt/homebrew/bin/python3.11",
                 "/opt/homebrew/bin/python3.12",
                 "/opt/homebrew/bin/python3",
-                "/usr/local/bin/python3",
-                "/usr/bin/python3"
+                "/usr/local/bin/python3"
             ]
             let uvCandidates = [
                 "\(home)/.local/bin/uv",
@@ -820,6 +867,10 @@ final class KliporaOnboardingViewModel: ObservableObject {
             proc.environment = env
             proc.standardOutput = FileHandle.nullDevice
             proc.standardError = FileHandle.nullDevice
+            await onProcessCreated?(proc)
+            defer {
+                Task { @MainActor in onProcessCreated?(nil) }
+            }
             do {
                 try proc.run()
                 proc.waitUntilExit()
@@ -945,7 +996,10 @@ final class KliporaOnboardingViewModel: ObservableObject {
                     }
                     if Task.isCancelled || activeDownloadRunID != runID { break }
                     downloadStatus = "[\(idx + 1)/\(totalCount)] 正在下載台灣國語字幕模型 Breeze-ASR-26…"
-                    let ok = await Self.runBundledPythonTool(scriptName: "audio_ai", args: ["install", "--module", "asr_breeze26"])
+                    let ok = await Self.runBundledPythonTool(scriptName: "audio_ai", args: ["install", "--module", "asr_breeze26"]) { [weak self] proc in
+                        guard let self, self.activeDownloadRunID == runID else { return }
+                        self.activeDownloadProcess = proc
+                    }
                     if !ok { failedNames.append("Breeze-ASR-26") }
                     downloadProgress = Double(idx + 1) / Double(totalCount)
                     continue
