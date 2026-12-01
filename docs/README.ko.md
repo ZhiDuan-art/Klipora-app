@@ -12,7 +12,7 @@
 
 [![Platform](https://img.shields.io/badge/macOS-14.0%2B%20Apple%20Silicon-111113?style=flat-square)](#권장-사양)
 [![Languages](https://img.shields.io/badge/지원언어-繁中%20%7C%20简中%20%7C%20EN%20%7C%20日本語%20%7C%20한국어-4F8BFF?style=flat-square)](#5개국어-현지화)
-[![Release](https://img.shields.io/badge/다운로드-v1.2.1%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.1)
+[![Release](https://img.shields.io/badge/다운로드-v1.2.2%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.2)
 [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4%20Support%20Klipora-EA4AAA?style=flat-square)](https://portaly.cc/chihtuan)
 [![변경 및 디버그 로그](https://img.shields.io/badge/Changelog-Debug%20Log-2B2B30?style=flat-square)](../CHANGELOG.md)
 
@@ -20,7 +20,7 @@
 
 ---
 
-> **최신 릴리스 — `v1.2.1` (2026-11-30)**: **H.264 / HEVC 하드웨어(VideoToolbox) 및 AV1(SVT-AV1, 8/10-bit) 내보내기 수정**, **실시간 애니메이션 AI 자동 타임라인 편집**, **60단계 Undo/Redo 히스토리 및 NLE 단축키**, **피치 유지 오디오 속도 조절(`0.25x–4.0x`)**, **IME 입력 플레이스홀더 겹침 수정**, **BreezyVoice 공식 G2PW 및 Apple Silicon 설치 수정**, **이어받기 지원 앱 내 모델 다운로더**를 포함합니다. **[CHANGELOG.md](../CHANGELOG.md)** · **[v1.2.1 DMG 다운로드](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.1)**.
+> **최신 릴리스 — `v1.2.2` (2026-12-01)**: **초기 설정 마법사 및 설정 화면 심층 수정** — Step 3 Google Colab OAuth 인증 코드 입력·제출 UI 추가, 초기 마법사·설정 화면 원클릭 Colab CLI 설치(`uv` 자동 설치 및 업데이트 체크 비활성화), Xcode CLT 없는 Mac 호환 Python 실행, ComfyUI 중앙 모델 경로 자동 마운트, 오디오 venv 경합·Qwen3-TTS 검증·BreezyVoice 오류 표시·API 키 초안 보호를 수정했습니다. **[CHANGELOG.md](../CHANGELOG.md)** · **[v1.2.2 DMG 다운로드](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.2)**.
 
 ## 실기 데모 영상 (`v1.2.0` 동화 페이퍼크래프트 프로모)
 
@@ -90,7 +90,7 @@ https://github.com/user-attachments/assets/cc1d94fc-a790-42d0-917a-f2ca4bbc4517
 
 ## 설치 방법
 
-1. [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.1)에서 **`Klipora-1.2.1-arm64.dmg`**를 다운로드하고 **Klipora.app**을 **Applications** 폴더로 드래그합니다.
+1. [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.2)에서 **`Klipora-1.2.2-arm64.dmg`**를 다운로드하고 **Klipora.app**을 **Applications** 폴더로 드래그합니다.
 2. 첫 실행 시 개발자 확인 경고가 표시되면 **Klipora.app 우클릭 → 열기 → 열기**로 실행하세요.
 3. Codex 등 AI 코딩 에이전트에 `https://github.com/ZhiDuan-art/Klipora-app`을 전달하고 **[DEPLOY_WITH_AI.md](../DEPLOY_WITH_AI.md)**에 따라 자동 배포할 수도 있습니다.
 

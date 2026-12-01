@@ -12,7 +12,7 @@
 
 [![Platform](https://img.shields.io/badge/macOS-14.0%2B%20Apple%20Silicon-111113?style=flat-square)](#hardware-requirements)
 [![Languages](https://img.shields.io/badge/Languages-繁中%20%7C%20简中%20%7C%20EN%20%7C%20日本語%20%7C%20한국어-4F8BFF?style=flat-square)](#5-language-localization)
-[![Release](https://img.shields.io/badge/Release-v1.2.1%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.1)
+[![Release](https://img.shields.io/badge/Release-v1.2.2%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.2)
 [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4%20Support%20Klipora-EA4AAA?style=flat-square)](https://portaly.cc/chihtuan)
 [![Changelog](https://img.shields.io/badge/Changelog-%F0%9F%93%9D%20Debug%20Log-2B2B30?style=flat-square)](CHANGELOG.md)
 
@@ -20,7 +20,7 @@
 
 ---
 
-> **Latest Release — `v1.2.1` (2026-11-30):** **Hardware H.264 / HEVC VideoToolbox & AV1 (SVT-AV1, 8/10-bit) export encoder fix**, **live animated AI timeline assembly** (`replaceAudioClips` & single-step Undo), **60-step Undo/Redo History panel & full NLE keyboard shortcuts**, **pitch-preserving Audio Clip speed (`0.25x–4.0x`)**, **CJK IME input placeholder fix**, **BreezyVoice official G2PW/Bopomofo & Apple Silicon installer**, plus **resumable in-app model downloader**. See **[Changelog & Debug Log](CHANGELOG.md)** · **[Download v1.2.1 DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.1)**.
+> **Latest Release — `v1.2.2` (2026-12-01):** **First-Run Onboarding & Settings Deep Audit Fixes** — added Google Colab OAuth code input & submit flow in Step 3, one-click Colab CLI installer (auto-bootstraps `uv` & disables background update checks) in both onboarding & Settings, clean-Mac managed Python resolution (no Xcode CLT required for Colab OAuth / voice downloads), ComfyUI central model storage YAML auto-mount, serialized audio venv + ASR install, Qwen3-TTS weight validation, BreezyVoice error reporting & Keychain draft preservation. See **[Changelog & Debug Log](CHANGELOG.md)** · **[Download v1.2.2 DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.2)**.
 
 ## Product Demo Video (`v1.2.0`)
 
@@ -106,7 +106,7 @@ Switch languages anytime inside **Setup & Connections** or the **Onboarding Wiza
 ## Installation
 
 ### Option 1 — Download `.dmg` (Recommended)
-1. Download **`Klipora-1.2.1-arm64.dmg`** from [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.1).
+1. Download **`Klipora-1.2.2-arm64.dmg`** from [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.2).
 2. Drag **Klipora.app** into **Applications**.
 3. On first launch (developer/beta ad-hoc signed build), right-click **Klipora.app** → **Open** → **Open**.
 4. Follow the built-in 4-step Onboarding Wizard to check hardware, connect ComfyUI, and select starter models.

@@ -12,7 +12,7 @@
 
 [![Platform](https://img.shields.io/badge/macOS-14.0%2B%20Apple%20Silicon-111113?style=flat-square)](#硬件需求建议)
 [![Languages](https://img.shields.io/badge/支持语言-繁中%20%7C%20简中%20%7C%20EN%20%7C%20日本語%20%7C%20한국어-4F8BFF?style=flat-square)](#5-国语言本地化)
-[![Release](https://img.shields.io/badge/下载-v1.2.1%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.1)
+[![Release](https://img.shields.io/badge/下载-v1.2.2%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.2)
 [![赞助支持](https://img.shields.io/badge/%E8%B5%9E%E5%8A%A9%E6%94%AF%E6%8C%81-%E2%9D%A4%20Portaly-EA4AAA?style=flat-square)](https://portaly.cc/chihtuan)
 [![更新与除错记录](https://img.shields.io/badge/%E6%9B%B4%E6%96%B0%E4%B8%8E%E9%99%A4%E9%94%99%E8%AE%B0%E5%BD%95-CHANGELOG-2B2B30?style=flat-square)](../CHANGELOG.md)
 
@@ -20,7 +20,7 @@
 
 ---
 
-> **最新发布 — `v1.2.1`（2026-11-30）**：修复 **H.264 / HEVC 硬件加速与 AV1 (SVT-AV1, 8/10-bit) 导出**，新增 **实时可视化 AI 自动组轨**、**60 步历史记录器与完整剪辑快捷键**、**音频片段变速不变调（`0.25x–4.0x`）**、**中文 IME 输入框修复**、**BreezyVoice 官方注音前处理与 Apple Silicon 安装修复**，以及 **App 内模型断点续传下载**。查看完整 **[更新与除错记录（CHANGELOG.md）](../CHANGELOG.md)** · **[下载 v1.2.1 DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.1)**。
+> **最新发布 — `v1.2.2`（2026-12-01）**：**首次安装引导与设置页深度健检修复** — 第 3 步补齐 Google Colab OAuth 授权码输入与提交流程、首次引导与设置页均支持一键安装 Colab CLI（自动补装 `uv` 并关闭后台更新检查）、全新 Mac 免装 Xcode CLT 兼容、ComfyUI 中央模型目录自动挂载、音频环境防竞态、Qwen3-TTS 权重校验、BreezyVoice 错误回显与 API 密钥草稿保护。查看完整 **[更新与除错记录（CHANGELOG.md）](../CHANGELOG.md)** · **[下载 v1.2.2 DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.2)**。
 
 ## 实机操作宣传视频（`v1.2.0` 童话纸雕版）
 
@@ -90,7 +90,7 @@ https://github.com/user-attachments/assets/e8b7f079-5c4e-4485-b661-e9e10f96c248
 
 ## 安装方式
 
-1. 前往 [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.1) 下载 **`Klipora-1.2.1-arm64.dmg`**，将 **Klipora.app** 拖入 **Applications**。
+1. 前往 [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.2) 下载 **`Klipora-1.2.2-arm64.dmg`**，将 **Klipora.app** 拖入 **Applications**。
 2. 首次打开若 macOS 提示无法验证开发者，请右键 **Klipora.app → 打开 → 打开**。
 3. 也可直接将仓库链接 `https://github.com/ZhiDuan-art/Klipora-app` 交给你的 Codex／AI 工具，按 **[DEPLOY_WITH_AI.md](../DEPLOY_WITH_AI.md)** 自动部署。
 
