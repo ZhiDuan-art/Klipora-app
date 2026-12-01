@@ -389,13 +389,21 @@ struct StarterModelFile: Equatable {
                     let snaps = (try? fm.contentsOfDirectory(atPath: snapshotsDir.path)) ?? []
                     for snap in snaps {
                         let snapURL = snapshotsDir.appendingPathComponent(snap)
-                        let hasConfig = fm.fileExists(atPath: snapURL.appendingPathComponent("config.json").path)
-                        let hasTokenizer = fm.fileExists(atPath: snapURL.appendingPathComponent("speech_tokenizer").path)
-                        guard hasConfig && hasTokenizer else { continue }
+                        let hasConfig = fm.fileExists(atPath: snapURL.appendingPathComponent("config.json").resolvingSymlinksInPath().path)
+                        let tokDir = snapURL.appendingPathComponent("speech_tokenizer")
+                        let tokFiles = (try? fm.contentsOfDirectory(atPath: tokDir.path)) ?? []
+                        let hasTokenizerWeights = tokFiles.contains { f in
+                            guard f.hasSuffix(".safetensors") || f.hasSuffix(".bin") else { return false }
+                            let resolvedTok = tokDir.appendingPathComponent(f).resolvingSymlinksInPath()
+                            let sz = (try? fm.attributesOfItem(atPath: resolvedTok.path)[.size] as? NSNumber)?.int64Value ?? 0
+                            return sz > 1_000_000
+                        }
+                        guard hasConfig && hasTokenizerWeights else { continue }
                         let files = (try? fm.contentsOfDirectory(atPath: snapURL.path)) ?? []
                         let totalWeightBytes = files.reduce(Int64(0)) { acc, f in
                             guard f.hasSuffix(".safetensors") || f.hasSuffix(".bin") else { return acc }
-                            let sz = (try? fm.attributesOfItem(atPath: snapURL.appendingPathComponent(f).path)[.size] as? NSNumber)?.int64Value ?? 0
+                            let resolvedFile = snapURL.appendingPathComponent(f).resolvingSymlinksInPath()
+                            let sz = (try? fm.attributesOfItem(atPath: resolvedFile.path)[.size] as? NSNumber)?.int64Value ?? 0
                             return acc + sz
                         }
                         if totalWeightBytes > 500_000_000 { return true }
