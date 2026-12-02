@@ -97,8 +97,14 @@ https://github.com/user-attachments/assets/e8b7f079-5c4e-4485-b661-e9e10f96c248
 
 ### 方式一：直接下載 `.dmg` 安裝檔（推薦）
 1. 前往 [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.2) 下載 **`Klipora-1.2.2-arm64.dmg`**。
-2. 將 **Klipora.app** 拖曳至 **Applications** 資料夾。
-3. 首次開啟時若 macOS 提示無法驗證開發者（內測簽章版），請對 `Klipora.app` **按右鍵 → 打開 → 打開**。
+2. 將 **Klipora.app** 拖曳至 **Applications（應用程式）** 資料夾。
+3. **首次開啟需透過 macOS「隱私權與安全性」允許執行**（本專案為開源免費內測版，尚未經 Apple 公證，macOS 15+ 已取消右鍵開啟）：
+   - 先雙擊開啟一次 **Klipora.app**；跳出「無法打開／未驗證開發者」提示時點「**完成**」（請勿移至垃圾桶）。
+   - 開啟 **系統設定 → 隱私權與安全性**，向下捲動至「**安全性**」區塊，點選 Klipora 旁的「**強制打開**」並輸入密碼／指紋即可啟動。
+   - *（若系統顯示「已損毀」或想用指令一次解除隔離，也可於終端機執行：）*
+     ```bash
+     xattr -cr /Applications/Klipora.app
+     ```
 4. 跟著內建 4 步驟安裝引導即可完成硬體檢測、ComfyUI 連線與模型下載。
 
 ### 方式二：交給你的 AI 工具（Codex / Claude / Antigravity）自動部署

@@ -108,7 +108,13 @@ Switch languages anytime inside **Setup & Connections** or the **Onboarding Wiza
 ### Option 1 — Download `.dmg` (Recommended)
 1. Download **`Klipora-1.2.2-arm64.dmg`** from [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.2).
 2. Drag **Klipora.app** into **Applications**.
-3. On first launch (developer/beta ad-hoc signed build), right-click **Klipora.app** → **Open** → **Open**.
+3. **First-launch macOS Gatekeeper approval** (open-source ad-hoc signed build, not Apple-notarized):
+   - Try opening **Klipora.app** once; when macOS blocks it, click **Done** (do **not** move to Trash).
+   - Open **System Settings → Privacy & Security**, scroll down to **Security**, and click **Open Anyway** next to Klipora, then authenticate with Touch ID or your password.
+   - *(Optional Terminal shortcut if macOS says the app is "damaged":)*
+     ```bash
+     xattr -cr /Applications/Klipora.app
+     ```
 4. Follow the built-in 4-step Onboarding Wizard to check hardware, connect ComfyUI, and select starter models.
 
 ### Option 2 — Deploy Automatically with Your AI Coding Agent (Codex / Claude / Antigravity)

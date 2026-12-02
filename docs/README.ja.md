@@ -91,7 +91,10 @@ https://github.com/user-attachments/assets/cc1d94fc-a790-42d0-917a-f2ca4bbc4517
 ## インストール方法
 
 1. [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.2) から **`Klipora-1.2.2-arm64.dmg`** をダウンロードし、**Klipora.app** を **Applications** へドラッグします。
-2. 初回起動時に警告が表示された場合は、**Klipora.app を右クリック → 開く → 開く** で起動してください。
+2. **初回起動時は macOS の「プライバシーとセキュリティ」から許可してください**（オープンソース未公証ビルドのため）：
+   - まず **Klipora.app** を一度開き、警告ダイアログが出たら「**完了**」をクリックします（ゴミ箱に入れないでください）。
+   - **システム設定 → プライバシーとセキュリティ** を開き、下部の「**セキュリティ**」欄にある Klipora 横の「**このまま開く**」をクリックして認証します。
+   - *（「壊れているため開けません」と表示される場合は、ターミナルで `xattr -cr /Applications/Klipora.app` を実行してください。）*
 3. Codex や各種 AI エージェントに `https://github.com/ZhiDuan-art/Klipora-app` を渡し、**[DEPLOY_WITH_AI.md](../DEPLOY_WITH_AI.md)** に従って自動セットアップすることも可能です。
 
 ---
