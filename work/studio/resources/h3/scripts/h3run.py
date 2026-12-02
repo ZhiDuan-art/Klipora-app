@@ -266,17 +266,17 @@ def poll(session, *, allow_exec_fallback=False):
 
 
 
-def skip_finished(m, base, force):
-    """Resume: a job whose file is already in out/ is not made again; later jobs that point at it with @id
+def skip_finished(m, out_dir, force):
+    """Resume: a job whose file is already in out_dir is not made again; later jobs that point at it with @id
     get that local file instead (it is uploaded like any other input)."""
     if force:
         return m
     done = {}
     for j in m["jobs"]:
-        hit = sorted((base / "out").glob(f"{j['id']}.*"))
+        hit = sorted(out_dir.glob(f"{j['id']}.*"))
         hit = [h for h in hit if h.suffix in (".png", ".jpg", ".webp", ".mp4", ".wav", ".flac")]
         if hit:
-            done[j["id"]] = "out/" + hit[0].name
+            done[j["id"]] = str(hit[0].resolve())
     if not done:
         return m
     print(f"⏭️ 已經做好、這次跳過：{', '.join(done)}（要重做加 --force）", flush=True)
@@ -365,8 +365,24 @@ def colab_new_with_retry(session, gpu, max_attempts=4):
 
 
 def run(args):
+    import hashlib
     m, base = load_manifest(args.manifest)
-    m = skip_finished(m, base, args.force)
+    explicit_out = getattr(args, "out_dir", None) or os.environ.get("H3_OUT_DIR") or os.environ.get("KLIPORA_OUTPUTS_DIR")
+    if explicit_out:
+        resolved_out = Path(explicit_out).expanduser().resolve()
+        # Keep worker.py's per-job staging (<base>/out) intact; for shared daily folders
+        # (e.g. Jobs/YYYY-MM-DD), isolate each manifest into a deterministic subfolder so
+        # two requests reusing job IDs like "shot1" never collide or skip each other while
+        # resuming the same manifest still works cleanly.
+        if resolved_out == (base / "out").resolve():
+            out_dir = resolved_out
+        else:
+            manifest_key = hashlib.sha1(str(Path(args.manifest).expanduser().resolve()).encode("utf-8")).hexdigest()[:8]
+            out_dir = resolved_out / f"colab-{manifest_key}"
+    else:
+        out_dir = base / "out"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    m = skip_finished(m, out_dir, args.force)
     gpu = (args.gpu or m.get("gpu") or "L4").upper()
     if gpu not in GPUS:
         sys.exit(f"GPU 只接受 {GPUS}（打錯字 colab 會默默開成 A100）")
@@ -385,8 +401,6 @@ def run(args):
     print(f"💳 剩餘運算單元：{units if units is not None else '（讀不到，請看 colab usage）'}", flush=True)
     if units is not None and units < 5:
         sys.exit("運算單元不到 5，先不開機（G4 每小時約 11、L4 約 1.5）")
-    out_dir = base / "out"
-    out_dir.mkdir(exist_ok=True)
     session, created = args.session, False
     alive, raw_sessions = sessions()
     if not session and getattr(args, "reuse", False) and alive:
@@ -546,6 +560,7 @@ def main():
     r.add_argument("--force", action="store_true", help="out/ 裡已經有的也重做")
     r.add_argument("--with-pictures", action="store_true", help="這次開機也下載生圖模型（約多 10 GB）")
     r.add_argument("--confirmed", action="store_true", help="使用者已經確認過規格（兩支以上影片必填）")
+    r.add_argument("--out-dir", dest="out_dir", default=None, help="指定成品輸出目錄（未指定時優先讀 H3_OUT_DIR / KLIPORA_OUTPUTS_DIR，否則為 manifest 同層 out/）")
     sub.add_parser("sessions")
     k = sub.add_parser("keep")
     k.add_argument("--session", required=True)

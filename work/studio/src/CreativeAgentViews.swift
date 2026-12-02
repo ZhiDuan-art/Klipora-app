@@ -362,6 +362,9 @@ final class CreativeAgentManager: ObservableObject {
             ]
         }
 
+        let datedOutputsDir = datedDirectory(under: app.defaultOutputDirectory)
+        try? FileManager.default.createDirectory(at: datedOutputsDir, withIntermediateDirectories: true)
+
         var payload: [String: Any] = [
             "agent": agent.rawValue,
             "agentBinary": agentBin,
@@ -370,6 +373,7 @@ final class CreativeAgentManager: ObservableObject {
             "attachments": attachments,
             "history": historyPayload,
             "sessionDir": sessionDir.path,
+            "outputsDir": datedOutputsDir.path,
             "comfyEndpoint": app.endpoint,
             "voiceboxEndpoint": "http://127.0.0.1:17495",
             "colabGPU": app.cloudGPU,
@@ -399,7 +403,7 @@ final class CreativeAgentManager: ObservableObject {
 
         isRunning = true
         let proc = Process()
-        proc.executableURL = URL(fileURLWithPath: "/usr/bin/python3")
+        proc.executableURL = URL(fileURLWithPath: PortabilitySetupManager.resolvePythonExecutable(preferColabTool: false))
         proc.arguments = ["-u", scriptURL.path, reqFile.path]
         proc.standardInput = FileHandle.nullDevice
 

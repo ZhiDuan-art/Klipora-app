@@ -1,5 +1,24 @@
 # Changelog & Debug Log / 更新與除錯紀錄
 
+## v1.2.3 — 2026-12-02 22:30 (UTC+8)
+### Zero-Black-Flash Timeline Playback, Native AppKit Marquee Multi-Select, Reliable Keyboard Delete & Unified `Jobs/YYYY-MM-DD` Output Folder / 時間軸片段無黑幕無縫預覽、原生 AppKit 滑鼠框選多素材、鍵盤 Delete 穩定刪除與統一 `Jobs/YYYY-MM-DD` 素材輸出目錄
+- **消除時間軸片段與片段間的黑幕閃爍（`Studio.swift`、`MultitrackModels.swift`、`MultitrackViews.swift`）**：
+  - 將 `TimelinePlayerLayerView` 重構為持有雙常駐 `AVPlayerLayer` 的 `DualVideoPlayerLayerHostView`，搭配 `isReadyForDisplay` KVO 在下一段首幀解碼完成前保留前段最後一幀，避免切點清空畫面出現黑幕。
+  - `MultitrackViews.swift` 的 `ForEach(playback.activeVideoLayers, id: \.trackID)` 改以軌道 ID 作為穩定鍵值，避免跨切點時 SwiftUI 銷毀並重建原生影片視圖。
+  - `MultitrackModels.swift` 新增每條視訊軌專屬的 `standbyVideoSlots` 與 2 秒前瞻預載（`preloadUpcomingVideoSegment`），並於 `promoteStandbySlotIfPrimed` 驗證就緒狀態、非 seek 中與 `sourceStart` 對齊（容差 `< 0.02s`），同時加上 `itemGeneration` 防過期回呼與完整生命週期清理。
+- **修復時間軸滑鼠框選多個素材（`MultitrackViews.swift`）**：
+  - 以窄範圍 AppKit 覆寫層（`TimelineMarqueeNSView` / `TimelineMarqueeMouseView`）接管時間軸空白處的 `mouseDown / mouseDragged / mouseUp`，精準避開時間尺、片段拖曳／裁切手柄（含形狀片段最小寬度）與轉場膠囊，不干擾原生滾輪縮放與片段拖放，並支援 `Esc` 鍵與視窗失焦即時取消框選。
+- **修復鍵盤 `Delete` / `Backspace` 無法直接刪除選取素材（`MultitrackViews.swift`、`Studio.swift`）**：
+  - 新增 `focusTimelineCanvas()`，在點擊影片／音訊／文字／形狀片段、拖動時間尺或開始框選時自動釋放殘留的文字輸入框焦點（`firstResponder`），讓 `Delete` / `Forward Delete` 立即生效。
+  - 統一 `effectiveSelectionSet` 刪除與熱鍵判斷邏輯，解決單選與框選狀態不同步時按 `Delete` 無反應的問題。
+- **統一 Colab 與創作 Agent 素材輸出至 `~/Library/Application Support/Klipora/Jobs/YYYY-MM-DD`（`h3run.py`、`worker.py`、`creative_agent.py`、`CreativeAgentViews.swift`、`Studio.swift`）**：
+  - `h3run.py` 新增 `--out-dir` 參數與 `H3_OUT_DIR` / `KLIPORA_OUTPUTS_DIR` 環境變數回退，在共用每日目錄中以 `colab-<sha1[:8]>` 子資料夾隔離不同 manifest 避免檔名衝突，並維持 `@id` 斷點續跑相容。
+  - `worker.py` 明確傳遞 `--out-dir`，`CreativeAgentViews.swift` 與 `creative_agent.py` 統一以當日 `Jobs/YYYY-MM-DD` 作為輸出目錄並通知 Agent 禁止寫入 `~/Documents/Codex`，`Studio.swift` 同步加入 `sanitizedOutputFolder` 防護舊專案殘留路徑。
+- **品質驗收**：完成與 Codex CLI 三輪雙向程式碼審查與邊界條件修補，最終獲得 `VERIFIED CLEAN`，並通過 Swift 建置簽章與 Python 語法檢查。
+- **Affected Files**：`work/studio/Info.plist`, `work/studio/resources/dependency_manifest.json`, `work/studio/src/Studio.swift`, `work/studio/src/MultitrackModels.swift`, `work/studio/src/MultitrackViews.swift`, `work/studio/src/CreativeAgentViews.swift`, `work/studio/resources/h3/scripts/h3run.py`, `work/studio/resources/worker.py`, `work/studio/resources/creative_agent.py`
+
+---
+
 ## v1.2.2 — 2026-12-01 23:30 (UTC+8)
 ### First-Run Onboarding & Settings Deep Audit Fixes (Colab OAuth & Auto-uv, Clean-Mac Python, ComfyUI Shared Model Path, Download & Keychain Safety) / 首次安裝引導與設定頁深度健檢修復（Colab 授權碼與自動補裝 `uv`、無 Xcode 環境相容、ComfyUI 共用模型目錄對接、下載與金鑰保護）
 - **Qwen3-TTS 台灣中文發音正規化與「筱西」聲線逐字稿修正（`VoiceboxIntegration.swift` & `default-voicebox-data.zip`）**：

@@ -12,7 +12,7 @@
 
 [![Platform](https://img.shields.io/badge/macOS-14.0%2B%20Apple%20Silicon-111113?style=flat-square)](#권장-사양)
 [![Languages](https://img.shields.io/badge/지원언어-繁中%20%7C%20简中%20%7C%20EN%20%7C%20日本語%20%7C%20한국어-4F8BFF?style=flat-square)](#5개국어-현지화)
-[![Release](https://img.shields.io/badge/다운로드-v1.2.2%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.2)
+[![Release](https://img.shields.io/badge/다운로드-v1.2.3%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.3)
 [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4%20Support%20Klipora-EA4AAA?style=flat-square)](https://portaly.cc/chihtuan)
 [![변경 및 디버그 로그](https://img.shields.io/badge/Changelog-Debug%20Log-2B2B30?style=flat-square)](../CHANGELOG.md)
 
@@ -20,7 +20,7 @@
 
 ---
 
-> **최신 릴리스 — `v1.2.2` (2026-12-01)**: **초기 설정 마법사 및 설정 화면 심층 수정** — Step 3 Google Colab OAuth 인증 코드 입력·제출 UI 추가, 초기 마법사·설정 화면 원클릭 Colab CLI 설치(`uv` 자동 설치 및 업데이트 체크 비활성화), Xcode CLT 없는 Mac 호환 Python 실행, ComfyUI 중앙 모델 경로 자동 마운트, 오디오 venv 경합·Qwen3-TTS 검증·BreezyVoice 오류 표시·API 키 초안 보호를 수정했습니다. **[CHANGELOG.md](../CHANGELOG.md)** · **[v1.2.2 DMG 다운로드](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.2)**.
+> **최신 릴리스 — `v1.2.3` (2026-12-02)**: **타임라인 무흑막 미리보기·마우스 박스 다중 선택·Delete 삭제·출력 폴더 통합 수정** — 상주 듀얼 `AVPlayerLayer` 전환과 2초 선행 프리로드로 클립 전환 시 검은 화면 깜빡임을 제거하고, 네이티브 AppKit 히트 테스트 레이어로 마우스 드래그 다중 선택을 복구했으며, 트랙 클릭 시 포커스 복원으로 `Delete` 키 삭제를 안정화하고 Colab·Create Agent 출력을 `~/Library/Application Support/Klipora/Jobs/YYYY-MM-DD`로 통합했습니다. **[CHANGELOG.md](../CHANGELOG.md)** · **[v1.2.3 DMG 다운로드](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.3)**.
 
 ## 실기 데모 영상 (`v1.2.0` 동화 페이퍼크래프트 프로모)
 
@@ -90,7 +90,7 @@ https://github.com/user-attachments/assets/cc1d94fc-a790-42d0-917a-f2ca4bbc4517
 
 ## 설치 방법
 
-1. [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.2)에서 **`Klipora-1.2.2-arm64.dmg`**를 다운로드하고 **Klipora.app**을 **Applications** 폴더로 드래그합니다.
+1. [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.3)에서 **`Klipora-1.2.3-arm64.dmg`**를 다운로드하고 **Klipora.app**을 **Applications** 폴더로 드래그합니다.
 2. **첫 실행 시 macOS「개인정보 보호 및 보안」에서 허용해 주세요** (오픈소스 미공증 빌드):
    - 먼저 **Klipora.app**을 한 번 실행하고 보안 경고가 뜨면 **완료**를 누릅니다 (휴지통으로 이동하지 마세요).
    - **시스템 설정 → 개인정보 보호 및 보안**으로 이동해 아래 **보안** 섹션에서 Klipora 옆의 **확인 없이 열기**를 클릭한 뒤 암호/Touch ID로 인증합니다.

@@ -328,10 +328,33 @@ enum MultitrackInspectorTab: String, CaseIterable, Identifiable {
         }
     }
 
+    /// Releases any stale text-input firstResponder (Inspector TextField / search field)
+    /// so timeline keyboard shortcuts (Delete, Space, Arrows, Cmd+C/V) respond immediately.
+    func focusTimelineCanvas() {
+        if let window = NSApp.keyWindow,
+           let responder = window.firstResponder,
+           (responder is NSText || responder is NSTextView || responder is NSTextField) {
+            window.makeFirstResponder(nil)
+        }
+    }
+
+    /// Unified non-empty selection set used across keyboard Delete, toolbar Delete, and context menus.
+    var effectiveSelectionSet: Set<TimelineSelection> {
+        if !selectedItems.isEmpty {
+            return selectedItems
+        }
+        if let selection {
+            return [selection]
+        }
+        return []
+    }
+
     func deleteSelected(app: Studio, playback: MultitrackPlaybackController) {
-        if selectedItems.count > 1 {
+        let targets = effectiveSelectionSet
+        guard !targets.isEmpty else { return }
+        if targets.count > 1 || selection == nil {
             playback.pause()
-            app.deleteMultitrackSelections(selectedItems, ripple: rippleDelete)
+            app.deleteMultitrackSelections(targets, ripple: rippleDelete)
             clearMultiSelection()
             let updated = app.currentMultitrackLayout()
             reconcileSelection(with: updated)
@@ -1731,8 +1754,9 @@ struct MultitrackPreviewMonitor: View {
                     ZStack {
                         Color.black
 
-                        // 1. Render active video layers from bottom (V1: z=10) to top (Vn: z=10+10n)
-                        ForEach(playback.activeVideoLayers) { layer in
+                        // 1. Render active video layers keyed by trackID (NOT segment.id) so native
+                        // DualVideoPlayerLayerHostView stays permanently mounted across clip cuts (zero black flash).
+                        ForEach(playback.activeVideoLayers, id: \.trackID) { layer in
                             videoLayerView(layer: layer, canvasSize: fitted)
                                 .zIndex(Double(10 + layer.trackIndex * 10))
                         }
@@ -1995,6 +2019,7 @@ struct MultitrackPreviewMonitor: View {
                     singleClipSurface(
                         seg: layer.segment,
                         player: playback.player(forVideoTrackID: layer.trackID),
+                        standbyPlayer: playback.standbyPlayer(forVideoTrackID: layer.trackID),
                         canvasSize: canvasSize,
                         zOrder: layerZ
                     )
@@ -2013,7 +2038,7 @@ struct MultitrackPreviewMonitor: View {
     }
 
     @ViewBuilder
-    private func singleClipSurface(seg: VideoSegmentLayout, player: AVPlayer, canvasSize: CGSize, zOrder: CGFloat) -> some View {
+    private func singleClipSurface(seg: VideoSegmentLayout, player: AVPlayer, standbyPlayer: AVPlayer? = nil, canvasSize: CGSize, zOrder: CGFloat) -> some View {
         let clip = seg.clip
         let preset = VideoFilterPreset.resolved(clip.filterPreset)
 
@@ -2064,7 +2089,7 @@ struct MultitrackPreviewMonitor: View {
                     .frame(width: canvasSize.width, height: canvasSize.height)
                 }
             } else {
-                TimelinePlayerLayerView(player: player, zOrder: zOrder)
+                TimelinePlayerLayerView(player: player, standbyPlayer: standbyPlayer, zOrder: zOrder)
                     .frame(width: canvasSize.width, height: canvasSize.height)
             }
 
@@ -2503,7 +2528,7 @@ struct MultitrackTimelineDockView: View {
                     let clipRect = CGRect(
                         x: CGFloat(seg.timelineStart) * pxPerSec,
                         y: y,
-                        width: max(8, CGFloat(seg.duration) * pxPerSec),
+                        width: max(24, CGFloat(seg.duration) * pxPerSec),
                         height: textRowHeight
                     )
                     if rect.intersects(clipRect) {
@@ -2551,26 +2576,62 @@ struct MultitrackTimelineDockView: View {
         return hits
     }
 
-    private func marqueeDragGesture(pxPerSec: CGFloat) -> some Gesture {
-        DragGesture(minimumDistance: 4, coordinateSpace: .named("mtCanvas"))
-            .onChanged { value in
-                guard value.startLocation.y >= rulerHeight + 1 else { return }
-                if state.marqueeOrigin == nil {
-                    state.marqueeOrigin = value.startLocation
-                    let shiftHeld = NSEvent.modifierFlags.contains(.shift)
-                    state.marqueeBaseSelection = shiftHeld ? state.selectedItems : []
-                }
-                state.marqueeCurrent = value.location
-                if let rect = state.marqueeRect {
-                    let hits = marqueeHits(in: rect, pxPerSec: pxPerSec)
-                    state.applySelectionSet(state.marqueeBaseSelection.union(hits))
-                }
+    /// Computes all interactive clip/handle bounding rects in `mtCanvas` coordinates so the
+    /// AppKit marquee receiver yields clicks on clips, trim handles, and transition capsules.
+    private func interactiveClipExcludedRects(pxPerSec: CGFloat) -> [CGRect] {
+        var rects: [CGRect] = []
+        var y: CGFloat = rulerHeight + 1
+        let handlePad: CGFloat = 8
+
+        for tt in layout.textTracks.reversed() {
+            for seg in tt.segments {
+                rects.append(CGRect(
+                    x: CGFloat(seg.timelineStart) * pxPerSec - handlePad,
+                    y: y,
+                    width: max(8, CGFloat(seg.duration) * pxPerSec) + handlePad * 2,
+                    height: textRowHeight
+                ))
             }
-            .onEnded { _ in
-                state.marqueeOrigin = nil
-                state.marqueeCurrent = nil
-                state.marqueeBaseSelection = []
+            y += textRowHeight + 1
+        }
+        for st in visibleShapeTracks.reversed() {
+            for seg in st.segments {
+                rects.append(CGRect(
+                    x: CGFloat(seg.timelineStart) * pxPerSec - handlePad,
+                    y: y,
+                    width: max(24, CGFloat(seg.duration) * pxPerSec) + handlePad * 2,
+                    height: textRowHeight
+                ))
             }
+            y += textRowHeight + 1
+        }
+        for vt in layout.videoTracks.reversed() {
+            for seg in vt.segments {
+                rects.append(CGRect(
+                    x: CGFloat(seg.timelineStart) * pxPerSec - handlePad,
+                    y: y,
+                    width: max(8, CGFloat(seg.duration) * pxPerSec) + handlePad * 2,
+                    height: videoRowHeight
+                ))
+            }
+            for junction in vt.junctions {
+                let cx = CGFloat(junction.seamTime) * pxPerSec
+                rects.append(CGRect(x: cx - 18, y: y, width: 36, height: videoRowHeight))
+            }
+            y += videoRowHeight + 1
+        }
+        for at in layout.audioTracks {
+            for seg in at.segments {
+                rects.append(CGRect(
+                    x: CGFloat(seg.timelineStart) * pxPerSec - handlePad,
+                    y: y,
+                    width: max(8, CGFloat(seg.duration) * pxPerSec) + handlePad * 2,
+                    height: audioRowHeight
+                ))
+            }
+            y += audioRowHeight + 1
+        }
+        return rects
     }
 
     var body: some View {
@@ -2584,6 +2645,8 @@ struct MultitrackTimelineDockView: View {
                 let pxPerSec = state.pixelsPerSecond
                 let displaySeconds = max(layout.totalDuration + 4.0, 12.0)
                 let contentWidth = max(canvasViewport, CGFloat(displaySeconds) * pxPerSec + 80)
+                let canvasHeight = max(outerGeo.size.height, rulerHeight + 1 + totalLanesHeight)
+                let excludedRects = interactiveClipExcludedRects(pxPerSec: pxPerSec)
 
                 ScrollView(.vertical, showsIndicators: true) {
                     HStack(alignment: .top, spacing: 0) {
@@ -2598,6 +2661,7 @@ struct MultitrackTimelineDockView: View {
                                         pixelsPerSecond: pxPerSec,
                                         totalDuration: layout.totalDuration,
                                         onScrub: { targetTime, finished in
+                                            NSApp.keyWindow?.makeFirstResponder(nil)
                                             state.previewMode = .timeline
                                             playback.pause()
                                             playback.seek(to: targetTime, exact: finished)
@@ -2635,12 +2699,41 @@ struct MultitrackTimelineDockView: View {
                                     }
                                 }
 
+                                // Narrowly-scoped AppKit marquee receiver: intercepts mouseDown/Dragged/Up
+                                // ONLY on empty timeline space (including gaps inside lanes and below tracks),
+                                // returning nil over clips, handles, transitions, and ruler.
+                                TimelineMarqueeMouseView(
+                                    rulerHeight: rulerHeight + 1,
+                                    excludedRects: excludedRects,
+                                    isMarqueeActive: state.marqueeOrigin != nil,
+                                    onDragChanged: { origin, current, shiftHeld in
+                                        if state.marqueeOrigin == nil {
+                                            state.marqueeOrigin = origin
+                                            state.marqueeBaseSelection = shiftHeld ? state.selectedItems : []
+                                        }
+                                        state.marqueeCurrent = current
+                                        if let rect = state.marqueeRect {
+                                            let hits = marqueeHits(in: rect, pxPerSec: pxPerSec)
+                                            state.applySelectionSet(state.marqueeBaseSelection.union(hits))
+                                        }
+                                    },
+                                    onDragEnded: { didDrag, shiftHeld in
+                                        if !didDrag && !shiftHeld {
+                                            state.clearMultiSelection()
+                                        }
+                                        state.marqueeOrigin = nil
+                                        state.marqueeCurrent = nil
+                                        state.marqueeBaseSelection = []
+                                    }
+                                )
+                                .frame(width: contentWidth, height: canvasHeight)
+
                                 // Snap guide vertical indicator
                                 if let guide = state.activeSnapGuideTime {
                                     let gx = CGFloat(guide) * pxPerSec
                                     Path { p in
                                         p.move(to: CGPoint(x: gx, y: rulerHeight))
-                                        p.addLine(to: CGPoint(x: gx, y: rulerHeight + 1 + totalLanesHeight))
+                                        p.addLine(to: CGPoint(x: gx, y: canvasHeight))
                                     }
                                     .stroke(mtSnapYellow, style: StrokeStyle(lineWidth: 1, dash: [4, 3]))
                                     .allowsHitTesting(false)
@@ -2662,12 +2755,10 @@ struct MultitrackTimelineDockView: View {
                                 // Playhead needle spanning ruler + all lanes
                                 MultitrackPlayheadNeedle(
                                     x: CGFloat(playback.playhead) * pxPerSec,
-                                    totalHeight: rulerHeight + 1 + totalLanesHeight
+                                    totalHeight: canvasHeight
                                 )
                             }
-                            .frame(width: contentWidth, height: rulerHeight + 1 + totalLanesHeight, alignment: .topLeading)
-                            .contentShape(Rectangle())
-                            .gesture(marqueeDragGesture(pxPerSec: pxPerSec))
+                            .frame(width: contentWidth, height: canvasHeight, alignment: .topLeading)
                             .coordinateSpace(name: "mtCanvas")
                         }
                         .background(mtDarkWell)
@@ -3634,6 +3725,7 @@ struct MultitrackTimelineDockView: View {
                 )
                 .offset(x: x)
                 .onTapGesture {
+                    state.focusTimelineCanvas()
                     state.selection = .shapeClip(trackID: trackLayout.id, clipID: seg.id)
                     state.selectActiveTrack(trackLayout.id, kind: .shape)
                     state.previewMode = .timeline
@@ -3951,6 +4043,7 @@ private struct MultitrackVideoClipBlock: View {
             )
             .contentShape(Rectangle())
             .onTapGesture {
+                state.focusTimelineCanvas()
                 state.selection = .videoClip(trackID: segment.trackID, clipID: segment.id)
                 state.selectActiveTrack(segment.trackID, kind: .video)
                 state.previewMode = .timeline
@@ -4296,6 +4389,7 @@ private struct MultitrackAudioClipBlock: View {
             )
             .contentShape(Rectangle())
             .onTapGesture {
+                state.focusTimelineCanvas()
                 state.selection = .audioClip(trackID: segment.trackID, clipID: segment.id)
                 state.selectActiveTrack(segment.trackID, kind: .audio)
                 state.previewMode = .timeline
@@ -4497,6 +4591,7 @@ private struct MultitrackTextClipBlock: View {
             )
             .contentShape(Rectangle())
             .onTapGesture {
+                state.focusTimelineCanvas()
                 state.selection = .textClip(trackID: segment.trackID, clipID: segment.id)
                 state.selectActiveTrack(segment.trackID, kind: .text)
                 state.previewMode = .timeline
@@ -5971,6 +6066,145 @@ struct MultitrackInspectorView: View {
             }
             .controlSize(.small)
             .disabled(app.busy || locked)
+        }
+    }
+}
+
+// MARK: - Narrowly-Scoped AppKit Timeline Marquee Receiver
+
+private final class TimelineMarqueeNSView: NSView {
+    var rulerHeight: CGFloat = 29
+    var excludedRects: [CGRect] = []
+    var onDragChanged: ((CGPoint, CGPoint, Bool) -> Void)?
+    var onDragEnded: ((Bool, Bool) -> Void)?
+
+    private var dragOrigin: CGPoint?
+    private var didDrag: Bool = false
+    private var shiftHeld: Bool = false
+    private var resignObserver: NSObjectProtocol?
+
+    override var isFlipped: Bool { true }
+
+    override func viewDidMoveToWindow() {
+        super.viewDidMoveToWindow()
+        if let obs = resignObserver {
+            NotificationCenter.default.removeObserver(obs)
+            resignObserver = nil
+        }
+        if let win = window {
+            resignObserver = NotificationCenter.default.addObserver(
+                forName: NSWindow.didResignKeyNotification,
+                object: win,
+                queue: .main
+            ) { [weak self] _ in
+                self?.cancelActiveDragIfNeeded()
+            }
+        }
+    }
+
+    deinit {
+        if let obs = resignObserver {
+            NotificationCenter.default.removeObserver(obs)
+        }
+    }
+
+    override func hitTest(_ point: NSPoint) -> NSView? {
+        guard !isHidden, alphaValue > 0.01 else { return nil }
+        let local = convert(point, from: superview)
+        guard bounds.contains(local) else { return nil }
+        if local.y < rulerHeight {
+            return nil
+        }
+        for rect in excludedRects {
+            if rect.contains(local) {
+                return nil
+            }
+        }
+        return self
+    }
+
+    override func mouseDown(with event: NSEvent) {
+        if let win = window,
+           let responder = win.firstResponder,
+           (responder is NSText || responder is NSTextView || responder is NSTextField) {
+            win.makeFirstResponder(nil)
+        }
+        let local = convert(event.locationInWindow, from: nil)
+        dragOrigin = local
+        didDrag = false
+        shiftHeld = event.modifierFlags.contains(.shift)
+    }
+
+    override func mouseDragged(with event: NSEvent) {
+        guard let origin = dragOrigin else { return }
+        let local = convert(event.locationInWindow, from: nil)
+        let clamped = CGPoint(
+            x: max(0, min(bounds.width, local.x)),
+            y: max(rulerHeight, min(bounds.height, local.y))
+        )
+        if !didDrag {
+            let dist = hypot(clamped.x - origin.x, clamped.y - origin.y)
+            if dist < 4 { return }
+            didDrag = true
+        }
+        onDragChanged?(origin, clamped, shiftHeld)
+    }
+
+    override func mouseUp(with event: NSEvent) {
+        guard dragOrigin != nil else { return }
+        let wasDrag = didDrag
+        let wasShift = shiftHeld
+        dragOrigin = nil
+        didDrag = false
+        shiftHeld = false
+        onDragEnded?(wasDrag, wasShift)
+    }
+
+    override func scrollWheel(with event: NSEvent) {
+        nextResponder?.scrollWheel(with: event)
+    }
+
+    func cancelExternalMarqueeIfNeeded() {
+        // Only cancel when a marquee drag had already started (didDrag == true) and was
+        // externally cleared (e.g. Escape), never between mouseDown and the 4pt drag threshold.
+        guard didDrag else { return }
+        dragOrigin = nil
+        didDrag = false
+        shiftHeld = false
+    }
+
+    private func cancelActiveDragIfNeeded() {
+        guard dragOrigin != nil else { return }
+        dragOrigin = nil
+        didDrag = false
+        shiftHeld = false
+        onDragEnded?(true, false)
+    }
+}
+
+private struct TimelineMarqueeMouseView: NSViewRepresentable {
+    let rulerHeight: CGFloat
+    let excludedRects: [CGRect]
+    let isMarqueeActive: Bool
+    let onDragChanged: (CGPoint, CGPoint, Bool) -> Void
+    let onDragEnded: (Bool, Bool) -> Void
+
+    func makeNSView(context: Context) -> TimelineMarqueeNSView {
+        let view = TimelineMarqueeNSView()
+        view.rulerHeight = rulerHeight
+        view.excludedRects = excludedRects
+        view.onDragChanged = onDragChanged
+        view.onDragEnded = onDragEnded
+        return view
+    }
+
+    func updateNSView(_ nsView: TimelineMarqueeNSView, context: Context) {
+        nsView.rulerHeight = rulerHeight
+        nsView.excludedRects = excludedRects
+        nsView.onDragChanged = onDragChanged
+        nsView.onDragEnded = onDragEnded
+        if !isMarqueeActive {
+            nsView.cancelExternalMarqueeIfNeeded()
         }
     }
 }

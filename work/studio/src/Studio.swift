@@ -1003,39 +1003,184 @@ final class PassThroughAVPlayerView: AVPlayerView {
     }
 }
 
+final class DualVideoPlayerLayerHostView: NSView {
+    var desiredZPosition: CGFloat = 0
+    private let layerA = AVPlayerLayer()
+    private let layerB = AVPlayerLayer()
+    private var readyObservationA: NSKeyValueObservation?
+    private var readyObservationB: NSKeyValueObservation?
+    private weak var desiredActivePlayer: AVPlayer?
+
+    override init(frame frameRect: NSRect) {
+        super.init(frame: frameRect)
+        wantsLayer = true
+        layer?.masksToBounds = true
+        layer?.backgroundColor = NSColor.clear.cgColor
+        for pl in [layerA, layerB] {
+            pl.videoGravity = .resizeAspect
+            pl.backgroundColor = NSColor.clear.cgColor
+            pl.actions = [
+                "bounds": NSNull(),
+                "position": NSNull(),
+                "opacity": NSNull(),
+                "zPosition": NSNull(),
+                "hidden": NSNull()
+            ]
+            layer?.addSublayer(pl)
+        }
+        layerA.opacity = 1
+        layerA.zPosition = 2
+        layerB.opacity = 0
+        layerB.zPosition = 1
+
+        readyObservationA = layerA.observe(\.isReadyForDisplay, options: [.new]) { [weak self] _, _ in
+            DispatchQueue.main.async { self?.refreshLayerVisibility() }
+        }
+        readyObservationB = layerB.observe(\.isReadyForDisplay, options: [.new]) { [weak self] _, _ in
+            DispatchQueue.main.async { self?.refreshLayerVisibility() }
+        }
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+
+    deinit {
+        readyObservationA?.invalidate()
+        readyObservationB?.invalidate()
+        layerA.player = nil
+        layerB.player = nil
+    }
+
+    override func hitTest(_ point: NSPoint) -> NSView? { nil }
+
+    override func layout() {
+        super.layout()
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        layerA.frame = bounds
+        layerB.frame = bounds
+        CATransaction.commit()
+    }
+
+    override func viewDidMoveToSuperview() {
+        super.viewDidMoveToSuperview()
+        applyZOrder()
+    }
+
+    override func viewDidMoveToWindow() {
+        super.viewDidMoveToWindow()
+        applyZOrder()
+    }
+
+    func applyZOrder() {
+        wantsLayer = true
+        layer?.masksToBounds = true
+        layer?.zPosition = desiredZPosition
+        if let parent = superview {
+            parent.wantsLayer = true
+            parent.layer?.zPosition = desiredZPosition
+        }
+    }
+
+    func configure(activePlayer: AVPlayer, standbyPlayer: AVPlayer?, zOrder: CGFloat) {
+        desiredZPosition = zOrder
+        desiredActivePlayer = activePlayer
+
+        if let standby = standbyPlayer, standby !== activePlayer {
+            // Keep layerA & layerB permanently bound to the two ping-pong AVPlayer instances
+            // so swapping active <-> standby NEVER detaches/reattaches a player to an AVPlayerLayer.
+            if layerA.player === activePlayer && layerB.player === standby {
+                // Already bound cleanly
+            } else if layerB.player === activePlayer && layerA.player === standby {
+                // Already bound in swapped order — just flip visibility!
+            } else {
+                layerA.player = activePlayer
+                layerB.player = standby
+            }
+            layerB.isHidden = false
+        } else {
+            if layerA.player !== activePlayer {
+                layerA.player = activePlayer
+            }
+            layerB.player = nil
+            layerB.isHidden = true
+        }
+
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        layerA.frame = bounds
+        layerB.frame = bounds
+        CATransaction.commit()
+
+        refreshLayerVisibility()
+        applyZOrder()
+    }
+
+    private func refreshLayerVisibility() {
+        guard let active = desiredActivePlayer else { return }
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        if layerB.isHidden || layerB.player == nil {
+            layerA.zPosition = 2
+            layerA.opacity = 1
+            layerB.zPosition = 1
+            layerB.opacity = 0
+        } else {
+            let activeLayer = (layerB.player === active) ? layerB : layerA
+            let otherLayer = (activeLayer === layerA) ? layerB : layerA
+            // Switch to the incoming layer as soon as its frame is decoded & ready for display.
+            // If it takes 1-2 frames, keep the outgoing layer visible underneath (zero black flash).
+            if activeLayer.isReadyForDisplay || !otherLayer.isReadyForDisplay {
+                activeLayer.zPosition = 2
+                activeLayer.opacity = 1
+                otherLayer.zPosition = 1
+                otherLayer.opacity = 0
+            } else {
+                otherLayer.zPosition = 2
+                otherLayer.opacity = 1
+                activeLayer.zPosition = 1
+                activeLayer.opacity = 1
+            }
+        }
+        CATransaction.commit()
+    }
+
+    func tearDown() {
+        readyObservationA?.invalidate()
+        readyObservationB?.invalidate()
+        readyObservationA = nil
+        readyObservationB = nil
+        layerA.player = nil
+        layerB.player = nil
+    }
+}
+
 struct TimelinePlayerLayerView: NSViewRepresentable {
     let player: AVPlayer
+    var standbyPlayer: AVPlayer? = nil
     var zOrder: CGFloat = 0
 
-    func makeNSView(context: Context) -> PassThroughAVPlayerView {
-        let view = PassThroughAVPlayerView()
-        view.controlsStyle = .none
-        view.videoGravity = .resizeAspect
-        view.updatesNowPlayingInfoCenter = false
+    func makeNSView(context: Context) -> DualVideoPlayerLayerHostView {
+        let view = DualVideoPlayerLayerHostView()
         view.setContentCompressionResistancePriority(.init(1), for: .horizontal)
         view.setContentCompressionResistancePriority(.init(1), for: .vertical)
         view.setContentHuggingPriority(.init(1), for: .horizontal)
         view.setContentHuggingPriority(.init(1), for: .vertical)
-        view.desiredZPosition = zOrder
-        view.player = player
-        view.applyZOrder()
+        view.configure(activePlayer: player, standbyPlayer: standbyPlayer, zOrder: zOrder)
         return view
     }
 
-    func sizeThatFits(_ proposal: ProposedViewSize, nsView: PassThroughAVPlayerView, context: Context) -> CGSize? {
+    func sizeThatFits(_ proposal: ProposedViewSize, nsView: DualVideoPlayerLayerHostView, context: Context) -> CGSize? {
         proposal.replacingUnspecifiedDimensions(by: CGSize(width: 320, height: 180))
     }
 
-    func updateNSView(_ view: PassThroughAVPlayerView, context: Context) {
-        if view.player !== player {
-            view.player = player
-        }
-        view.desiredZPosition = zOrder
-        view.applyZOrder()
+    func updateNSView(_ view: DualVideoPlayerLayerHostView, context: Context) {
+        view.configure(activePlayer: player, standbyPlayer: standbyPlayer, zOrder: zOrder)
     }
 
-    static func dismantleNSView(_ view: PassThroughAVPlayerView, coordinator: ()) {
-        view.player = nil
+    static func dismantleNSView(_ view: DualVideoPlayerLayerHostView, coordinator: ()) {
+        view.tearDown()
     }
 }
 
@@ -1371,26 +1516,32 @@ struct MonitorOverlayHostView<Content: View>: NSViewRepresentable {
         set { project.timelineOutput = newValue }
     }
 
+    private func sanitizedOutputFolder(_ raw: String?) -> URL? {
+        guard let raw = raw?.trimmingCharacters(in: .whitespacesAndNewlines), !raw.isEmpty else { return nil }
+        // Guard against legacy Codex workspace folders accidentally saved into older .studio.json projects
+        if raw.contains("/Documents/Codex/") || raw.hasSuffix("/Documents/Codex") {
+            return nil
+        }
+        return URL(fileURLWithPath: raw, isDirectory: true)
+    }
+
     var defaultOutputDirectory: URL {
-        if let defaultOutputPath, !defaultOutputPath.isEmpty {
-            return URL(fileURLWithPath: defaultOutputPath, isDirectory: true)
+        if let sanitized = sanitizedOutputFolder(defaultOutputPath) {
+            return sanitized
         }
         return jobsDirectory
     }
 
     var generationOutputDirectory: URL {
-        outputFolder.map { URL(fileURLWithPath: $0, isDirectory: true) } ?? defaultOutputDirectory
+        sanitizedOutputFolder(outputFolder) ?? defaultOutputDirectory
     }
 
     var videoOutputDirectory: URL {
-        project.videoFolder.map { URL(fileURLWithPath: $0, isDirectory: true) } ?? defaultOutputDirectory
+        sanitizedOutputFolder(project.videoFolder) ?? defaultOutputDirectory
     }
 
     var audioOutputDirectory: URL {
-        if let folder = project.audioFolder, !folder.isEmpty {
-            return URL(fileURLWithPath: folder, isDirectory: true)
-        }
-        return defaultOutputDirectory
+        sanitizedOutputFolder(project.audioFolder) ?? defaultOutputDirectory
     }
 
     func prepareOutputDirectory(_ url: URL) -> Bool {
@@ -4780,8 +4931,11 @@ struct StudioView: View {
                 return event
             }
             switch event.keyCode {
-            case 53: // Escape — clear selection
-                if multitrackState.selection != nil || !multitrackState.selectedItems.isEmpty {
+            case 53: // Escape — cancel marquee or clear selection
+                if multitrackState.marqueeOrigin != nil || multitrackState.selection != nil || !multitrackState.selectedItems.isEmpty {
+                    multitrackState.marqueeOrigin = nil
+                    multitrackState.marqueeCurrent = nil
+                    multitrackState.marqueeBaseSelection = []
                     multitrackState.clearMultiSelection()
                     return nil
                 }
@@ -4792,7 +4946,7 @@ struct StudioView: View {
                     return nil
                 }
             case 51, 117: // Delete / Forward Delete
-                if !app.busy, multitrackState.selection != nil {
+                if !app.busy, !multitrackState.effectiveSelectionSet.isEmpty {
                     multitrackState.deleteSelected(app: app, playback: multitrackPlayback)
                     return nil
                 }

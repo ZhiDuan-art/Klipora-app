@@ -12,7 +12,7 @@
 
 [![Platform](https://img.shields.io/badge/macOS-14.0%2B%20Apple%20Silicon-111113?style=flat-square)](#硬件需求建议)
 [![Languages](https://img.shields.io/badge/支持语言-繁中%20%7C%20简中%20%7C%20EN%20%7C%20日本語%20%7C%20한국어-4F8BFF?style=flat-square)](#5-国语言本地化)
-[![Release](https://img.shields.io/badge/下载-v1.2.2%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.2)
+[![Release](https://img.shields.io/badge/下载-v1.2.3%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.3)
 [![赞助支持](https://img.shields.io/badge/%E8%B5%9E%E5%8A%A9%E6%94%AF%E6%8C%81-%E2%9D%A4%20Portaly-EA4AAA?style=flat-square)](https://portaly.cc/chihtuan)
 [![更新与除错记录](https://img.shields.io/badge/%E6%9B%B4%E6%96%B0%E4%B8%8E%E9%99%A4%E9%94%99%E8%AE%B0%E5%BD%95-CHANGELOG-2B2B30?style=flat-square)](../CHANGELOG.md)
 
@@ -20,7 +20,7 @@
 
 ---
 
-> **最新发布 — `v1.2.2`（2026-12-01）**：**首次安装引导与设置页深度健检修复** — 第 3 步补齐 Google Colab OAuth 授权码输入与提交流程、首次引导与设置页均支持一键安装 Colab CLI（自动补装 `uv` 并关闭后台更新检查）、全新 Mac 免装 Xcode CLT 兼容、ComfyUI 中央模型目录自动挂载、音频环境防竞态、Qwen3-TTS 权重校验、BreezyVoice 错误回显与 API 密钥草稿保护。查看完整 **[更新与除错记录（CHANGELOG.md）](../CHANGELOG.md)** · **[下载 v1.2.2 DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.2)**。
+> **最新发布 — `v1.2.3`（2026-12-02）**：**时间轴无黑屏预览、鼠标框选、键盘删除与统一素材输出修复** — 采用双常驻 `AVPlayerLayer` 切换与 2 秒前瞻预载消除片段衔接黑屏、改用原生 AppKit 精准命中层修复时间轴鼠标框选多素材、点击轨道自动交还焦点修复键盘 `Delete` 删除，并将 Colab 与创作 Agent 输出统一归档至 `~/Library/Application Support/Klipora/Jobs/YYYY-MM-DD`。查看完整 **[更新与除错记录（CHANGELOG.md）](../CHANGELOG.md)** · **[下载 v1.2.3 DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.3)**。
 
 ## 实机操作宣传视频（`v1.2.0` 童话纸雕版）
 
@@ -90,7 +90,7 @@ https://github.com/user-attachments/assets/e8b7f079-5c4e-4485-b661-e9e10f96c248
 
 ## 安装方式
 
-1. 前往 [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.2) 下载 **`Klipora-1.2.2-arm64.dmg`**，将 **Klipora.app** 拖入 **Applications（应用程序）**。
+1. 前往 [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.3) 下载 **`Klipora-1.2.3-arm64.dmg`**，将 **Klipora.app** 拖入 **Applications（应用程序）**。
 2. **首次打开需在 macOS「隐私与安全性」中强制打开**（开源免费内测版尚未经 Apple 公证，macOS 15+ 已取消右键直接打开）：
    - 先双击打开一次 **Klipora.app**，弹出拦截提示时点“**完成**”（请勿移到废纸篓）。
    - 前往 **系统设置 → 隐私与安全性**，向下滚动至“**安全性**”，点击 Klipora 旁的“**仍要打开**”并验证密码／触控 ID 即可。

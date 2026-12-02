@@ -844,7 +844,7 @@ def run_cloud_jobs(jobs, request, folder, gpu):
     manifest = folder / "manifest.json"
     manifest.write_text(json.dumps({"jobs": jobs}, ensure_ascii=False), encoding="utf-8")
     keep_warm = bool(request.get("keepColabWarm"))
-    cmd = [sys.executable, "-u", H3 / "h3run.py", "run", manifest, "--gpu", gpu]
+    cmd = [sys.executable, "-u", H3 / "h3run.py", "run", manifest, "--gpu", gpu, "--out-dir", folder / "out"]
     if keep_warm:
         cmd.extend(["--idle-minutes", "15", "--reuse"])
     else:

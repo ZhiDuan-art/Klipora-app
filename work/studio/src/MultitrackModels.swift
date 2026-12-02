@@ -3065,6 +3065,7 @@ struct MultitrackLayout: Equatable {
 
     private var layout: MultitrackLayout = .empty
     private var videoSlots: [UUID: PlayerSlot] = [:]
+    private var standbyVideoSlots: [UUID: PlayerSlot] = [:]
     private var secondaryVideoSlots: [UUID: PlayerSlot] = [:]
     private var audioSlots: [UUID: PlayerSlot] = [:]
     private var assetCache: [String: AVURLAsset] = [:]
@@ -3076,6 +3077,10 @@ struct MultitrackLayout: Equatable {
         slot(forVideoTrackID: trackID).player
     }
 
+    func standbyPlayer(forVideoTrackID trackID: UUID) -> AVPlayer {
+        standbySlot(forVideoTrackID: trackID).player
+    }
+
     func secondaryPlayer(forVideoTrackID trackID: UUID) -> AVPlayer {
         secondarySlot(forVideoTrackID: trackID).player
     }
@@ -3085,6 +3090,70 @@ struct MultitrackLayout: Equatable {
         let created = PlayerSlot()
         videoSlots[trackID] = created
         return created
+    }
+
+    private func standbySlot(forVideoTrackID trackID: UUID) -> PlayerSlot {
+        if let existing = standbyVideoSlots[trackID] { return existing }
+        let created = PlayerSlot()
+        created.player.isMuted = true
+        created.player.volume = 0
+        standbyVideoSlots[trackID] = created
+        return created
+    }
+
+    /// Swaps the preloaded standby slot into the active video slot when the playhead crosses into
+    /// a segment that was already primed in standby (zero replaceCurrentItem, zero black flash).
+    private func promoteStandbySlotIfPrimed(trackID: UUID, seg: VideoSegmentLayout) {
+        guard !seg.clip.still else { return }
+        let active = slot(forVideoTrackID: trackID)
+        guard active.syncedClipID != seg.id else { return }
+        guard let standby = standbyVideoSlots[trackID],
+              standby.syncedClipID == seg.id,
+              standby.loadedPath == seg.clip.path,
+              abs(standby.desiredSourceTime - max(0, seg.sourceStart)) < 0.02,
+              standby.itemReady,
+              !standby.isSeeking,
+              standby.itemError == nil else { return }
+        active.player.pause()
+        active.player.isMuted = true
+        active.player.volume = 0
+        active.shouldStayPaused = true
+        videoSlots[trackID] = standby
+        standbyVideoSlots[trackID] = active
+    }
+
+    /// Preloads the next upcoming non-still clip on the same video track into the standby slot
+    /// up to 2.0 seconds ahead of the cut so the first frame is already decoded and ready.
+    private func preloadUpcomingVideoSegment(for layer: ActiveVideoLayer, at time: Double) {
+        let active = slot(forVideoTrackID: layer.trackID)
+        // Never overwrite the outgoing standby surface until the incoming active slot is ready & settled
+        guard active.itemReady && !active.isSeeking else { return }
+        guard let vt = layout.videoTracks.first(where: { $0.id == layer.trackID }) else { return }
+        guard let nextSeg = vt.segments.first(where: { !$0.clip.still && $0.id != layer.segment.id && $0.timelineStart >= layer.segment.timelineEnd - 0.05 }) else {
+            return
+        }
+        let timeUntilNext = nextSeg.timelineStart - time
+        guard timeUntilNext > -0.05 && timeUntilNext <= 2.0 else { return }
+        let standby = standbySlot(forVideoTrackID: layer.trackID)
+        let targetSourceTime = max(0, nextSeg.sourceStart)
+        if standby.syncedClipID == nextSeg.id
+            && standby.loadedPath == nextSeg.clip.path
+            && abs(standby.desiredSourceTime - targetSourceTime) < 0.02 {
+            return
+        }
+        let access = verifyReadable(path: nextSeg.clip.path)
+        guard access.ok else { return }
+        standby.syncedClipID = nextSeg.id
+        standby.desiredSourceTime = targetSourceTime
+        standby.desiredExactSeek = true
+        standby.shouldStayPaused = true
+        standby.player.isMuted = true
+        standby.player.volume = 0
+        standby.player.pause()
+        ensureSlotLoaded(standby, path: nextSeg.clip.path, forceReload: false)
+        if standby.itemReady {
+            requestSlotSeek(standby, to: targetSourceTime, exact: true)
+        }
     }
 
     private func secondarySlot(forVideoTrackID trackID: UUID) -> PlayerSlot {
@@ -3112,6 +3181,10 @@ struct MultitrackLayout: Equatable {
         for (id, slot) in videoSlots where !validVideoIDs.contains(id) {
             slot.tearDown()
             videoSlots.removeValue(forKey: id)
+        }
+        for (id, slot) in standbyVideoSlots where !validVideoIDs.contains(id) {
+            slot.tearDown()
+            standbyVideoSlots.removeValue(forKey: id)
         }
         for (id, slot) in secondaryVideoSlots where !validVideoIDs.contains(id) {
             slot.tearDown()
@@ -3164,6 +3237,7 @@ struct MultitrackLayout: Equatable {
         imageCache.removeAll()
         stillImages.removeAll()
         for slot in videoSlots.values { slot.tearDown() }
+        for slot in standbyVideoSlots.values { slot.tearDown() }
         for slot in secondaryVideoSlots.values { slot.tearDown() }
         for slot in audioSlots.values { slot.tearDown() }
         playbackError = nil
@@ -3212,6 +3286,7 @@ struct MultitrackLayout: Equatable {
         playbackTimer?.invalidate()
         playbackTimer = nil
         for slot in videoSlots.values { slot.player.pause() }
+        for slot in standbyVideoSlots.values { slot.player.pause() }
         for slot in secondaryVideoSlots.values { slot.player.pause() }
         for slot in audioSlots.values { slot.player.pause() }
         TransitionPreviewCache.shared.pauseAll(except: [])
@@ -3237,9 +3312,11 @@ struct MultitrackLayout: Equatable {
     func tearDown() {
         pause()
         for slot in videoSlots.values { slot.tearDown() }
+        for slot in standbyVideoSlots.values { slot.tearDown() }
         for slot in secondaryVideoSlots.values { slot.tearDown() }
         for slot in audioSlots.values { slot.tearDown() }
         videoSlots.removeAll()
+        standbyVideoSlots.removeAll()
         secondaryVideoSlots.removeAll()
         audioSlots.removeAll()
         assetCache.removeAll()
@@ -3520,12 +3597,13 @@ struct MultitrackLayout: Equatable {
                 if forceSeek || clipChanged || needsDriftResync {
                     let cm = CMTime(seconds: max(0, sourceTime), preferredTimescale: 600)
                     let tol: CMTime = (forceSeek || clipChanged) ? .zero : CMTime(seconds: 0.03, preferredTimescale: 600)
+                    let expectedGen = s.itemGeneration
                     s.isSeeking = true
-                    s.player.seek(to: cm, toleranceBefore: tol, toleranceAfter: tol) { [weak self, weak s] _ in
+                    s.player.seek(to: cm, toleranceBefore: tol, toleranceAfter: tol) { [weak self, weak s] finished in
                         Task { @MainActor in
-                            guard let s else { return }
+                            guard let s, s.itemGeneration == expectedGen else { return }
                             s.isSeeking = false
-                            guard let self, self.isPlaying, !s.shouldStayPaused, s.syncedClipID == seg.id else { return }
+                            guard finished, let self, self.isPlaying, !s.shouldStayPaused, s.syncedClipID == seg.id else { return }
                             s.player.rate = targetRate
                         }
                     }
@@ -3742,6 +3820,7 @@ struct MultitrackLayout: Equatable {
             }
 
             let primaryMuted = layer.trackMuted || layer.segment.clip.muted
+            promoteStandbySlotIfPrimed(trackID: layer.trackID, seg: layer.segment)
             syncVideoSlotPlaying(
                 slot(forVideoTrackID: layer.trackID),
                 seg: layer.segment,
@@ -3752,6 +3831,7 @@ struct MultitrackLayout: Equatable {
                 needsPerm: &needsPerm,
                 missing: &missing
             )
+            preloadUpcomingVideoSegment(for: layer, at: time)
 
             if let trailingSeg = layer.transitionTrailingSegment,
                let trailingTime = layer.transitionTrailingSourceTime {

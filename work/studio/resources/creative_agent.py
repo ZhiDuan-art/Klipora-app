@@ -59,8 +59,7 @@ def extract_preview(path: Path, max_chars: int = 12000) -> str:
     return ""
 
 
-def write_tools_guide(session_dir: Path, config: dict) -> Path:
-    outputs_dir = session_dir / "outputs"
+def write_tools_guide(session_dir: Path, outputs_dir: Path, config: dict) -> Path:
     outputs_dir.mkdir(parents=True, exist_ok=True)
     comfy_endpoint = str(config.get("comfyEndpoint") or "http://127.0.0.1:8188")
     voicebox_endpoint = str(config.get("voiceboxEndpoint") or "http://127.0.0.1:17495")
@@ -74,31 +73,32 @@ def write_tools_guide(session_dir: Path, config: dict) -> Path:
     guide = f"""# Klipora Local Tooling Reference
 
 You are operating inside **Klipora Creative Studio** on macOS (Apple Silicon).
-All final user-facing deliverables (generated images, video clips, voiceovers, or assembled final MP4 videos) MUST be saved or copied into:
+All final user-facing deliverables (generated images, Colab videos, voiceovers, or assembled final MP4 videos) MUST be saved or copied into Klipora's unified dated Jobs folder (NEVER into ~/Documents/Codex or any skill/code repo):
 
     {outputs_dir}
 
-Klipora automatically scans `{outputs_dir}` and imports every new image / video / audio file into the chat preview cards and the user's media library.
+Klipora automatically scans `{outputs_dir}` and imports every new image / video / audio file into the chat preview cards and the user's media library. Use unique timestamped or job-prefixed filenames to avoid overwriting earlier assets on the same day.
 
 ## 1. Unified Generation Worker (`worker.py`)
-Run:
+Run (stage temporary `request.json` / `result.json` inside `{session_dir}`, and set `"outputFolder": "{outputs_dir}"` in `request.json`):
 ```bash
-python3 "{worker_py}" /path/to/request.json /path/to/result.json
+python3 "{worker_py}" "{session_dir}/request.json" "{session_dir}/result.json"
 ```
 Supported `action` values in `request.json`:
 - **Local ComfyUI Image**: `"zimage"`, `"zimage_fp8"`, `"redcraft"`, `"moss"`, `"krea2"`
-  - Fields: `action`, `kind: "image"`, `prompt`, `aspect` (`16:9`/`9:16`/`1:1`/`4:5`/`3:4`/`4:3`), `seed` (int), `endpoint: "{comfy_endpoint}"`, optional `reference` (path), `imageResolution` (`1K`/`2K`/`4K`).
+  - Fields: `action`, `kind: "image"`, `prompt`, `aspect` (`16:9`/`9:16`/`1:1`/`4:5`/`3:4`/`4:3`), `seed` (int), `endpoint: "{comfy_endpoint}"`, `outputFolder: "{outputs_dir}"`, optional `reference` (path), `imageResolution` (`1K`/`2K`/`4K`).
 - **Google Colab Cloud (P-H3 Image or H3 Video)**: `"colab"`
-  - Image: `action: "colab"`, `kind: "image"`, `prompt`, `aspect`, `seed`, `gpu: "{colab_gpu}"`, `imageResolution: "2K"`, optional `referenceImages: [...]` (up to 8).
-  - Video: `action: "colab"`, `kind: "video"`, `prompt`, `aspect`, `seed`, `gpu: "{colab_gpu}"`, `model: "upd5"` (or `"eros_max"` / `"prism"`), `resolution: "480P"` or `"720P"`, `seconds: 5` (2–60s), `videoMethod: "text"` / `"reference"` / `"frames"`, optional `referenceImages: [...]`.
+  - Image: `action: "colab"`, `kind: "image"`, `prompt`, `aspect`, `seed`, `gpu: "{colab_gpu}"`, `outputFolder: "{outputs_dir}"`, `imageResolution: "2K"`, optional `referenceImages: [...]` (up to 8).
+  - Video: `action: "colab"`, `kind: "video"`, `prompt`, `aspect`, `seed`, `gpu: "{colab_gpu}"`, `outputFolder: "{outputs_dir}"`, `model: "upd5"` (or `"eros_max"` / `"prism"`), `resolution: "480P"` or `"720P"`, `seconds: 5` (2–60s), `videoMethod: "text"` / `"reference"` / `"frames"`, optional `referenceImages: [...]`.
   - Set `"keepColabWarm": false` unless running multiple sequential Colab jobs.
 - **Motion Graphics (HyperFrames)**:
   - Bundled Node + HyperFrames runtime is at `{RESOURCE / "runtime"}`.
 
 ## 2. Direct Colab Batch Runner (`h3run.py`)
+Always pass `--out-dir "{outputs_dir}"` (and place `manifest.json` inside `{session_dir}`, NEVER inside Codex folders):
 ```bash
 python3 "{h3run_py}" check
-python3 "{h3run_py}" run /path/to/manifest.json --gpu {colab_gpu} --stop-after
+python3 "{h3run_py}" run "{session_dir}/manifest.json" --gpu {colab_gpu} --out-dir "{outputs_dir}" --stop-after
 ```
 
 ## 3. Local Voice & Audio
@@ -421,11 +421,11 @@ def main() -> int:
 
     session_dir = Path(str(req.get("sessionDir") or req_path.parent)).expanduser().resolve()
     session_dir.mkdir(parents=True, exist_ok=True)
-    outputs_dir = session_dir / "outputs"
+    outputs_dir = Path(str(req.get("outputsDir") or (session_dir / "outputs"))).expanduser().resolve()
     outputs_dir.mkdir(parents=True, exist_ok=True)
 
     emit("status", text="準備工作區與素材上下文…")
-    guide_path = write_tools_guide(session_dir, req)
+    guide_path = write_tools_guide(session_dir, outputs_dir, req)
     staged_media, staged_docs, summary_path = stage_attachments(session_dir, req.get("attachments") or [])
     instruction = build_prompt(req, session_dir, guide_path, staged_media, staged_docs, summary_path)
 
@@ -450,6 +450,7 @@ def main() -> int:
     env["KLIPORA_RESOURCE_DIR"] = str(RESOURCE)
     env["KLIPORA_SESSION_DIR"] = str(session_dir)
     env["KLIPORA_OUTPUTS_DIR"] = str(outputs_dir)
+    env["H3_OUT_DIR"] = str(outputs_dir)
     if req.get("chromePath"):
         env["KLIPORA_CHROME"] = str(req["chromePath"])
     if req.get("ffmpegPath"):
