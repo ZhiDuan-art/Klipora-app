@@ -580,10 +580,149 @@ final class VoiceboxServiceController: ObservableObject {
         return nil
     }
 
+    // MARK: - Taiwan Pronunciation Normalization for Qwen3-TTS (Inference-Only)
+
+    /// Built-in Taiwan Mandarin pronunciation overrides applied BEFORE Traditional-to-Simplified
+    /// conversion when sending Chinese text to Qwen3-TTS (`qwen`, `qwen_custom_voice`, `VoiceDesign`).
+    /// Never mutates user-facing UI text, history display, or timeline subtitles.
+    static let defaultTaiwanPronunciationOverrides: [String: String] = [
+        "台灣紅檜": "台湾红快",
+        "紅檜": "红快",
+        "檜木": "快木",
+        "垃圾車": "乐色车",
+        "垃圾桶": "乐色桶",
+        "垃圾": "乐色",
+        "蝸牛": "瓜牛",
+        "液體": "亦体",
+        "血液": "血亦",
+        "溶液": "溶亦",
+        "法國": "发国",
+        "俄羅斯": "额罗斯",
+        "微軟": "维软",
+        "品質": "品直",
+        "企業": "气业",
+        "研究": "研就"
+    ]
+
+    static var customTaiwanPronunciationURL: URL {
+        FileManager.default.homeDirectoryForCurrentUser
+            .appendingPathComponent("Library/Application Support/Klipora/tts_pronunciation_tw.json")
+    }
+
+    static var historyDisplayOverridesURL: URL {
+        FileManager.default.homeDirectoryForCurrentUser
+            .appendingPathComponent("Library/Application Support/Klipora/voicebox-history-display.json")
+    }
+
+    private static func loadUserTaiwanPronunciationOverrides() -> [String: String] {
+        guard let data = try? Data(contentsOf: customTaiwanPronunciationURL),
+              let dict = try? JSONDecoder().decode([String: String].self, from: data) else {
+            return [:]
+        }
+        return dict
+    }
+
+    static func shouldApplyTaiwanNormalizationForQwen(language: String, text: String) -> Bool {
+        let lower = language.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        if lower == "zh" || lower == "zh-tw" || lower == "zh-hant" || lower == "zh-cn" || lower == "zh-hans" || lower == "chinese" {
+            return true
+        }
+        if lower == "auto" || lower.isEmpty {
+            return text.unicodeScalars.contains { scalar in
+                (0x4E00...0x9FFF).contains(scalar.value) || (0x3400...0x4DBF).contains(scalar.value)
+            }
+        }
+        return false
+    }
+
+    /// Normalizes Traditional Chinese text for Qwen3-TTS inference:
+    /// 1. Applies built-in + user custom Taiwan pronunciation dictionary (`tts_pronunciation_tw.json`) longest-key-first.
+    /// 2. Converts remaining Traditional characters to Simplified via macOS Foundation ICU `Traditional-Simplified`.
+    /// 3. Preserves natural full-width punctuation and collapses redundant spaces.
+    static func normalizeTaiwanTextForQwenTTS(_ input: String) -> String {
+        let trimmed = input.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return trimmed }
+
+        var merged = defaultTaiwanPronunciationOverrides
+        for (k, v) in loadUserTaiwanPronunciationOverrides() {
+            let key = k.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !key.isEmpty else { continue }
+            merged[key] = v
+        }
+
+        // Longest keys first to avoid partial substring collisions
+        let sortedKeys = merged.keys.sorted { lhs, rhs in
+            if lhs.count != rhs.count { return lhs.count > rhs.count }
+            return lhs < rhs
+        }
+
+        var working = trimmed
+        for key in sortedKeys {
+            if let replacement = merged[key], working.contains(key) {
+                working = working.replacingOccurrences(of: key, with: replacement)
+            }
+        }
+
+        let simplified = working.applyingTransform(StringTransform("Traditional-Simplified"), reverse: false) ?? working
+
+        // Collapse multiple horizontal spaces while preserving newlines and full-width CJK punctuation
+        var cleaned = simplified.replacingOccurrences(of: "[ \\t]{2,}", with: " ", options: .regularExpression)
+        cleaned = cleaned.replacingOccurrences(of: "\\s+([、，。？！：；」』）》])", with: "$1", options: .regularExpression)
+        cleaned = cleaned.replacingOccurrences(of: "([「『（《])\\s+", with: "$1", options: .regularExpression)
+        return cleaned.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    private static func loadHistoryDisplayOverrides() -> [String: String] {
+        guard let data = try? Data(contentsOf: historyDisplayOverridesURL),
+              let dict = try? JSONDecoder().decode([String: String].self, from: data) else {
+            return [:]
+        }
+        return dict
+    }
+
+    private static func saveHistoryDisplayOverride(generationID: String, originalText: String) {
+        guard !generationID.isEmpty, !originalText.isEmpty else { return }
+        var dict = loadHistoryDisplayOverrides()
+        dict[generationID] = originalText
+        if dict.count > 300 {
+            for k in Array(dict.keys.prefix(dict.count - 300)) {
+                dict.removeValue(forKey: k)
+            }
+        }
+        let dir = historyDisplayOverridesURL.deletingLastPathComponent()
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        if let encoded = try? JSONEncoder().encode(dict) {
+            try? encoded.write(to: historyDisplayOverridesURL, options: .atomic)
+        }
+    }
+
+    /// Automatically repairs known bundled sample transcript typos (e.g., 筱西) in existing user databases
+    /// without touching any user-edited transcripts.
+    static func migrateKnownSampleTranscriptFixes(in targetDir: URL) {
+        let dbPath = targetDir.appendingPathComponent("voicebox.db").path
+        guard FileManager.default.fileExists(atPath: dbPath) else { return }
+        let proc = Process()
+        proc.executableURL = URL(fileURLWithPath: "/usr/bin/sqlite3")
+        let sql = """
+        UPDATE profile_samples
+        SET reference_text = '我喜歡在安靜的咖啡廳讀書，那裡的氛圍與淡淡的咖啡香交織在一起，讓我更加專注，享受獨處的時光，靜靜思考，整理自己的思緒。'
+        WHERE id = '94e73326-3910-43d8-afed-814070cd8e49'
+          AND reference_text = '我喜歡在安靜的咖啡廳讀書那裡的氛圍與淡淡的咖啡廳交織在一起讓我更加專注享受讀書的時光靜靜思考整理自己的思緒';
+        """
+        proc.arguments = [dbPath, sql]
+        proc.standardOutput = FileHandle.nullDevice
+        proc.standardError = FileHandle.nullDevice
+        try? proc.run()
+        proc.waitUntilExit()
+    }
+
     static func seedDefaultVoiceLibraryIfNeeded(into targetDir: URL) {
         let fm = FileManager.default
         let targetDB = targetDir.appendingPathComponent("voicebox.db")
-        if fm.fileExists(atPath: targetDB.path) { return }
+        if fm.fileExists(atPath: targetDB.path) {
+            migrateKnownSampleTranscriptFixes(in: targetDir)
+            return
+        }
         guard let seedZip = Bundle.main.resourceURL?.appendingPathComponent("default-voicebox-data.zip"),
               fm.fileExists(atPath: seedZip.path) else { return }
         do {
@@ -593,6 +732,7 @@ final class VoiceboxServiceController: ObservableObject {
             proc.arguments = ["-xk", seedZip.path, targetDir.path]
             try proc.run()
             proc.waitUntilExit()
+            migrateKnownSampleTranscriptFixes(in: targetDir)
         } catch {
             // Non-fatal: user can still create or import voices manually
         }
@@ -1322,7 +1462,14 @@ final class VoiceboxServiceController: ObservableObject {
         if let (data, resp) = try? await URLSession.shared.data(for: req),
            (resp as? HTTPURLResponse)?.statusCode == 200,
            let decoded = try? JSONDecoder().decode(VoiceboxHistoryListResponse.self, from: data) {
-            self.recentHistory = decoded.items
+            let overrides = Self.loadHistoryDisplayOverrides()
+            self.recentHistory = decoded.items.map { item in
+                var copy = item
+                if let orig = overrides[item.id], !orig.isEmpty {
+                    copy.text = orig
+                }
+                return copy
+            }
         }
     }
 
@@ -1569,10 +1716,15 @@ final class VoiceboxServiceController: ObservableObject {
                 throw VoiceboxIntegrationError.serverError("無效的生成端點網址。")
             }
 
+            let effectiveLang = engineOption.englishOnly ? "en" : language
+            let isQwenEngine = (engineOption.engine == "qwen" || engineOption.engine == "qwen_custom_voice")
+            let applyTW = isQwenEngine && Self.shouldApplyTaiwanNormalizationForQwen(language: effectiveLang, text: trimmedText)
+            let inferenceText = applyTW ? Self.normalizeTaiwanTextForQwenTTS(trimmedText) : trimmedText
+
             var payload: [String: Any] = [
                 "profile_id": profile.id,
-                "text": trimmedText,
-                "language": engineOption.englishOnly ? "en" : language,
+                "text": inferenceText,
+                "language": effectiveLang,
                 "engine": engineOption.engine,
                 "personality": false,
                 "normalize": true
@@ -1586,7 +1738,10 @@ final class VoiceboxServiceController: ObservableObject {
             if engineOption.supportsInstruct,
                let instruct = instruct?.trimmingCharacters(in: .whitespacesAndNewlines),
                !instruct.isEmpty {
-                payload["instruct"] = instruct
+                let inferenceInstruct = (isQwenEngine && Self.shouldApplyTaiwanNormalizationForQwen(language: effectiveLang, text: instruct))
+                    ? Self.normalizeTaiwanTextForQwenTTS(instruct)
+                    : instruct
+                payload["instruct"] = inferenceInstruct
             }
 
             var req = URLRequest(url: genURL)
@@ -1604,6 +1759,9 @@ final class VoiceboxServiceController: ObservableObject {
 
             let createdItem = try JSONDecoder().decode(VoiceboxHistoryItem.self, from: respData)
             let genID = createdItem.id
+            if applyTW && inferenceText != trimmedText {
+                Self.saveHistoryDisplayOverride(generationID: genID, originalText: trimmedText)
+            }
             self.activeGenerationID = genID
             self.generationStage = "載入模型中..."
 
@@ -2374,13 +2532,19 @@ final class VoiceboxServiceController: ObservableObject {
                 self.generationProgress = nil
                 self.activeStandaloneGenProcess = nil
             }
+            let inferenceText = Self.shouldApplyTaiwanNormalizationForQwen(language: language, text: trimmedText)
+                ? Self.normalizeTaiwanTextForQwenTTS(trimmedText)
+                : trimmedText
+            let inferenceInstruct = Self.shouldApplyTaiwanNormalizationForQwen(language: language, text: trimmedInstruct)
+                ? Self.normalizeTaiwanTextForQwenTTS(trimmedInstruct)
+                : trimmedInstruct
             let result: (ok: Bool, duration: Double?, error: String?) = await Task.detached(priority: .userInitiated) { [weak self] in
                 let proc = Process()
-                proc.executableURL = URL(fileURLWithPath: "/usr/bin/python3")
+                proc.executableURL = URL(fileURLWithPath: PortabilitySetupManager.resolvePythonExecutable(preferColabTool: false))
                 proc.arguments = [
                     "-u", scriptURL.path, "generate",
-                    "--text", trimmedText,
-                    "--instruct", trimmedInstruct,
+                    "--text", inferenceText,
+                    "--instruct", inferenceInstruct,
                     "--language", language,
                     "--output", outURL.path
                 ]

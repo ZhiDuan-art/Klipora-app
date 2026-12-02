@@ -2,6 +2,9 @@
 
 ## v1.2.2 — 2026-12-01 23:30 (UTC+8)
 ### First-Run Onboarding & Settings Deep Audit Fixes (Colab OAuth & Auto-uv, Clean-Mac Python, ComfyUI Shared Model Path, Download & Keychain Safety) / 首次安裝引導與設定頁深度健檢修復（Colab 授權碼與自動補裝 `uv`、無 Xcode 環境相容、ComfyUI 共用模型目錄對接、下載與金鑰保護）
+- **Qwen3-TTS 台灣中文發音正規化與「筱西」聲線逐字稿修正（`VoiceboxIntegration.swift` & `default-voicebox-data.zip`）**：
+  - 送往 Qwen3-TTS（`qwen` / `qwen_custom_voice` / `VoiceDesign`）的中文推論文字新增 `normalizeTaiwanTextForQwenTTS`，先套用內建台灣異讀詞典（`紅檜`、`檜木`、`垃圾`、`蝸牛`、`液體`、`法國`、`俄羅斯`、`微軟`、`品質`、`企業`、`研究` 等）與可自訂的外部詞典 `~/Library/Application Support/Klipora/tts_pronunciation_tw.json`，再以 macOS 原生 `StringTransform("Traditional-Simplified")` 繁轉簡並保留自然全形標點；UI、字幕與最近生成歷史紀錄維持 100% 原始繁體中文，且不影響 BreezyVoice 與英文語系。
+  - 修正打包語音庫與既有使用者 `voicebox.db` 中「筱西」的 `reference_text` 錯字與標點，改善零樣本聲紋對齊穩定度。
 - **首次安裝引導與設定頁 Google Colab 連線修復（`KliporaStartupViews.swift`、`PortabilitySetupViews.swift`、`colab_login.py`）**：
   - 首次安裝引導第 3 步補齊 **Google OAuth 授權碼貼上欄位與「送出授權碼」按鈕**、「取消登入流程」與「重開授權頁」按鈕，並補上 CLI 安裝進度與錯誤回饋顯示；設定頁帳號與雲端卡片同步新增「**一鍵安裝 Colab CLI**」按鈕。
   - 一鍵安裝 `google-colab-cli` 新增 **自動補裝 `uv`**、自動關閉 `colab-cli` 背景更新檢查（`enable_update_check: false`），並改用已安裝的託管／Homebrew Python 執行 `colab_login.py`、語音模型下載與 `audio_ai.py`，避免全新 Mac 未裝 Xcode Command Line Tools 時 `/usr/bin/python3` 報錯。
