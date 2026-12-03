@@ -14,7 +14,7 @@ struct ImportedLoRA: Codable, Identifiable, Equatable {
 }
 
 struct ManualLoRARegistry {
-    static let supportedModels: Set<String> = ["zimage", "zimage_fp8", "redcraft", "krea2", "moss"]
+    static let supportedModels: Set<String> = ["zimage", "zimage_fp8", "redcraft", "krea2", "moss", "wan22", "wan22_14b", "ltxv13b"]
 
     static var url: URL {
         FileManager.default.homeDirectoryForCurrentUser
@@ -327,6 +327,12 @@ struct ManualLoRAControls: View {
         }
         .disabled(app.busy)
         .sheet(isPresented: $importing) { ManualLoRAImportSheet(app: app) }
+        .onChange(of: app.action) { _, _ in
+            if app.unsupportedLocalLoRAInfo != nil {
+                app.project.localImageLoRA = ""
+                app.project.localLoRAStrength = nil
+            }
+        }
         .onAppear {
             if app.unsupportedLocalLoRAInfo != nil {
                 app.project.localImageLoRA = ""
@@ -381,7 +387,18 @@ private struct ManualLoRAImportSheet: View {
             TextField("顯示名稱", text: $name)
             Picker("基底模型", selection: $model) {
                 Text("請選擇").tag("")
-                ForEach(app.profileStore.imageModels.filter { $0.supportsLoRA }) { Text($0.displayName).tag($0.id) }
+                let imageLoRAModels = app.profileStore.imageModels.filter { $0.supportsLoRA }
+                if !imageLoRAModels.isEmpty {
+                    Section("本機圖片模型") {
+                        ForEach(imageLoRAModels) { Text($0.displayName).tag($0.id) }
+                    }
+                }
+                let videoLoRAModels = app.profileStore.videoModels.filter { $0.supportsLoRA }
+                if !videoLoRAModels.isEmpty {
+                    Section("本機影片模型") {
+                        ForEach(videoLoRAModels) { Text($0.displayName).tag($0.id) }
+                    }
+                }
             }
             HStack { Text("預設強度"); Slider(value: $strength, in: 0...2, step: 0.05); Text(strength.formatted(.number.precision(.fractionLength(2)))).monospacedDigit() }
             Toggle("已確認發布頁標示的基底模型與此選項一致", isOn: $confirmed)
@@ -418,6 +435,9 @@ private struct ManualLoRAImportSheet: View {
                 working = false
                 switch result {
                 case .success(let entry):
+                    if let targetProfile = app.profileStore.profile(for: target) {
+                        app.project.kind = targetProfile.kind
+                    }
                     app.selectLocalModel(target); app.project.localImageLoRA = entry.id; app.project.localLoRAStrength = value
                     app.objectWillChange.send(); app.status = "LoRA 已匯入至中央目錄並建立共用連結；若 ComfyUI 未列出新檔案，請重新整理或重啟服務。"
                     dismiss()

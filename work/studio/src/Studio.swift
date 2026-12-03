@@ -2833,11 +2833,11 @@ struct MonitorOverlayHostView<Content: View>: NSViewRepresentable {
             project.localVideoModel = model
         } else {
             project.localImageModel = model
-            let currentLoRA = (project.localImageLoRA ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-            if !currentLoRA.isEmpty && !profileStore.compatibleLoRAs(for: model).contains(where: { $0.id == currentLoRA }) {
-                project.localImageLoRA = ""
-                project.localLoRAStrength = nil
-            }
+        }
+        let currentLoRA = (project.localImageLoRA ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        if !currentLoRA.isEmpty && !profileStore.compatibleLoRAs(for: model).contains(where: { $0.id == currentLoRA }) {
+            project.localImageLoRA = ""
+            project.localLoRAStrength = nil
         }
     }
 
@@ -6423,7 +6423,7 @@ struct StudioView: View {
                 )
                 Spacer(minLength: 0)
             }
-            if app.source == "zimage", app.project.kind == "image", app.action != "comfy" {
+            if app.source == "zimage", app.action != "comfy", app.activeLocalProfile?.supportsLoRA == true {
                 ManualLoRAControls(app: app)
             }
             HStack(spacing: 8) {

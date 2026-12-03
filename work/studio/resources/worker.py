@@ -459,6 +459,9 @@ def check_preset(base, preset, lora=""):
     required_nodes = list(checks.get("requiredNodes") or [])
     if checks.get("requiredNode") and checks["requiredNode"] not in required_nodes:
         required_nodes.append(checks["requiredNode"])
+    lora_key = (lora or "").strip() if isinstance(lora, str) else ""
+    if (lora_key or (profile.get("requiredModels") or {}).get("loras")) and "LoraLoaderModelOnly" not in required_nodes:
+        required_nodes.append("LoraLoaderModelOnly")
     for node_name in required_nodes:
         nodes = api(base, "/object_info/" + quote(node_name, safe=""))
         if node_name not in nodes:

@@ -1426,7 +1426,7 @@ struct ModelProfileCatalog: Codable, Equatable, Sendable {
                 capabilities: ModelCapabilities(
                     supportsImg2Img: false,
                     supportsVideoFirstFrame: true,
-                    supportsLoRA: false,
+                    supportsLoRA: true,
                     supportsNegativePrompt: true,
                     supportsShift: true,
                     supportsGuidance: false,
@@ -1434,7 +1434,7 @@ struct ModelProfileCatalog: Codable, Equatable, Sendable {
                     compatibleLoRAs: [],
                     unsupportedNotes: [
                         "uni_pc 在本機 Apple Silicon MPS 實測 832×480 與 512×288 均曾出現嚴重條紋與噪點失敗，請預設維持已驗證之 euler。",
-                        "僅支援單一首幀參考（圖片或影片取首幀），不支援首尾雙幀、多影格模式與 LoRA。",
+                        "僅支援單一首幀參考（圖片或影片取首幀），不支援首尾雙幀與多影格模式；支援手動匯入 Wan 2.2 5B 專用 LoRA。",
                         "VAEDecodeTiled 與 CLIPLoader device=cpu 屬官方文件／理論記憶體優化，本機尚未實測驗證，故未設為預設。"
                     ]
                 ),
@@ -1448,7 +1448,7 @@ struct ModelProfileCatalog: Codable, Equatable, Sendable {
                 ],
                 topLevelUnsupportedNotes: [
                     "uni_pc 在本機 Apple Silicon MPS 實測 832×480 與 512×288 均曾出現嚴重條紋與噪點失敗，請預設維持已驗證之 euler。",
-                    "僅支援單一首幀參考（圖片或影片取首幀），不支援首尾雙幀、多影格模式與 LoRA。",
+                    "僅支援單一首幀參考（圖片或影片取首幀），不支援首尾雙幀與多影格模式；支援手動匯入 Wan 2.2 5B 專用 LoRA。",
                     "VAEDecodeTiled 與 CLIPLoader device=cpu 屬官方文件／理論記憶體優化，本機尚未實測驗證，故未設為預設。"
                 ],
                 negativePromptDisabledNote: nil
@@ -1490,14 +1490,14 @@ struct ModelProfileCatalog: Codable, Equatable, Sendable {
                 capabilities: ModelCapabilities(
                     supportsImg2Img: false,
                     supportsVideoFirstFrame: true,
-                    supportsLoRA: false,
+                    supportsLoRA: true,
                     supportsNegativePrompt: true,
                     supportsShift: true,
                     supportsGuidance: false,
                     supportsSkipLayer: false,
                     compatibleLoRAs: [],
                     unsupportedNotes: [
-                        "本工作流已內建 LightX2V 4-step 加速 LoRA（CFG 1.0），不支援額外外掛 LoRA。",
+                        "本工作流已內建 LightX2V 4-step 加速 LoRA（CFG 1.0）；手動匯入單一自訂 LoRA 會同時串接於 High/Low Noise 雙支路後方（適用單檔通用 LoRA，暫不支援分開指定 High/Low 雙檔）。",
                         "僅支援單一首幀參考（圖生影效果最佳）或文字生成，不支援首尾雙幀與多影格模式。",
                         "需先於「可選模型下載」下載 5 個檔案（合計約 31.3 GB，共用既有 UMT5-XXL）。"
                     ]
@@ -1511,7 +1511,7 @@ struct ModelProfileCatalog: Codable, Equatable, Sendable {
                     "https://docs.comfy.org/tutorials/video/wan/wan2_2"
                 ],
                 topLevelUnsupportedNotes: [
-                    "本工作流已內建 LightX2V 4-step 加速 LoRA（CFG 1.0），不支援額外外掛 LoRA。",
+                    "本工作流已內建 LightX2V 4-step 加速 LoRA（CFG 1.0）；手動匯入單一自訂 LoRA 會同時串接於 High/Low Noise 雙支路後方（暫不支援分開指定 High/Low 雙檔）。",
                     "僅支援單一首幀參考（圖生影效果最佳）或文字生成，不支援首尾雙幀與多影格模式。"
                 ],
                 negativePromptDisabledNote: nil
@@ -1553,7 +1553,7 @@ struct ModelProfileCatalog: Codable, Equatable, Sendable {
                 capabilities: ModelCapabilities(
                     supportsImg2Img: false,
                     supportsVideoFirstFrame: true,
-                    supportsLoRA: false,
+                    supportsLoRA: true,
                     supportsNegativePrompt: true,
                     supportsShift: false,
                     supportsGuidance: false,
@@ -1561,7 +1561,7 @@ struct ModelProfileCatalog: Codable, Equatable, Sendable {
                     compatibleLoRAs: [],
                     unsupportedNotes: [
                         "LTX-Video 13B Distilled 建議維持 8 steps / CFG 1.0 與 32 倍數尺寸（預設 768×512），幀數自動對齊 8n+1（24fps）。",
-                        "僅支援文字生成或單一首幀圖／影片參考，不支援首尾雙幀、多影格模式與 LoRA。"
+                        "僅支援文字生成或單一首幀圖／影片參考，不支援首尾雙幀與多影格模式；支援手動匯入 LTX-Video 13B 專用 LoRA。"
                     ]
                 ),
                 nativeSizes: ["16:9": [768, 512], "9:16": [512, 768], "1:1": [640, 640]],
@@ -1574,7 +1574,7 @@ struct ModelProfileCatalog: Codable, Equatable, Sendable {
                 ],
                 topLevelUnsupportedNotes: [
                     "LTX-Video 13B Distilled 建議維持 8 steps / CFG 1.0 與 32 倍數尺寸（預設 768×512）。",
-                    "僅支援文字生成或單一首幀圖／影片參考，不支援首尾雙幀、多影格模式與 LoRA。"
+                    "僅支援文字生成或單一首幀圖／影片參考，不支援首尾雙幀與多影格模式；支援手動匯入 LTX-Video 13B 專用 LoRA。"
                 ],
                 negativePromptDisabledNote: nil
             )
@@ -2056,7 +2056,7 @@ extension Studio {
 
     var localModelSupportsLoRA: Bool {
         if source == "colab" || action == "comfy" { return false }
-        guard project.kind == "image", let profile = activeLocalProfile else { return false }
+        guard let profile = activeLocalProfile else { return false }
         return profile.supportsLoRA && !profileStore.compatibleLoRAs(for: profile.id).isEmpty
     }
 
@@ -2067,7 +2067,7 @@ extension Studio {
     }
 
     var unsupportedLocalLoRAInfo: (id: String, label: String)? {
-        guard source != "colab", project.kind == "image", action != "comfy" else { return nil }
+        guard source != "colab", action != "comfy" else { return nil }
         guard let profile = activeLocalProfile else { return nil }
         let rawLoRA = (project.localImageLoRA ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
         guard !rawLoRA.isEmpty else { return nil }

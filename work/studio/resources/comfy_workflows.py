@@ -529,7 +529,7 @@ def load_profiles(resource_dir: Path | str) -> dict[str, Any]:
                 valid_models = [
                     m for m in models_list
                     if m in data["models"]
-                    and data["models"][m].get("kind") == "image"
+                    and data["models"][m].get("kind") in ("image", "video")
                     and data["models"][m].get("capabilities", {}).get("supportsLoRA")
                 ]
                 if not valid_models:
@@ -922,9 +922,19 @@ def resolve_builtin_graph(
             if model_params.get("loraStrength") is not None
             else float(lora_entry["defaultStrength"])
         )
+
+        def _alloc_lora_node_id(preferred: str) -> str:
+            if preferred not in workflow:
+                return preferred
+            candidate = 901
+            while str(candidate) in workflow:
+                candidate += 1
+            return str(candidate)
+
         upstream_id = nodes["loraUpstream"]
         downstream_id = nodes["loraDownstream"]
-        workflow["11"] = {
+        primary_lora_id = _alloc_lora_node_id("11")
+        workflow[primary_lora_id] = {
             "class_type": "LoraLoaderModelOnly",
             "inputs": {
                 "model": [upstream_id, 0],
@@ -932,7 +942,21 @@ def resolve_builtin_graph(
                 "strength_model": lora_strength,
             },
         }
-        workflow[downstream_id]["inputs"]["model"] = ["11", 0]
+        workflow[downstream_id]["inputs"]["model"] = [primary_lora_id, 0]
+
+        secondary_upstream = nodes.get("loraUpstreamSecondary")
+        secondary_downstream = nodes.get("loraDownstreamSecondary")
+        if secondary_upstream and secondary_downstream and secondary_downstream in workflow:
+            secondary_lora_id = _alloc_lora_node_id("902")
+            workflow[secondary_lora_id] = {
+                "class_type": "LoraLoaderModelOnly",
+                "inputs": {
+                    "model": [secondary_upstream, 0],
+                    "lora_name": lora_entry["filename"],
+                    "strength_model": lora_strength,
+                },
+            }
+            workflow[secondary_downstream]["inputs"]["model"] = [secondary_lora_id, 0]
 
     ref, ref_images, ref_video = _extract_references(request)
     effective_ref = ref or (ref_images[0] if ref_images else "")
