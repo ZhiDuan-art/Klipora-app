@@ -1,5 +1,21 @@
 # Changelog & Debug Log / 更新與除錯紀錄
 
+## v1.2.6 — 2026-12-03 20:15 (UTC+8)
+### Taiwan Mandarin Pronunciation Layer, BreezyVoice MPS GPU Acceleration & Qwen3-TTS Long-Text Cutoff Fix / 雙引擎台灣國語發音修正、BreezyVoice Apple Silicon MPS GPU 加速與 Qwen3-TTS 長文尾字截斷修復
+- **雙引擎本機台灣國語發音修正層（`taiwan_pronunciation_tw.json`、`VoiceboxIntegration.swift`、`breezyvoice_tts.py`、`build-app.sh`、`THIRD_PARTY_NOTICES.md`）**：
+  - 隨 `Klipora.app` 內建 258 條高頻台灣國語讀音詞典（424 組繁／簡變體，獨立 CC BY-SA 4.0 授權，完全離線、載入 <1 ms），免手動設定即可修正兩岸常見異讀詞（如 `垃圾`、`研究`、`企業`、`微軟`、`蝸牛` 等）。
+  - `VoiceboxIntegration.swift` 採用單趟最長優先比對引擎，支援合併使用者自訂覆寫檔 `~/Library/Application Support/Klipora/tts_pronunciation_tw.json`（支援 `""` 恆等停用規則阻擋短詞誤套用、自動排除 `zh-cn`/`zh-hans`、過濾 BreezyVoice `[:` 標記不外洩至 Qwen、且絕不改寫 `instruct` 語氣指令），並透過 `--pronunciation-dict` 傳遞給 BreezyVoice。
+- **BreezyVoice Apple Silicon MPS GPU 加速、音質與長句斷句全面升級（`breezyvoice_tts.py`）**：
+  - 將 `llm / flow / hift` 推論由 CPU 移至 Apple Silicon **MPS GPU**（回退 CPU 執行緒限制於 4 執行緒），消除 8 核心滿載造成的電腦發燙與風扇狂轉。
+  - 鎖定 `G2PW_DIR` 至 `~/Library/Application Support/Klipora/breezyvoice-models/G2PWModel`，消除相對路徑靜默失敗。
+  - 新增純文字正規化與強制 `[:注音]` 標記插入（完整保留使用者自寫的 `char[:...]` 注音、絕不改寫 `prompt_text`），並實作 `_split_breezy_clauses(max_visible_chars=48)` 標點優先＋原子斷句切分，搭配分段靜音修剪、5 ms 淡入淡出與 90 ms 句間停頓。
+- **修復 Qwen3-TTS 長文本最後一字發音被截斷（`backend-patches/mlx_backend.py`）**：
+  - 對超過 80 字的長段落依句號／逗號邊界自動分段，動態提供 `max_tokens=min(2048, max(1024, len(chunk)*14))` 餘裕，段間套用 5 ms 淡入淡出與 110 ms 停頓，並在結尾補上 **120 ms 尾端靜音緩衝**，徹底解決接近預設上限時最後一個字被截斷的問題。
+- **品質驗收**：通過 Codex CLI 兩輪深度審查（`VERIFIED CLEAN`，含 2,000 組隨機斷句壓測）、Apple Silicon MPS GPU 實機推論驗證（`nan=False`）與 Python 語法檢查。
+- **Affected Files**：`work/studio/Info.plist`, `work/studio/resources/dependency_manifest.json`, `work/studio/build-app.sh`, `work/studio/resources/THIRD_PARTY_NOTICES.md`, `work/studio/resources/taiwan_pronunciation_tw.json`, `work/studio/src/VoiceboxIntegration.swift`, `work/studio/resources/breezyvoice_tts.py`, `work/studio/resources/backend-patches/mlx_backend.py`
+
+---
+
 ## v1.2.5 — 2026-12-03 14:45 (UTC+8)
 ### Local Video Custom LoRA Support (`Wan 2.2 5B` / `Wan 2.2 14B MoE` / `LTX-Video 13B`) / 本機影片模型新增自訂 LoRA 掛載支援
 - **本機影片模型開放手動匯入與套用自訂 LoRA（`model_profiles.json`、`comfy_workflows.py`、`worker.py`、`ManualLoRA.swift`、`ModelProfileViews.swift`、`Studio.swift`）**：

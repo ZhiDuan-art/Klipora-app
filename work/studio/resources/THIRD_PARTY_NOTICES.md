@@ -22,6 +22,10 @@ This document lists the bundled third-party components inside `MotionDesk.app` a
 ### C. HyperFrames Composition Engine (`Contents/Resources/runtime/hyperframes`)
 - **License**: MIT License (includes GSAP standard no-charge license for non-paid end-user distribution)
 
+### D. Taiwanese Mandarin Pronunciation Override Dictionary (`Contents/Resources/taiwan_pronunciation_tw.json`)
+- **License**: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0) — https://creativecommons.org/licenses/by-sa/4.0/
+- **Attribution**: Candidate cross-strait pronunciation-difference terms informed by ToneOZ Mandarin Accent Differences Database (CC BY-SA 4.0, https://toneoz.com/data/) and Klipora empirical TTS evaluation. Distributed as a standalone open-data JSON file independent from the Klipora application binary; users may freely copy, modify, and redistribute this JSON file under CC BY-SA 4.0.
+
 ---
 
 ## 2. Non-Bundled / User-Triggered Model Weights & External Tools

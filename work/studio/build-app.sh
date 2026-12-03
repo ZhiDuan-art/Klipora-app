@@ -77,6 +77,7 @@ cp "$here/resources/worker.py" \
    "$here/resources/breezyvoice_tts.py" \
   "$here/resources/qwen_voicedesign_tts.py" \
    "$here/resources/effects_catalog.json" \
+   "$here/resources/taiwan_pronunciation_tw.json" \
    "$here/resources/model_profiles.json" \
    "$here/resources/zimage.json" \
    "$here/resources/zimage_fp8.json" \

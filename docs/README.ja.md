@@ -12,7 +12,7 @@
 
 [![Platform](https://img.shields.io/badge/macOS-14.0%2B%20Apple%20Silicon-111113?style=flat-square)](#推奨動作環境)
 [![Languages](https://img.shields.io/badge/対応言語-繁中%20%7C%20简中%20%7C%20EN%20%7C%20日本語%20%7C%20한국어-4F8BFF?style=flat-square)](#5ヶ国語ローカライズ)
-[![Release](https://img.shields.io/badge/ダウンロード-v1.2.5%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.5)
+[![Release](https://img.shields.io/badge/ダウンロード-v1.2.6%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.6)
 [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4%20Support%20Klipora-EA4AAA?style=flat-square)](https://portaly.cc/chihtuan)
 [![更新・デバッグ履歴](https://img.shields.io/badge/Changelog-Debug%20Log-2B2B30?style=flat-square)](../CHANGELOG.md)
 
@@ -20,7 +20,7 @@
 
 ---
 
-> **最新リリース — `v1.2.5`（2026-12-03）**：**ローカル動画モデルのカスタム LoRA 対応** — **Wan 2.2 5B**、**Wan 2.2 14B MoE**（内蔵 4-step High/Low Noise 双方へ自動連結）、**LTX-Video 13B** 向けに `.safetensors` LoRA の手動インポートと強度調整（`0.0–2.0`）を解禁し、`LoraLoaderModelOnly` 事前検証および Codex 全 24 パターン検証を通過しました。詳細は **[CHANGELOG.md](../CHANGELOG.md)** · **[v1.2.5 DMG をダウンロード](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.5)**。
+> **最新リリース — `v1.2.6`（2026-12-03）**：**台湾華語発音補正レイヤー・BreezyVoice MPS GPU 高速化・Qwen3-TTS 長文末尾途切れ修正** — 258 語（繁簡 424 表記）のオフライン台湾華語発音辞書を同梱し、**BreezyVoice** 推論を Apple Silicon **MPS GPU** へ移行して発熱を解消・長文句読点分割と `G2PWModel` 固定を実装、さらに **Qwen3-TTS** の長文末尾音節の途切れを自動分割・動的 `max_tokens`・120 ms 末尾無音パディングで修正しました。詳細は **[CHANGELOG.md](../CHANGELOG.md)** · **[v1.2.6 DMG をダウンロード](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.6)**。
 
 ## 実機デモ動画（`v1.2.0` 童話ペーパークラフト版）
 
@@ -90,7 +90,7 @@ https://github.com/user-attachments/assets/cc1d94fc-a790-42d0-917a-f2ca4bbc4517
 
 ## インストール方法
 
-1. [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.5) から **`Klipora-1.2.5-arm64.dmg`** をダウンロードし、**Klipora.app** を **Applications** へドラッグします。
+1. [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.6) から **`Klipora-1.2.6-arm64.dmg`** をダウンロードし、**Klipora.app** を **Applications** へドラッグします。
 2. **初回起動時は macOS の「プライバシーとセキュリティ」から許可してください**（オープンソース未公証ビルドのため）：
    - まず **Klipora.app** を一度開き、警告ダイアログが出たら「**完了**」をクリックします（ゴミ箱に入れないでください）。
    - **システム設定 → プライバシーとセキュリティ** を開き、下部の「**セキュリティ**」欄にある Klipora 横の「**このまま開く**」をクリックして認証します。

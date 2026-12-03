@@ -12,7 +12,7 @@
 
 [![Platform](https://img.shields.io/badge/macOS-14.0%2B%20Apple%20Silicon-111113?style=flat-square)](#硬件需求建议)
 [![Languages](https://img.shields.io/badge/支持语言-繁中%20%7C%20简中%20%7C%20EN%20%7C%20日本語%20%7C%20한국어-4F8BFF?style=flat-square)](#5-国语言本地化)
-[![Release](https://img.shields.io/badge/下载-v1.2.5%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.5)
+[![Release](https://img.shields.io/badge/下载-v1.2.6%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.6)
 [![赞助支持](https://img.shields.io/badge/%E8%B5%9E%E5%8A%A9%E6%94%AF%E6%8C%81-%E2%9D%A4%20Portaly-EA4AAA?style=flat-square)](https://portaly.cc/chihtuan)
 [![更新与除错记录](https://img.shields.io/badge/%E6%9B%B4%E6%96%B0%E4%B8%8E%E9%99%A4%E9%94%99%E8%AE%B0%E5%BD%95-CHANGELOG-2B2B30?style=flat-square)](../CHANGELOG.md)
 
@@ -20,7 +20,7 @@
 
 ---
 
-> **最新发布 — `v1.2.5`（2026-12-03）**：**本地视频新增自定义 LoRA 挂载支持** — 开放 **Wan 2.2 5B**、**Wan 2.2 14B MoE**（自动串接于内置 4-step High/Low Noise 双支路后方）与 **LTX-Video 13B** 手动导入 `.safetensors` LoRA 与强度调节（`0.0–2.0`），补齐 `LoraLoaderModelOnly` 前置检查并通过 Codex 全 24 组工作流往返验证。查看完整 **[更新与除错记录（CHANGELOG.md）](../CHANGELOG.md)** · **[下载 v1.2.5 DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.5)**。
+> **最新发布 — `v1.2.6`（2026-12-03）**：**双引擎台湾国语发音修正、BreezyVoice MPS GPU 加速与 Qwen3-TTS 长文尾字截断修复** — 内置 258 条离线台湾国语读音词典（424 组繁／简变体，单趟最长优先比对＋自定义覆写），将 **BreezyVoice** 推理移至 Apple Silicon **MPS GPU** 消除 CPU 发烫并强化长句断句与 `G2PWModel` 锁定，同时修复 **Qwen3-TTS** 长文最后一字被截断问题（自动分段＋动态 `max_tokens`＋120 ms 尾端静音缓冲）。查看完整 **[更新与除错记录（CHANGELOG.md）](../CHANGELOG.md)** · **[下载 v1.2.6 DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.6)**。
 
 ## 实机操作宣传视频（`v1.2.0` 童话纸雕版）
 
@@ -90,7 +90,7 @@ https://github.com/user-attachments/assets/e8b7f079-5c4e-4485-b661-e9e10f96c248
 
 ## 安装方式
 
-1. 前往 [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.5) 下载 **`Klipora-1.2.5-arm64.dmg`**，将 **Klipora.app** 拖入 **Applications（应用程序）**。
+1. 前往 [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.6) 下载 **`Klipora-1.2.6-arm64.dmg`**，将 **Klipora.app** 拖入 **Applications（应用程序）**。
 2. **首次打开需在 macOS「隐私与安全性」中强制打开**（开源免费内测版尚未经 Apple 公证，macOS 15+ 已取消右键直接打开）：
    - 先双击打开一次 **Klipora.app**，弹出拦截提示时点“**完成**”（请勿移到废纸篓）。
    - 前往 **系统设置 → 隐私与安全性**，向下滚动至“**安全性**”，点击 Klipora 旁的“**仍要打开**”并验证密码／触控 ID 即可。

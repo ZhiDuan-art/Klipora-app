@@ -597,12 +597,47 @@ final class VoiceboxServiceController: ObservableObject {
         "血液": "血亦",
         "溶液": "溶亦",
         "法國": "发国",
-        "俄羅斯": "额罗斯",
+        "俄羅斯": "鹅罗斯",
         "微軟": "维软",
         "品質": "品直",
         "企業": "气业",
         "研究": "研就"
     ]
+
+    private struct BundledTaiwanPronunciationFile: Decodable {
+        struct Entry: Decodable {
+            let terms: [String]
+            let bopomofo: String?
+            let qwen: String?
+        }
+        let entries: [Entry]
+    }
+
+    private static let cachedBundledQwenPronunciationOverrides: [String: String] = {
+        var map = defaultTaiwanPronunciationOverrides
+        if let resURL = Bundle.main.resourceURL?.appendingPathComponent("taiwan_pronunciation_tw.json"),
+           let data = try? Data(contentsOf: resURL),
+           let parsed = try? JSONDecoder().decode(BundledTaiwanPronunciationFile.self, from: data) {
+            for entry in parsed.entries {
+                guard let qwen = entry.qwen?.trimmingCharacters(in: .whitespacesAndNewlines), !qwen.isEmpty else { continue }
+                for rawTerm in entry.terms {
+                    let term = rawTerm.trimmingCharacters(in: .whitespacesAndNewlines)
+                    if term.count >= 2 {
+                        map[term] = qwen
+                    }
+                }
+            }
+        }
+        return map
+    }()
+
+    static var bundledTaiwanPronunciationURL: URL? {
+        guard let url = Bundle.main.resourceURL?.appendingPathComponent("taiwan_pronunciation_tw.json"),
+              FileManager.default.fileExists(atPath: url.path) else {
+            return nil
+        }
+        return url
+    }
 
     static var customTaiwanPronunciationURL: URL {
         FileManager.default.homeDirectoryForCurrentUser
@@ -624,7 +659,10 @@ final class VoiceboxServiceController: ObservableObject {
 
     static func shouldApplyTaiwanNormalizationForQwen(language: String, text: String) -> Bool {
         let lower = language.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-        if lower == "zh" || lower == "zh-tw" || lower == "zh-hant" || lower == "zh-cn" || lower == "zh-hans" || lower == "chinese" {
+        if lower == "zh-cn" || lower == "zh-hans" {
+            return false
+        }
+        if lower == "zh" || lower == "zh-tw" || lower == "zh-hant" || lower == "chinese" {
             return true
         }
         if lower == "auto" || lower.isEmpty {
@@ -635,32 +673,83 @@ final class VoiceboxServiceController: ObservableObject {
         return false
     }
 
+    /// Single-pass left-to-right longest-match replacement so replacement text is never re-scanned.
+    private static func applySinglePassLongestMatch(_ text: String, overrides: [String: String]) -> String {
+        guard !overrides.isEmpty else { return text }
+        var buckets: [Character: [([Character], String)]] = [:]
+        for (key, value) in overrides {
+            let chars = Array(key)
+            guard let first = chars.first else { continue }
+            buckets[first, default: []].append((chars, value))
+        }
+        for first in buckets.keys {
+            buckets[first]?.sort { lhs, rhs in
+                if lhs.0.count != rhs.0.count { return lhs.0.count > rhs.0.count }
+                return String(lhs.0) < String(rhs.0)
+            }
+        }
+        let inputChars = Array(text)
+        let n = inputChars.count
+        var output = ""
+        output.reserveCapacity(text.count)
+        var i = 0
+        while i < n {
+            let ch = inputChars[i]
+            var matched = false
+            if let candidates = buckets[ch] {
+                for (pattern, replacement) in candidates {
+                    let len = pattern.count
+                    if i + len <= n {
+                        var eq = true
+                        for j in 1..<len {
+                            if inputChars[i + j] != pattern[j] {
+                                eq = false
+                                break
+                            }
+                        }
+                        if eq {
+                            output.append(replacement)
+                            i += len
+                            matched = true
+                            break
+                        }
+                    }
+                }
+            }
+            if !matched {
+                output.append(ch)
+                i += 1
+            }
+        }
+        return output
+    }
+
     /// Normalizes Traditional Chinese text for Qwen3-TTS inference:
-    /// 1. Applies built-in + user custom Taiwan pronunciation dictionary (`tts_pronunciation_tw.json`) longest-key-first.
+    /// 1. Optionally applies bundled + user custom Taiwan pronunciation dictionary (`taiwan_pronunciation_tw.json`
+    ///    + `tts_pronunciation_tw.json`, where empty string disables a built-in rule) using single-pass longest-match
+    ///    on the original Traditional text before Simplified conversion.
     /// 2. Converts remaining Traditional characters to Simplified via macOS Foundation ICU `Traditional-Simplified`.
     /// 3. Preserves natural full-width punctuation and collapses redundant spaces.
-    static func normalizeTaiwanTextForQwenTTS(_ input: String) -> String {
+    static func normalizeTaiwanTextForQwenTTS(_ input: String, applyPronunciationOverrides: Bool = true) -> String {
         let trimmed = input.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return trimmed }
 
-        var merged = defaultTaiwanPronunciationOverrides
-        for (k, v) in loadUserTaiwanPronunciationOverrides() {
-            let key = k.trimmingCharacters(in: .whitespacesAndNewlines)
-            guard !key.isEmpty else { continue }
-            merged[key] = v
-        }
-
-        // Longest keys first to avoid partial substring collisions
-        let sortedKeys = merged.keys.sorted { lhs, rhs in
-            if lhs.count != rhs.count { return lhs.count > rhs.count }
-            return lhs < rhs
-        }
-
         var working = trimmed
-        for key in sortedKeys {
-            if let replacement = merged[key], working.contains(key) {
-                working = working.replacingOccurrences(of: key, with: replacement)
+        if applyPronunciationOverrides {
+            var merged = cachedBundledQwenPronunciationOverrides
+            for (k, v) in loadUserTaiwanPronunciationOverrides() {
+                let key = k.trimmingCharacters(in: .whitespacesAndNewlines)
+                guard !key.isEmpty else { continue }
+                let val = v.trimmingCharacters(in: .whitespacesAndNewlines)
+                if val.isEmpty {
+                    // Explicit empty string disables overrides for this span (identity prevents shorter sub-rules from matching)
+                    merged[key] = key
+                } else if !val.contains("[:") {
+                    // Ignore BreezyVoice [:bopomofo] markup so it never leaks literally into Qwen3-TTS
+                    merged[key] = val
+                }
             }
+            working = applySinglePassLongestMatch(working, overrides: merged)
         }
 
         let simplified = working.applyingTransform(StringTransform("Traditional-Simplified"), reverse: false) ?? working
@@ -1760,7 +1849,7 @@ final class VoiceboxServiceController: ObservableObject {
                let instruct = instruct?.trimmingCharacters(in: .whitespacesAndNewlines),
                !instruct.isEmpty {
                 let inferenceInstruct = (isQwenEngine && Self.shouldApplyTaiwanNormalizationForQwen(language: effectiveLang, text: instruct))
-                    ? Self.normalizeTaiwanTextForQwenTTS(instruct)
+                    ? Self.normalizeTaiwanTextForQwenTTS(instruct, applyPronunciationOverrides: false)
                     : instruct
                 payload["instruct"] = inferenceInstruct
             }
@@ -2557,7 +2646,7 @@ final class VoiceboxServiceController: ObservableObject {
                 ? Self.normalizeTaiwanTextForQwenTTS(trimmedText)
                 : trimmedText
             let inferenceInstruct = Self.shouldApplyTaiwanNormalizationForQwen(language: language, text: trimmedInstruct)
-                ? Self.normalizeTaiwanTextForQwenTTS(trimmedInstruct)
+                ? Self.normalizeTaiwanTextForQwenTTS(trimmedInstruct, applyPronunciationOverrides: false)
                 : trimmedInstruct
             let result: (ok: Bool, duration: Double?, error: String?) = await Task.detached(priority: .userInitiated) { [weak self] in
                 let proc = Process()
@@ -2781,13 +2870,16 @@ final class VoiceboxServiceController: ObservableObject {
             "--text", text,
             "--output", outURL.path
         ]
+        if let dictURL = Self.bundledTaiwanPronunciationURL {
+            args += ["--pronunciation-dict", dictURL.path]
+        }
         if let seed {
             args += ["--seed", String(seed)]
         }
 
         let (exitCode, lastErrMsg, parsedDur): (Int32, String, Double?) = await Task.detached(priority: .userInitiated) { [weak self] in
             let proc = Process()
-            proc.executableURL = URL(fileURLWithPath: "/usr/bin/python3")
+            proc.executableURL = URL(fileURLWithPath: PortabilitySetupManager.resolvePythonExecutable(preferColabTool: false))
             proc.arguments = args
             let pipe = Pipe()
             proc.standardOutput = pipe

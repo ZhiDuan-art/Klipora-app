@@ -316,32 +316,76 @@ class MLXTTSBackend:
             # issue #462) regressed online users because libraries make
             # legitimate metadata calls during generation.
             try:
-                if ref_audio:
-                    # Check if generate accepts ref_audio parameter
-                    import inspect
+                import inspect
+                import re
 
-                    sig = inspect.signature(self.model.generate)
-                    if "ref_audio" in sig.parameters:
-                        # Generate with voice cloning
-                        for result in self.model.generate(text, ref_audio=ref_audio, ref_text=ref_text, lang_code=lang):
-                            audio_chunks.append(np.array(result.audio))
-                            sample_rate = result.sample_rate
-                    else:
-                        # Fallback: generate without voice cloning
-                        for result in self.model.generate(text, lang_code=lang):
-                            audio_chunks.append(np.array(result.audio))
-                            sample_rate = result.sample_rate
-                else:
-                    # No voice prompt, generate normally
-                    for result in self.model.generate(text, lang_code=lang):
-                        audio_chunks.append(np.array(result.audio))
+                def _split_qwen_chunks(raw_text: str, max_chars: int = 80) -> list[str]:
+                    s = raw_text.strip()
+                    if len(s) <= max_chars:
+                        return [s] if s else []
+                    sents = [p.strip() for p in re.split(r"(?<=[。！？?!\n])\s*", s) if p.strip()]
+                    chunks: list[str] = []
+                    buf = ""
+                    for sent in sents:
+                        if buf and len(buf) + len(sent) > max_chars:
+                            chunks.append(buf)
+                            buf = sent
+                        else:
+                            buf = (buf + sent) if buf else sent
+                    if buf:
+                        chunks.append(buf)
+                    # Split any single oversized sentence on commas/semicolons
+                    final_chunks: list[str] = []
+                    for c in chunks:
+                        if len(c) <= max_chars + 20:
+                            final_chunks.append(c)
+                        else:
+                            parts = [p.strip() for p in re.split(r"(?<=[；;，,、])\s*", c) if p.strip()]
+                            sub = ""
+                            for p in parts:
+                                if sub and len(sub) + len(p) > max_chars:
+                                    final_chunks.append(sub)
+                                    sub = p
+                                else:
+                                    sub = (sub + p) if sub else p
+                            if sub:
+                                final_chunks.append(sub)
+                    return final_chunks or [s]
+
+                sig = inspect.signature(self.model.generate)
+                supports_ref = bool(ref_audio) and ("ref_audio" in sig.parameters)
+                supports_max_tokens = "max_tokens" in sig.parameters
+                text_chunks = _split_qwen_chunks(text, max_chars=80)
+
+                for c_idx, chunk_text in enumerate(text_chunks):
+                    gen_kwargs = {"lang_code": lang}
+                    if supports_ref:
+                        gen_kwargs["ref_audio"] = ref_audio
+                        gen_kwargs["ref_text"] = ref_text
+                    if supports_max_tokens:
+                        gen_kwargs["max_tokens"] = min(2048, max(1024, len(chunk_text) * 14))
+                    sub_audio = []
+                    for result in self.model.generate(chunk_text, **gen_kwargs):
+                        sub_audio.append(np.asarray(result.audio, dtype=np.float32))
                         sample_rate = result.sample_rate
+                    if sub_audio:
+                        seg = np.concatenate(sub_audio) if len(sub_audio) > 1 else sub_audio[0]
+                        fade = min(int(sample_rate * 0.005), max(0, len(seg) // 4))
+                        if fade > 1:
+                            ramp = np.linspace(0.0, 1.0, fade, dtype=np.float32)
+                            seg = seg.copy()
+                            seg[:fade] *= ramp
+                            seg[-fade:] *= ramp[::-1]
+                        if c_idx > 0 and audio_chunks:
+                            audio_chunks.append(np.zeros(int(sample_rate * 0.11), dtype=np.float32))
+                        audio_chunks.append(seg)
             except Exception as e:
                 # Never silently replace the selected voice with an unrelated voice.
                 raise RuntimeError(f"所選聲音生成失敗：{e}") from e
 
-            # Concatenate all chunks
+            # Concatenate all chunks and append 120ms trailing silence pad so final syllable is never clipped
             if audio_chunks:
+                audio_chunks.append(np.zeros(int(sample_rate * 0.12), dtype=np.float32))
                 audio = np.concatenate([np.asarray(chunk, dtype=np.float32) for chunk in audio_chunks])
             else:
                 raise RuntimeError("本機模型未產生音訊，請重試或切換模型。")

@@ -12,7 +12,7 @@
 
 [![Platform](https://img.shields.io/badge/macOS-14.0%2B%20Apple%20Silicon-111113?style=flat-square)](#권장-사양)
 [![Languages](https://img.shields.io/badge/지원언어-繁中%20%7C%20简中%20%7C%20EN%20%7C%20日本語%20%7C%20한국어-4F8BFF?style=flat-square)](#5개국어-현지화)
-[![Release](https://img.shields.io/badge/다운로드-v1.2.5%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.5)
+[![Release](https://img.shields.io/badge/다운로드-v1.2.6%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.6)
 [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4%20Support%20Klipora-EA4AAA?style=flat-square)](https://portaly.cc/chihtuan)
 [![변경 및 디버그 로그](https://img.shields.io/badge/Changelog-Debug%20Log-2B2B30?style=flat-square)](../CHANGELOG.md)
 
@@ -20,7 +20,7 @@
 
 ---
 
-> **최신 릴리스 — `v1.2.5` (2026-12-03)**: **로컬 영상 모델 커스텀 LoRA 지원 추가** — **Wan 2.2 5B**, **Wan 2.2 14B MoE**(내장 4-step High/Low Noise 양 브랜치 뒤에 자동 연결), **LTX-Video 13B**에서 `.safetensors` LoRA 수동 가져오기 및 강도 조절(`0.0–2.0`)을 지원하며 `LoraLoaderModelOnly` 사전 검사와 Codex 24개 워크플로 왕복 검증을 통과했습니다. **[CHANGELOG.md](../CHANGELOG.md)** · **[v1.2.5 DMG 다운로드](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.5)**.
+> **최신 릴리스 — `v1.2.6` (2026-12-03)**: **대만 표준어 발음 보정 레이어·BreezyVoice MPS GPU 가속·Qwen3-TTS 장문 끝음절 잘림 수정** — 258개 항목(번체/간체 424개 표기) 오프라인 대만 표준어 발음 사전을 내장하고 **BreezyVoice** 추론을 Apple Silicon **MPS GPU**로 이전해 CPU 발열을 해소했으며, 장문 자동 분할·동적 `max_tokens`·120 ms 끝단 무음 패딩으로 **Qwen3-TTS** 끝음절 잘림 현상을 수정했습니다. **[CHANGELOG.md](../CHANGELOG.md)** · **[v1.2.6 DMG 다운로드](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.6)**.
 
 ## 실기 데모 영상 (`v1.2.0` 동화 페이퍼크래프트 프로모)
 
@@ -90,7 +90,7 @@ https://github.com/user-attachments/assets/cc1d94fc-a790-42d0-917a-f2ca4bbc4517
 
 ## 설치 방법
 
-1. [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.5)에서 **`Klipora-1.2.5-arm64.dmg`**를 다운로드하고 **Klipora.app**을 **Applications** 폴더로 드래그합니다.
+1. [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.6)에서 **`Klipora-1.2.6-arm64.dmg`**를 다운로드하고 **Klipora.app**을 **Applications** 폴더로 드래그합니다.
 2. **첫 실행 시 macOS「개인정보 보호 및 보안」에서 허용해 주세요** (오픈소스 미공증 빌드):
    - 먼저 **Klipora.app**을 한 번 실행하고 보안 경고가 뜨면 **완료**를 누릅니다 (휴지통으로 이동하지 마세요).
    - **시스템 설정 → 개인정보 보호 및 보안**으로 이동해 아래 **보안** 섹션에서 Klipora 옆의 **확인 없이 열기**를 클릭한 뒤 암호/Touch ID로 인증합니다.

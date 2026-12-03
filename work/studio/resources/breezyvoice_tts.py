@@ -18,8 +18,188 @@ APP_SUPPORT = Path.home() / "Library" / "Application Support" / "Klipora"
 VENV_DIR = APP_SUPPORT / "breezyvoice-venv"
 REPO_DIR = APP_SUPPORT / "breezyvoice-repo"
 MODEL_DIR = APP_SUPPORT / "breezyvoice-models" / "BreezyVoice"
+G2PW_DIR = APP_SUPPORT / "breezyvoice-models" / "G2PWModel"
+USER_PRONUNCIATION_DICT = APP_SUPPORT / "tts_pronunciation_tw.json"
 HF_REPO_ID = "MediaTek-Research/BreezyVoice"
 GIT_REPO_URL = "https://github.com/mtkresearch/BreezyVoice.git"
+
+
+def _load_bopomofo_overrides(bundled_dict_path: Optional[str]) -> dict[str, str]:
+    """Load bundled Taiwanese Bopomofo overrides + user disable/custom overrides."""
+    overrides: dict[str, str] = {}
+    candidates = []
+    if bundled_dict_path:
+        candidates.append(Path(bundled_dict_path))
+    candidates.append(Path(__file__).resolve().parent / "taiwan_pronunciation_tw.json")
+    for p in candidates:
+        if p.is_file():
+            try:
+                data = json.loads(p.read_text(encoding="utf-8"))
+                for entry in data.get("entries", []):
+                    bopo = (entry.get("bopomofo") or "").strip()
+                    if not bopo:
+                        continue
+                    for raw_term in entry.get("terms", []):
+                        term = (raw_term or "").strip()
+                        if len(term) >= 2:
+                            overrides[term] = bopo
+                break
+            except Exception as exc:
+                print(f"[breezyvoice] warning: failed to load {p}: {exc}", file=sys.stderr)
+    if USER_PRONUNCIATION_DICT.is_file():
+        try:
+            user_map = json.loads(USER_PRONUNCIATION_DICT.read_text(encoding="utf-8"))
+            if isinstance(user_map, dict):
+                for raw_k, raw_v in user_map.items():
+                    k = str(raw_k).strip()
+                    if not k:
+                        continue
+                    v = str(raw_v).strip()
+                    if v == "":
+                        # Identity rule protects the disabled span from shorter sub-rule matches
+                        overrides[k] = k
+                    elif "[:" in v:
+                        overrides[k] = v
+        except Exception as exc:
+            print(f"[breezyvoice] warning: failed to load user overrides: {exc}", file=sys.stderr)
+    return overrides
+
+
+def _apply_bopomofo_overrides_and_g2pw(
+    text: str,
+    overrides: dict[str, str],
+    get_bopomofo_rare,
+    g2pw_conv,
+) -> str:
+    """Single-pass longest-match: matched override spans get forced [:注音], unmatched spans use G2PW."""
+    if not text:
+        return text
+    buckets: dict[str, list[tuple[str, str]]] = {}
+    for k, v in overrides.items():
+        if k:
+            buckets.setdefault(k[0], []).append((k, v))
+    for ch in buckets:
+        buckets[ch].sort(key=lambda item: (-len(item[0]), item[0]))
+
+    def _annotate_plain(segment: str) -> str:
+        if not segment:
+            return ""
+        if get_bopomofo_rare is not None and g2pw_conv is not None:
+            try:
+                return get_bopomofo_rare(segment, g2pw_conv)
+            except Exception:
+                return segment
+        return segment
+
+    out: list[str] = []
+    plain_buf: list[str] = []
+    i = 0
+    n = len(text)
+    while i < n:
+        # Preserve any existing user-supplied [:...] bracket annotations verbatim
+        if text[i] == "[" and i + 1 < n and text[i + 1] == ":":
+            end_idx = text.find("]", i + 2)
+            if end_idx != -1:
+                if plain_buf:
+                    out.append(_annotate_plain("".join(plain_buf)))
+                    plain_buf.clear()
+                out.append(text[i : end_idx + 1])
+                i = end_idx + 1
+                continue
+        matched = False
+        cands = buckets.get(text[i])
+        if cands:
+            for term, bopo in cands:
+                if text.startswith(term, i):
+                    # Do not override if the term already has an explicit user [:...] annotation attached
+                    if text.startswith("[:", i + len(term)):
+                        continue
+                    if plain_buf:
+                        out.append(_annotate_plain("".join(plain_buf)))
+                        plain_buf.clear()
+                    out.append(bopo)
+                    i += len(term)
+                    matched = True
+                    break
+        if not matched:
+            # If the next char has an attached [:...] annotation, flush plain_buf and copy char+annotation verbatim
+            if i + 1 < n and text.startswith("[:", i + 1):
+                end_idx = text.find("]", i + 3)
+                if end_idx != -1:
+                    if plain_buf:
+                        out.append(_annotate_plain("".join(plain_buf)))
+                        plain_buf.clear()
+                    out.append(text[i : end_idx + 1])
+                    i = end_idx + 1
+                    continue
+            plain_buf.append(text[i])
+            i += 1
+    if plain_buf:
+        out.append(_annotate_plain("".join(plain_buf)))
+    return "".join(out)
+
+
+def _visible_len(text: str) -> int:
+    import re
+    return len(re.sub(r"\[:[^\]]*\]", "", text))
+
+
+def _split_breezy_clauses(text: str, max_visible_chars: int = 48) -> list[str]:
+    """Split long paragraphs into natural clauses (never splitting inside [:...]) to avoid CosyVoice drift."""
+    import re
+    raw_sentences = [s.strip() for s in re.split(r"(?<=[。！？?!\n])\s*", text) if s.strip()]
+    clauses: list[str] = []
+
+    def _tokenize_atomic(seg: str) -> list[str]:
+        """Group each character with its optional attached [:...] annotation as an indivisible unit."""
+        units: list[str] = []
+        i, n = 0, len(seg)
+        while i < n:
+            if i + 1 < n and seg.startswith("[:", i + 1):
+                end_idx = seg.find("]", i + 3)
+                if end_idx != -1:
+                    units.append(seg[i : end_idx + 1])
+                    i = end_idx + 1
+                    continue
+            units.append(seg[i])
+            i += 1
+        return units
+
+    def _split_long(seg: str):
+        if _visible_len(seg) <= max_visible_chars:
+            clauses.append(seg)
+            return
+        # Find safe interior punctuation split positions outside [:...]
+        in_bracket = False
+        split_pts: list[int] = []
+        for idx, ch in enumerate(seg):
+            if ch == "[":
+                in_bracket = True
+            elif ch == "]":
+                in_bracket = False
+            elif not in_bracket and ch in "；;，,、：:":
+                pos = idx + 1
+                if seg[:pos].strip() and seg[pos:].strip():
+                    split_pts.append(pos)
+        if split_pts:
+            target_vis = _visible_len(seg) / 2.0
+            best_pos = min(split_pts, key=lambda pos: abs(_visible_len(seg[:pos]) - target_vis))
+            left = seg[:best_pos].strip()
+            right = seg[best_pos:].strip()
+            if left and right:
+                _split_long(left)
+                _split_long(right)
+                return
+        # Fallback: hard-cut by atomic char[:...] units so max_visible_chars is always respected
+        units = _tokenize_atomic(seg)
+        for start in range(0, len(units), max_visible_chars):
+            piece = "".join(units[start : start + max_visible_chars]).strip()
+            if piece:
+                clauses.append(piece)
+
+    for sent in raw_sentences:
+        _split_long(sent)
+    return clauses or [text]
 
 
 def emit(obj):
@@ -257,6 +437,8 @@ def cmd_synthesize(args):
             "--output",
             str(out_path),
         ]
+        if args.pronunciation_dict:
+            cmd += ["--pronunciation-dict", str(args.pronunciation_dict)]
         if args.seed is not None:
             cmd += ["--seed", str(args.seed)]
         os.execve(str(venv_python()), cmd, env)
@@ -332,13 +514,29 @@ def cmd_synthesize(args):
     g2pw_conv = None
     try:
         from single_inference import CustomCosyVoice, get_bopomofo_rare as _gbr
+        # Keep CPU fallback threads moderate (4) so MacBook stays cool while MPS GPU handles heavy inference
+        torch.set_num_threads(min(4, max(2, (os.cpu_count() or 4) // 2)))
         cosyvoice = CustomCosyVoice(str(MODEL_DIR))
+        # Prefer Apple Silicon MPS GPU over CPU for llm / flow / hift
+        if torch.backends.mps.is_available() and hasattr(cosyvoice, "model"):
+            try:
+                mps_dev = torch.device("mps")
+                cosyvoice.model.device = mps_dev
+                cosyvoice.model.llm.to(mps_dev)
+                cosyvoice.model.flow.to(mps_dev)
+                cosyvoice.model.hift.to(mps_dev)
+            except Exception as mps_exc:
+                print(f"[breezyvoice] warning: MPS GPU move failed ({mps_exc}); staying on CPU", file=sys.stderr)
         get_bopomofo_rare = _gbr
-        try:
-            from g2pw import G2PWConverter
-            g2pw_conv = G2PWConverter()
-        except Exception:
-            g2pw_conv = None
+        if G2PW_DIR.is_dir():
+            try:
+                from g2pw import G2PWConverter
+                g2pw_conv = G2PWConverter(model_dir=str(G2PW_DIR), use_cuda=False)
+            except Exception as g2pw_exc:
+                print(f"[breezyvoice] warning: G2PW init failed ({g2pw_exc}); using curated dictionary only", file=sys.stderr)
+                g2pw_conv = None
+        else:
+            print(f"[breezyvoice] info: G2PWModel not installed at {G2PW_DIR}; using curated Taiwanese bopomofo overrides", file=sys.stderr)
     except Exception:
         from cosyvoice.cli.cosyvoice import CosyVoice
         cosyvoice = CosyVoice(str(MODEL_DIR))
@@ -360,66 +558,101 @@ def cmd_synthesize(args):
 
     emit({"stage": "正在以台灣國語注音標註與聲紋合成語音…", "progress": 0.55})
     target_text = args.text.strip()
+    bopo_overrides = _load_bopomofo_overrides(getattr(args, "pronunciation_dict", None))
 
-    # Apply MediaTek official text_normalize_new + G2PWConverter Taiwanese Bopomofo disambiguation
+    # Apply normalization on plain text first (avoiding upstream bracket-splitting truncation),
+    # then apply forced Taiwanese bopomofo overrides + G2PW only on target_text (keeping prompt_text faithful to ref_audio).
     use_no_normalize = False
     if prompt_text and hasattr(cosyvoice, "inference_zero_shot_no_normalize"):
         try:
             if hasattr(cosyvoice.frontend, "text_normalize_new"):
                 norm_prompt = cosyvoice.frontend.text_normalize_new(prompt_text, split=False)
-                norm_target = cosyvoice.frontend.text_normalize_new(target_text, split=False)
+                # Normalize target plain text only when it has no pre-existing [:...] brackets
+                if "[:" not in target_text:
+                    norm_target = cosyvoice.frontend.text_normalize_new(target_text, split=False)
+                else:
+                    norm_target = target_text
             else:
                 norm_prompt = prompt_text
                 norm_target = target_text
             if get_bopomofo_rare is not None and g2pw_conv is not None:
                 norm_prompt = get_bopomofo_rare(norm_prompt, g2pw_conv)
-                norm_target = get_bopomofo_rare(norm_target, g2pw_conv)
+            norm_target = _apply_bopomofo_overrides_and_g2pw(norm_target, bopo_overrides, get_bopomofo_rare, g2pw_conv)
             prompt_text = norm_prompt
             target_text = norm_target
             use_no_normalize = True
-        except Exception:
+        except Exception as norm_exc:
+            print(f"[breezyvoice] warning: normalize/override failed ({norm_exc}); falling back", file=sys.stderr)
             use_no_normalize = False
 
-    chunks = []
-    if prompt_text:
-        fn = cosyvoice.inference_zero_shot_no_normalize if use_no_normalize else cosyvoice.inference_zero_shot
-        sig = inspect.signature(fn)
-        if "stream" in sig.parameters:
-            res = fn(target_text, prompt_text, prompt_speech_16k, stream=False)
-        else:
-            res = fn(target_text, prompt_text, prompt_speech_16k)
-    else:
-        fn = cosyvoice.inference_cross_lingual
-        sig = inspect.signature(fn)
-        if "stream" in sig.parameters:
-            res = fn(target_text, prompt_speech_16k, stream=False)
-        else:
-            res = fn(target_text, prompt_speech_16k)
+    sr = getattr(cosyvoice, "sample_rate", 22050)
+    clauses = _split_breezy_clauses(target_text, max_visible_chars=48)
+    clause_wavs = []
 
-    # Upstream BreezyVoice returns a single dict {"tts_speech": tensor}; older CosyVoice yields dicts
-    if isinstance(res, dict):
-        if "tts_speech" in res:
-            chunks.append(res["tts_speech"])
-    else:
-        for item in res:
-            if isinstance(item, dict) and "tts_speech" in item:
-                chunks.append(item["tts_speech"])
+    def _trim_and_fade(w: torch.Tensor, sample_rate: int) -> torch.Tensor:
+        abs_w = w.abs().max(dim=0).values
+        nz = torch.nonzero(abs_w > 0.008, as_tuple=False).flatten()
+        if nz.numel() > 0:
+            pad = int(sample_rate * 0.03)
+            s0 = max(0, int(nz[0].item()) - pad)
+            s1 = min(int(w.shape[1]), int(nz[-1].item()) + pad)
+            if s1 - s0 > int(sample_rate * 0.12):
+                w = w[:, s0:s1]
+        fade_len = min(int(sample_rate * 0.005), w.shape[1] // 4)
+        if fade_len > 1:
+            ramp = torch.linspace(0.0, 1.0, fade_len, dtype=w.dtype, device=w.device)
+            w = w.clone()
+            w[:, :fade_len] *= ramp
+            w[:, -fade_len:] *= ramp.flip(0)
+        return w
 
-    if not chunks:
+    for idx, clause in enumerate(clauses):
+        if len(clauses) > 1:
+            prog = 0.55 + 0.40 * (idx / max(1, len(clauses)))
+            emit({"stage": f"正在合成第 {idx + 1}/{len(clauses)} 句台灣國語語音…", "progress": round(prog, 2)})
+        sub_chunks = []
+        if prompt_text:
+            fn = cosyvoice.inference_zero_shot_no_normalize if use_no_normalize else cosyvoice.inference_zero_shot
+            sig = inspect.signature(fn)
+            if "stream" in sig.parameters:
+                res = fn(clause, prompt_text, prompt_speech_16k, stream=False)
+            else:
+                res = fn(clause, prompt_text, prompt_speech_16k)
+        else:
+            fn = cosyvoice.inference_cross_lingual
+            sig = inspect.signature(fn)
+            if "stream" in sig.parameters:
+                res = fn(clause, prompt_speech_16k, stream=False)
+            else:
+                res = fn(clause, prompt_speech_16k)
+
+        if isinstance(res, dict):
+            if "tts_speech" in res:
+                sub_chunks.append(res["tts_speech"])
+        else:
+            for item in res:
+                if isinstance(item, dict) and "tts_speech" in item:
+                    sub_chunks.append(item["tts_speech"])
+
+        if sub_chunks:
+            cw = torch.cat(sub_chunks, dim=1) if len(sub_chunks) > 1 else sub_chunks[0]
+            clause_wavs.append(_trim_and_fade(cw.cpu(), sr))
+
+    if not clause_wavs:
         emit({"ok": False, "error": "BreezyVoice 未產生音訊輸出。"})
         sys.exit(1)
 
-    wav = torch.cat(chunks, dim=1) if len(chunks) > 1 else chunks[0]
-    sr = getattr(cosyvoice, "sample_rate", 22050)
-    # Trim leading/trailing near-silence (keep 40ms natural breath padding)
-    abs_wav = wav.abs().max(dim=0).values
-    nz = torch.nonzero(abs_wav > 0.008, as_tuple=False).flatten()
-    if nz.numel() > 0:
-        pad = int(sr * 0.04)
-        s0 = max(0, int(nz[0].item()) - pad)
-        s1 = min(int(wav.shape[1]), int(nz[-1].item()) + pad)
-        if s1 - s0 > int(sr * 0.15):
-            wav = wav[:, s0:s1]
+    if len(clause_wavs) == 1:
+        wav = clause_wavs[0]
+    else:
+        gap = torch.zeros((clause_wavs[0].shape[0], int(sr * 0.09)), dtype=clause_wavs[0].dtype)
+        joined = []
+        for i, cw in enumerate(clause_wavs):
+            if i > 0:
+                joined.append(gap)
+            joined.append(cw)
+        wav = torch.cat(joined, dim=1)
+
     torchaudio.save(str(out_path), wav.cpu(), sr)
     duration = float(wav.shape[1]) / float(sr)
     emit({"ok": True, "output": str(out_path), "duration": round(duration, 3), "sample_rate": sr})
@@ -439,6 +672,7 @@ def main():
     p_syn.add_argument("--ref-text", default="")
     p_syn.add_argument("--text", required=True)
     p_syn.add_argument("--output", required=True)
+    p_syn.add_argument("--pronunciation-dict", default=None)
     p_syn.add_argument("--seed", type=int, default=None)
 
     args = parser.parse_args()
