@@ -8191,6 +8191,7 @@ private struct TransitionTile: View {
             return .terminateCancel
         }
         studio?.stopEngine()
+        KliporaMCPServer.shared.stop()
         VoiceboxServiceController.shared.stopOwnedServiceIfIdle(forceOnAppQuit: true)
         return .terminateNow
     }
@@ -8204,6 +8205,10 @@ private struct TransitionTile: View {
             StudioView(app: studio)
                 .onAppear {
                     delegate.studio = studio
+                    KliporaMCPServer.shared.attach(studio: studio)
+                    if PortabilitySetupManager.shared.automationEnabled {
+                        KliporaMCPServer.shared.start(port: PortabilitySetupManager.shared.automationPort)
+                    }
                     if let i = CommandLine.arguments.firstIndex(of: "--import"), CommandLine.arguments.indices.contains(i+1) {
                         studio.importPaths([CommandLine.arguments[i+1]])
                     }

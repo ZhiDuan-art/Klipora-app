@@ -1,5 +1,17 @@
 # Changelog & Debug Log / 更新與除錯紀錄
 
+## v1.2.7 — 2026-12-03 21:10 (UTC+8)
+### Built-In Local Streamable HTTP MCP Automation Server (`127.0.0.1:17499/mcp`) / 內建原生本機 Streamable HTTP MCP 自動化伺服器
+- **原生 Swift 本機 MCP 伺服器（`KliporaMCPServer.swift`、`Studio.swift`、`CreativeAgentViews.swift`、`PortabilitySetupViews.swift`、`build-app.sh`）**：
+  - 使用 macOS 原生 `Network.framework`（零外部套件）實作 Streamable HTTP MCP 伺服器（相容 `2025-03-26` 與 `2024-11-05`），強制僅綁定 `127.0.0.1` 本機迴路，支援外部 **Claude Code**、**Codex**、**Antigravity** 即時連接操控 Klipora。
+  - 完整安全防護：常數時間 Bearer Token 驗證（`401`）、`Host`／`Origin` DNS Rebinding 防護（`403`）、獨立 `Mcp-Session-Id` 追蹤與 `DELETE /mcp` 銷毀後回 `404`、15 秒連線逾時與停用開關立即中斷既有連線。
+  - 開放 9 項即時工具：`klipora_get_status`、`klipora_get_project_snapshot`、`klipora_switch_workspace`、`klipora_import_media`、`klipora_assemble_timeline`（等待組軌完成再回傳）、`klipora_export_timeline`（完整前置驗證並開啟原生匯出視窗）、`klipora_open_project`、`klipora_list_skills`、`klipora_get_output_directory`。
+  - 「設定 → AI 代理與自動化」即時顯示伺服器 **`運行中`** 綠燈狀態、監聽埠號、已開放工具數與已處理請求數，並優化 Codex 複製指令順序（先 `export KLIPORA_MCP_TOKEN` 再 `codex mcp add`）。
+- **品質驗收**：通過 Codex CLI 兩輪深度審查、零警告編譯簽章，以及本機 9 項端對端實機連線與安全性測試全數通過。
+- **Affected Files**：`work/studio/Info.plist`, `work/studio/resources/dependency_manifest.json`, `work/studio/build-app.sh`, `work/studio/src/KliporaMCPServer.swift`, `work/studio/src/Studio.swift`, `work/studio/src/CreativeAgentViews.swift`, `work/studio/src/PortabilitySetupViews.swift`
+
+---
+
 ## v1.2.6 — 2026-12-03 20:15 (UTC+8)
 ### Taiwan Mandarin Pronunciation Layer, BreezyVoice MPS GPU Acceleration & Qwen3-TTS Long-Text Cutoff Fix / 雙引擎台灣國語發音修正、BreezyVoice Apple Silicon MPS GPU 加速與 Qwen3-TTS 長文尾字截斷修復
 - **雙引擎本機台灣國語發音修正層（`taiwan_pronunciation_tw.json`、`VoiceboxIntegration.swift`、`breezyvoice_tts.py`、`build-app.sh`、`THIRD_PARTY_NOTICES.md`）**：

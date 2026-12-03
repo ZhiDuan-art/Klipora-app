@@ -12,7 +12,7 @@
 
 [![Platform](https://img.shields.io/badge/macOS-14.0%2B%20Apple%20Silicon-111113?style=flat-square)](#hardware-requirements)
 [![Languages](https://img.shields.io/badge/Languages-繁中%20%7C%20简中%20%7C%20EN%20%7C%20日本語%20%7C%20한국어-4F8BFF?style=flat-square)](#5-language-localization)
-[![Release](https://img.shields.io/badge/Release-v1.2.6%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.6)
+[![Release](https://img.shields.io/badge/Release-v1.2.7%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.7)
 [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4%20Support%20Klipora-EA4AAA?style=flat-square)](https://portaly.cc/chihtuan)
 [![Changelog](https://img.shields.io/badge/Changelog-%F0%9F%93%9D%20Debug%20Log-2B2B30?style=flat-square)](CHANGELOG.md)
 
@@ -20,7 +20,7 @@
 
 ---
 
-> **Latest Release — `v1.2.6` (2026-12-03):** **Taiwan Mandarin Pronunciation Layer, BreezyVoice MPS GPU Acceleration & Qwen3-TTS Long-Text Fix** — bundled a 258-entry offline Taiwan Mandarin pronunciation dictionary (424 Trad/Simp variants, single-pass longest-match + user overrides), moved **BreezyVoice** (`llm/flow/hift`) onto Apple Silicon **MPS GPU** with atomic clause splitting & pinned `G2PWModel`, and fixed **Qwen3-TTS** final-syllable clipping on long passages via sentence chunking, `max_tokens` headroom, and a 120 ms trailing silence pad. See **[Changelog & Debug Log](CHANGELOG.md)** · **[Download v1.2.6 DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.6)**.
+> **Latest Release — `v1.2.7` (2026-12-03):** **Built-In Local Streamable HTTP MCP Server (`127.0.0.1:17499/mcp`)** — zero-dependency native Swift `Network.framework` MCP server (`2025-03-26` / `2024-11-05`) with loopback-only binding, constant-time Bearer token auth, DNS rebinding protection, per-session lifecycle, live Settings status indicator, and 9 real-time tools so external **Claude Code**, **Codex**, and **Antigravity** clients can inspect projects, import media, assemble multitrack timelines, and trigger exports. See **[Changelog & Debug Log](CHANGELOG.md)** · **[Download v1.2.7 DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.7)**.
 
 ## Product Demo Video (`v1.2.0`)
 
@@ -106,7 +106,7 @@ Switch languages anytime inside **Setup & Connections** or the **Onboarding Wiza
 ## Installation
 
 ### Option 1 — Download `.dmg` (Recommended)
-1. Download **`Klipora-1.2.6-arm64.dmg`** from [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.6).
+1. Download **`Klipora-1.2.7-arm64.dmg`** from [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.7).
 2. Drag **Klipora.app** into **Applications**.
 3. **First-launch macOS Gatekeeper approval** (open-source ad-hoc signed build, not Apple-notarized):
    - Try opening **Klipora.app** once; when macOS blocks it, click **Done** (do **not** move to Trash).

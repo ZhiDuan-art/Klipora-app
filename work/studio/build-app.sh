@@ -28,6 +28,7 @@ swiftc -swift-version 5 -module-cache-path "/tmp/md-v5-module-cache" -parse-as-l
   "$here/src/MografySkillIntegration.swift" \
   "$here/src/LocalSkillRegistry.swift" \
   "$here/src/CreativeAgentViews.swift" \
+  "$here/src/KliporaMCPServer.swift" \
   "$here/src/PortabilitySetupViews.swift" \
   -o "$app/Contents/MacOS/Klipora"
 

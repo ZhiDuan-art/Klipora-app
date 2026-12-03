@@ -12,7 +12,7 @@
 
 [![Platform](https://img.shields.io/badge/macOS-14.0%2B%20Apple%20Silicon-111113?style=flat-square)](#硬體需求建議)
 [![Languages](https://img.shields.io/badge/支援語言-繁中%20%7C%20简中%20%7C%20EN%20%7C%20日本語%20%7C%20한국어-4F8BFF?style=flat-square)](#5-國語言在地化)
-[![Release](https://img.shields.io/badge/下載-v1.2.6%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.6)
+[![Release](https://img.shields.io/badge/下載-v1.2.7%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.7)
 [![贊助支持](https://img.shields.io/badge/%E8%B4%8A%E5%8A%A9%E6%94%AF%E6%8C%81-%E2%9D%A4%20Portaly-EA4AAA?style=flat-square)](https://portaly.cc/chihtuan)
 [![更新與除錯紀錄](https://img.shields.io/badge/%E6%9B%B4%E6%96%B0%E8%88%87%E9%99%A4%E9%8C%AF%E7%B4%80%E9%8C%84-CHANGELOG-2B2B30?style=flat-square)](../CHANGELOG.md)
 
@@ -20,7 +20,7 @@
 
 ---
 
-> **最新發布 — `v1.2.6`（2026-12-03）**：**雙引擎台灣國語發音修正、BreezyVoice MPS GPU 加速與 Qwen3-TTS 長文尾字截斷修復** — 內建 258 條離線台灣國語讀音詞典（424 組繁／簡變體，單趟最長優先比對＋自訂覆寫），將 **BreezyVoice** 推論移至 Apple Silicon **MPS GPU** 消除 CPU 發燙並強化長句斷句與 `G2PWModel` 鎖定，同時修復 **Qwen3-TTS** 長文最後一字被截斷問題（自動分段＋動態 `max_tokens`＋120 ms 尾端靜音緩衝）。查看完整 **[更新與除錯紀錄（CHANGELOG.md）](../CHANGELOG.md)** · **[下載 v1.2.6 DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.6)**。
+> **最新發布 — `v1.2.7`（2026-12-03）**：**內建原生本機 Streamable HTTP MCP 自動化伺服器（`127.0.0.1:17499/mcp`）** — 以 macOS 原生 `Network.framework` 零依賴實作 MCP `2025-03-26`／`2024-11-05` 伺服器（強制本機迴路、Bearer Token 驗證、DNS Rebinding 防護與即時狀態顯示），開放 9 項工具讓外部 **Claude Code**、**Codex**、**Antigravity** 即時讀取專案、匯入素材、多軌組軌與觸發匯出。查看完整 **[更新與除錯紀錄（CHANGELOG.md）](../CHANGELOG.md)** · **[下載 v1.2.7 DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.7)**。
 
 ## 實機操作宣傳影片（`v1.2.0` 童話紙雕版）
 
@@ -96,7 +96,7 @@ https://github.com/user-attachments/assets/e8b7f079-5c4e-4485-b661-e9e10f96c248
 ## 安裝方式
 
 ### 方式一：直接下載 `.dmg` 安裝檔（推薦）
-1. 前往 [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.6) 下載 **`Klipora-1.2.6-arm64.dmg`**。
+1. 前往 [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.7) 下載 **`Klipora-1.2.7-arm64.dmg`**。
 2. 將 **Klipora.app** 拖曳至 **Applications（應用程式）** 資料夾。
 3. **首次開啟需透過 macOS「隱私權與安全性」允許執行**（本專案為開源免費內測版，尚未經 Apple 公證，macOS 15+ 已取消右鍵開啟）：
    - 先雙擊開啟一次 **Klipora.app**；跳出「無法打開／未驗證開發者」提示時點「**完成**」（請勿移至垃圾桶）。

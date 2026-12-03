@@ -614,11 +614,18 @@ final class CreativeAgentManager: ObservableObject {
         }
     }
 
-    private var activeAssemblyTask: Task<Void, Never>? = nil
+    private var activeAssemblyTask: Task<Bool, Never>? = nil
+    private var activeAssemblyID: UUID? = nil
 
-    private func applyCreativeTimelineActions(_ actions: [String: Any], app: Studio) -> String {
+    func awaitActiveAssembly() async -> Bool {
+        guard let task = activeAssemblyTask else { return true }
+        return await task.value
+    }
+
+    func applyCreativeTimelineActions(_ actions: [String: Any], app: Studio) -> String {
         activeAssemblyTask?.cancel()
         activeAssemblyTask = nil
+        activeAssemblyID = nil
 
         let clearExisting = (actions["clearExisting"] as? Bool) ?? false
         let requestedAspect = (actions["aspect"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -679,7 +686,16 @@ final class CreativeAgentManager: ObservableObject {
 
         let totalOps = replaceAudioSpecs.count + videoSpecs.count + audioSpecs.count + subtitleSpecs.count
 
-        let task = Task { @MainActor [weak self] in
+        let assemblyID = UUID()
+        activeAssemblyID = assemblyID
+
+        let task = Task<Bool, Never> { @MainActor [weak self] in
+            defer {
+                if self?.activeAssemblyID == assemblyID {
+                    self?.activeAssemblyTask = nil
+                    self?.activeAssemblyID = nil
+                }
+            }
             @MainActor func canContinue() -> Bool {
                 guard !Task.isCancelled else { return false }
                 return app.projectRevision == startRevision && app.activeSequenceID == startSeqID
@@ -691,7 +707,7 @@ final class CreativeAgentManager: ObservableObject {
             }
 
             if clearExisting {
-                guard canContinue() else { return }
+                guard canContinue() else { return false }
                 history.setPersistentBanner("AI 正在重置並建立全新多軌時間軸…")
                 mutateSuppressed { mt in
                     mt.videoTracks = [VideoTrack(name: "V1 主軌")]
@@ -706,7 +722,7 @@ final class CreativeAgentManager: ObservableObject {
 
             // 1. In-place audio replacements (preserves track layout & timing!)
             for spec in replaceAudioSpecs {
-                guard canContinue() else { return }
+                guard canContinue() else { return false }
                 guard let newPath = (spec["newPath"] as? String) ?? (spec["path"] as? String),
                       FileManager.default.fileExists(atPath: newPath) else { continue }
                 stepIdx += 1
@@ -746,7 +762,7 @@ final class CreativeAgentManager: ObservableObject {
 
             // 2. Video clips
             for spec in videoSpecs {
-                guard canContinue() else { return }
+                guard canContinue() else { return false }
                 guard let path = spec["path"] as? String,
                       FileManager.default.fileExists(atPath: path) else { continue }
                 stepIdx += 1
@@ -786,7 +802,7 @@ final class CreativeAgentManager: ObservableObject {
 
             // 3. Audio clips
             for spec in audioSpecs {
-                guard canContinue() else { return }
+                guard canContinue() else { return false }
                 guard let path = spec["path"] as? String,
                       FileManager.default.fileExists(atPath: path) else { continue }
                 stepIdx += 1
@@ -821,7 +837,7 @@ final class CreativeAgentManager: ObservableObject {
 
             // 4. Subtitles
             for spec in subtitleSpecs {
-                guard canContinue() else { return }
+                guard canContinue() else { return false }
                 guard let text = spec["text"] as? String,
                       !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { continue }
                 stepIdx += 1
@@ -848,20 +864,24 @@ final class CreativeAgentManager: ObservableObject {
                 try? await Task.sleep(nanoseconds: 90_000_000)
             }
 
-            guard canContinue() else { return }
+            guard canContinue() else { return false }
             await app.loadMultitrackDurations(forceRetry: true)
+            guard canContinue() else { return false }
             history.showToast("✅ AI 自動剪輯完成（按 ⌘Z 可一鍵還原）", duration: 3.5)
-            self?.activeAssemblyTask = nil
 
             if autoExport {
                 try? await Task.sleep(nanoseconds: 500_000_000)
                 if canContinue() { app.export() }
             }
+            return true
         }
         activeAssemblyTask = task
         history.onCancelLiveAssembly = { [weak self] in
             self?.activeAssemblyTask?.cancel()
-            self?.activeAssemblyTask = nil
+            if self?.activeAssemblyID == assemblyID {
+                self?.activeAssemblyTask = nil
+                self?.activeAssemblyID = nil
+            }
         }
 
         var parts: [String] = []

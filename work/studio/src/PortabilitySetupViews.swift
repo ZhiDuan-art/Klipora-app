@@ -826,8 +826,13 @@ final class PortabilitySetupManager: ObservableObject {
     func setAutomationEnabled(_ enabled: Bool) {
         automationEnabled = enabled
         userDefaults.set(enabled, forKey: Self.automationEnabledKey)
-        if enabled && automationToken.isEmpty {
-            regenerateAutomationToken()
+        if enabled {
+            if automationToken.isEmpty {
+                regenerateAutomationToken()
+            }
+            KliporaMCPServer.shared.start(port: automationPort)
+        } else {
+            KliporaMCPServer.shared.stop()
         }
     }
 
@@ -853,7 +858,7 @@ final class PortabilitySetupManager: ObservableObject {
         case "Claude Code":
             cmd = "claude mcp add --transport http klipora \(automationEndpoint) --header \"Authorization: Bearer \(automationToken)\""
         case "Codex":
-            cmd = "codex mcp add klipora --url \(automationEndpoint) --bearer-token-env-var KLIPORA_MCP_TOKEN\nexport KLIPORA_MCP_TOKEN=\"\(automationToken)\""
+            cmd = "export KLIPORA_MCP_TOKEN=\"\(automationToken)\"\ncodex mcp add klipora --url \(automationEndpoint) --bearer-token-env-var KLIPORA_MCP_TOKEN"
         default:
             cmd = """
             {
@@ -3129,6 +3134,7 @@ struct PortabilitySetupSheetView: View {
     @ObservedObject private var l10n = LocalizationManager.shared
     @ObservedObject private var mografy = MografySkillManager.shared
     @ObservedObject private var voicebox = VoiceboxServiceController.shared
+    @ObservedObject private var mcpServer = KliporaMCPServer.shared
     @ObservedObject private var onboardingVM = KliporaOnboardingViewModel.shared
     @StateObject private var hardwareStore = HardwareEnvironmentStore()
 
@@ -3469,11 +3475,39 @@ struct PortabilitySetupSheetView: View {
                 VStack(alignment: .leading, spacing: 0) {
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("Enable Automation Server")
-                                .font(.system(size: 13, weight: .semibold))
-                                .foregroundStyle(StudioTheme.textPrimary)
+                            HStack(spacing: 8) {
+                                Text("Enable Automation Server")
+                                    .font(.system(size: 13, weight: .semibold))
+                                    .foregroundStyle(StudioTheme.textPrimary)
+                                if manager.automationEnabled {
+                                    HStack(spacing: 4) {
+                                        Circle()
+                                            .fill(mcpServer.isRunning ? StudioTheme.success : StudioTheme.warning)
+                                            .frame(width: 6, height: 6)
+                                        Text(mcpServer.isRunning ? "運行中" : "啟動中")
+                                            .font(.system(size: 10.5, weight: .medium))
+                                            .foregroundStyle(mcpServer.isRunning ? StudioTheme.success : StudioTheme.warning)
+                                    }
+                                    .padding(.horizontal, 7)
+                                    .padding(.vertical, 2)
+                                    .background(
+                                        (mcpServer.isRunning ? StudioTheme.success : StudioTheme.warning).opacity(0.14),
+                                        in: Capsule()
+                                    )
+                                }
+                            }
                             if !manager.automationEnabled {
-                                Text("開啟後可讓 Claude Code、Codex、Antigravity 透過本機 MCP 連接 Klipora（v1.2 自動化介面）。")
+                                Text("開啟後可讓外部 Claude Code、Codex、Antigravity 透過本機 Streamable HTTP MCP 即時操控 Klipora。")
+                                    .font(.system(size: 10.5))
+                                    .foregroundStyle(StudioTheme.textMuted)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            } else if let mcpErr = mcpServer.lastError, !mcpErr.isEmpty {
+                                Text(mcpErr)
+                                    .font(.system(size: 10.5))
+                                    .foregroundStyle(StudioTheme.warning)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            } else if mcpServer.isRunning {
+                                Text("已於本機迴路 127.0.0.1:\(mcpServer.boundPort ?? manager.automationPort) 監聽，開放 \(KliporaMCPServer.toolDefinitions().count) 項即時工具（已處理 \(mcpServer.requestCount) 次請求）。")
                                     .font(.system(size: 10.5))
                                     .foregroundStyle(StudioTheme.textMuted)
                                     .fixedSize(horizontal: false, vertical: true)
