@@ -12,7 +12,7 @@
 
 [![Platform](https://img.shields.io/badge/macOS-14.0%2B%20Apple%20Silicon-111113?style=flat-square)](#硬體需求建議)
 [![Languages](https://img.shields.io/badge/支援語言-繁中%20%7C%20简中%20%7C%20EN%20%7C%20日本語%20%7C%20한국어-4F8BFF?style=flat-square)](#5-國語言在地化)
-[![Release](https://img.shields.io/badge/下載-v1.2.4%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.4)
+[![Release](https://img.shields.io/badge/下載-v1.2.5%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.5)
 [![贊助支持](https://img.shields.io/badge/%E8%B4%8A%E5%8A%A9%E6%94%AF%E6%8C%81-%E2%9D%A4%20Portaly-EA4AAA?style=flat-square)](https://portaly.cc/chihtuan)
 [![更新與除錯紀錄](https://img.shields.io/badge/%E6%9B%B4%E6%96%B0%E8%88%87%E9%99%A4%E9%8C%AF%E7%B4%80%E9%8C%84-CHANGELOG-2B2B30?style=flat-square)](../CHANGELOG.md)
 
@@ -20,7 +20,7 @@
 
 ---
 
-> **最新發布 — `v1.2.4`（2026-12-03）**：**語音啟動閃退熱修與 120fps 原生 GPU 時間軸框選** — 將 `VoiceboxServiceController` 預設語音庫部署與逐字稿修復移至背景非同步執行，徹底根治 `dispatch_once` 遞迴鎖死閃退；時間軸框選改用原生 `CAShapeLayer` 繪製（零 SwiftUI 逐幀重繪），拖曳絲滑流暢。查看完整 **[更新與除錯紀錄（CHANGELOG.md）](../CHANGELOG.md)** · **[下載 v1.2.4 DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.4)**。
+> **最新發布 — `v1.2.5`（2026-12-03）**：**本機影片新增自訂 LoRA 掛載支援** — 開放 **Wan 2.2 5B**、**Wan 2.2 14B MoE**（自動串接於內建 4-step High/Low Noise 雙支路後方）與 **LTX-Video 13B** 手動匯入 `.safetensors` LoRA 與強度調整（`0.0–2.0`），補齊 `LoraLoaderModelOnly` 前置檢查並通過 Codex 全 24 組工作流往返驗證。查看完整 **[更新與除錯紀錄（CHANGELOG.md）](../CHANGELOG.md)** · **[下載 v1.2.5 DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.5)**。
 
 ## 實機操作宣傳影片（`v1.2.0` 童話紙雕版）
 
@@ -96,7 +96,7 @@ https://github.com/user-attachments/assets/e8b7f079-5c4e-4485-b661-e9e10f96c248
 ## 安裝方式
 
 ### 方式一：直接下載 `.dmg` 安裝檔（推薦）
-1. 前往 [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.4) 下載 **`Klipora-1.2.4-arm64.dmg`**。
+1. 前往 [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.5) 下載 **`Klipora-1.2.5-arm64.dmg`**。
 2. 將 **Klipora.app** 拖曳至 **Applications（應用程式）** 資料夾。
 3. **首次開啟需透過 macOS「隱私權與安全性」允許執行**（本專案為開源免費內測版，尚未經 Apple 公證，macOS 15+ 已取消右鍵開啟）：
    - 先雙擊開啟一次 **Klipora.app**；跳出「無法打開／未驗證開發者」提示時點「**完成**」（請勿移至垃圾桶）。

@@ -1,13 +1,13 @@
 # Changelog & Debug Log / 更新與除錯紀錄
 
-## Unreleased — 2026-12-03 14:30 (UTC+8)
+## v1.2.5 — 2026-12-03 14:45 (UTC+8)
 ### Local Video Custom LoRA Support (`Wan 2.2 5B` / `Wan 2.2 14B MoE` / `LTX-Video 13B`) / 本機影片模型新增自訂 LoRA 掛載支援
 - **本機影片模型開放手動匯入與套用自訂 LoRA（`model_profiles.json`、`comfy_workflows.py`、`worker.py`、`ManualLoRA.swift`、`ModelProfileViews.swift`、`Studio.swift`）**：
   - 支援 **Wan 2.2 TI2V-5B（`wan22`）**、**Wan 2.2 14B MoE（`wan22_14b`）** 與 **LTX-Video 13B（`ltxv13b`）** 掛載 `.safetensors` 自訂 LoRA 與強度調整（`0.0–2.0`）。
   - `comfy_workflows.py` 新增動態節點 ID 分配避免覆蓋影片工作流的 `SaveVideo` 節點（`"11"`），並於 `wan22_14b` 完整保留內建 High / Low Noise `LightX2V 4-step` 加速 LoRA，將自訂 LoRA 串接於雙支路後方；放寬 `user_loras.json` 載入同時支援 `image` 與 `video` 基底模型。
   - `worker.py` 的 `check_preset` 於啟用 LoRA 時補齊 `LoraLoaderModelOnly` 前置節點檢查；「匯入 LoRA…」選單分組顯示本機圖片與本機影片模型，並於模型切換時自動清除不相容 LoRA。
   - 通過 Codex CLI 兩輪深度審查（`VERIFIED CLEAN`）與全 24 組影片 LoRA 工作流／畫布匯出往返測試。
-- **Affected Files**：`work/studio/resources/model_profiles.json`, `work/studio/resources/comfy_workflows.py`, `work/studio/resources/worker.py`, `work/studio/src/ManualLoRA.swift`, `work/studio/src/ModelProfileViews.swift`, `work/studio/src/Studio.swift`
+- **Affected Files**：`work/studio/Info.plist`, `work/studio/resources/dependency_manifest.json`, `work/studio/resources/model_profiles.json`, `work/studio/resources/comfy_workflows.py`, `work/studio/resources/worker.py`, `work/studio/src/ManualLoRA.swift`, `work/studio/src/ModelProfileViews.swift`, `work/studio/src/Studio.swift`
 
 ---
 

@@ -12,7 +12,7 @@
 
 [![Platform](https://img.shields.io/badge/macOS-14.0%2B%20Apple%20Silicon-111113?style=flat-square)](#hardware-requirements)
 [![Languages](https://img.shields.io/badge/Languages-繁中%20%7C%20简中%20%7C%20EN%20%7C%20日本語%20%7C%20한국어-4F8BFF?style=flat-square)](#5-language-localization)
-[![Release](https://img.shields.io/badge/Release-v1.2.4%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.4)
+[![Release](https://img.shields.io/badge/Release-v1.2.5%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.5)
 [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4%20Support%20Klipora-EA4AAA?style=flat-square)](https://portaly.cc/chihtuan)
 [![Changelog](https://img.shields.io/badge/Changelog-%F0%9F%93%9D%20Debug%20Log-2B2B30?style=flat-square)](CHANGELOG.md)
 
@@ -20,7 +20,7 @@
 
 ---
 
-> **Latest Release — `v1.2.4` (2026-12-03):** **Voicebox Startup Crash Hotfix & 120fps GPU Marquee Selection** — moved `VoiceboxServiceController` default-library seeding & sample transcript migration off the main thread (`nonisolated` + `Task.detached`) to eliminate recursive `dispatch_once` startup crashes, and upgraded timeline marquee box rendering to a native `CAShapeLayer` with zero per-pixel SwiftUI redraws. See **[Changelog & Debug Log](CHANGELOG.md)** · **[Download v1.2.4 DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.4)**.
+> **Latest Release — `v1.2.5` (2026-12-03):** **Local Video Custom LoRA Support** — enabled manual `.safetensors` LoRA import, strength slider (`0.0–2.0`), and ComfyUI workflow injection for all 3 local video models (**Wan 2.2 5B**, **Wan 2.2 14B MoE** chaining cleanly after built-in 4-step High/Low Noise LoRAs, and **LTX-Video 13B**), with `LoraLoaderModelOnly` preflight checks and Codex-verified canvas roundtrip integrity. See **[Changelog & Debug Log](CHANGELOG.md)** · **[Download v1.2.5 DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.5)**.
 
 ## Product Demo Video (`v1.2.0`)
 
@@ -106,7 +106,7 @@ Switch languages anytime inside **Setup & Connections** or the **Onboarding Wiza
 ## Installation
 
 ### Option 1 — Download `.dmg` (Recommended)
-1. Download **`Klipora-1.2.4-arm64.dmg`** from [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.4).
+1. Download **`Klipora-1.2.5-arm64.dmg`** from [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.5).
 2. Drag **Klipora.app** into **Applications**.
 3. **First-launch macOS Gatekeeper approval** (open-source ad-hoc signed build, not Apple-notarized):
    - Try opening **Klipora.app** once; when macOS blocks it, click **Done** (do **not** move to Trash).
