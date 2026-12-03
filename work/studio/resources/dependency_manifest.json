@@ -1,5 +1,5 @@
 {
-  "manifestVersion": "1.2.3",
+  "manifestVersion": "1.2.4",
   "appVersion": "1.0",
   "buildNumber": "1.0",
   "supportedPlatform": "macOS 14.0+ (arm64 / Apple Silicon only)",

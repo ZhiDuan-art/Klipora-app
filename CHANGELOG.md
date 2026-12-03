@@ -1,5 +1,16 @@
 # Changelog & Debug Log / 更新與除錯紀錄
 
+## v1.2.4 — 2026-12-03 10:15 (UTC+8)
+### Voicebox Startup Crash Hotfix (`dispatch_once` Deadlock) & 120fps Native GPU Marquee Selection / 修復語音模組啟動閃退（`dispatch_once` 遞迴鎖死）與 120fps 原生 GPU 時間軸框選優化
+- **修復開啟剪輯頁／語音工作台時重複閃退（`VoiceboxIntegration.swift`）**：
+  - 根因：`VoiceboxServiceController.init()` 在主執行緒初始化 `shared` 單例時，同步執行 `migrateKnownSampleTranscriptFixes`（呼叫 `sqlite3` 並 `Process.waitUntilExit()`），導致 `CFRunLoop` 重入 SwiftUI 視圖並再次存取 `VoiceboxServiceController.shared`，觸發 `libdispatch` 遞迴鎖死（`EXC_BREAKPOINT` / `SIGTRAP`）。
+  - 修正：將 `seedDefaultVoiceLibraryIfNeeded` 與 `migrateKnownSampleTranscriptFixes` 改為 `nonisolated`，移至背景 `Task.detached(priority: .userInitiated)` 非同步執行，僅於真正啟動 `voicebox-server` 前 `await` 完成，並加入 `UserDefaults` 完成標記避免每次啟動重複呼叫 `sqlite3`。
+- **時間軸滑鼠框選升級為 120fps 原生 GPU 繪製（`MultitrackViews.swift`）**：
+  - 將時間軸虛線選取框改由 `TimelineMarqueeNSView` 內的原生 `CAShapeLayer`（搭配 `CATransaction.setDisableActions(true)`）直接繪製，拖曳過程零 SwiftUI 全頁重繪；並僅在選中片段集合實際變化時才更新 `effectiveSelectionSet`，徹底消除拖曳框選時的卡頓感。
+- **Affected Files**：`work/studio/Info.plist`, `work/studio/resources/dependency_manifest.json`, `work/studio/src/VoiceboxIntegration.swift`, `work/studio/src/MultitrackViews.swift`
+
+---
+
 ## v1.2.3 — 2026-12-02 22:30 (UTC+8)
 ### Zero-Black-Flash Timeline Playback, Native AppKit Marquee Multi-Select, Reliable Keyboard Delete & Unified `Jobs/YYYY-MM-DD` Output Folder / 時間軸片段無黑幕無縫預覽、原生 AppKit 滑鼠框選多素材、鍵盤 Delete 穩定刪除與統一 `Jobs/YYYY-MM-DD` 素材輸出目錄
 - **消除時間軸片段與片段間的黑幕閃爍（`Studio.swift`、`MultitrackModels.swift`、`MultitrackViews.swift`）**：

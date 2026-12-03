@@ -2709,19 +2709,27 @@ struct MultitrackTimelineDockView: View {
                                     onDragChanged: { origin, current, shiftHeld in
                                         if state.marqueeOrigin == nil {
                                             state.marqueeOrigin = origin
-                                            state.marqueeBaseSelection = shiftHeld ? state.selectedItems : []
+                                            state.marqueeBaseSelection = shiftHeld ? state.effectiveSelectionSet : []
                                         }
-                                        state.marqueeCurrent = current
-                                        if let rect = state.marqueeRect {
-                                            let hits = marqueeHits(in: rect, pxPerSec: pxPerSec)
-                                            state.applySelectionSet(state.marqueeBaseSelection.union(hits))
+                                        let rect = CGRect(
+                                            x: min(origin.x, current.x),
+                                            y: min(origin.y, current.y),
+                                            width: abs(current.x - origin.x),
+                                            height: abs(current.y - origin.y)
+                                        )
+                                        let hits = marqueeHits(in: rect, pxPerSec: pxPerSec)
+                                        let nextSelection = state.marqueeBaseSelection.union(hits)
+                                        if nextSelection != state.effectiveSelectionSet {
+                                            state.applySelectionSet(nextSelection)
                                         }
                                     },
                                     onDragEnded: { didDrag, shiftHeld in
-                                        if !didDrag && !shiftHeld {
+                                        if !didDrag && !shiftHeld && !state.effectiveSelectionSet.isEmpty {
                                             state.clearMultiSelection()
                                         }
-                                        state.marqueeOrigin = nil
+                                        if state.marqueeOrigin != nil {
+                                            state.marqueeOrigin = nil
+                                        }
                                         state.marqueeCurrent = nil
                                         state.marqueeBaseSelection = []
                                     }
@@ -2737,19 +2745,6 @@ struct MultitrackTimelineDockView: View {
                                     }
                                     .stroke(mtSnapYellow, style: StrokeStyle(lineWidth: 1, dash: [4, 3]))
                                     .allowsHitTesting(false)
-                                }
-
-                                // Marquee selection rectangle overlay (non-interactive)
-                                if let rect = state.marqueeRect, rect.width > 2 || rect.height > 2 {
-                                    Rectangle()
-                                        .fill(mtCyanAccent.opacity(0.16))
-                                        .overlay(
-                                            Rectangle()
-                                                .strokeBorder(mtCyanAccent.opacity(0.85), style: StrokeStyle(lineWidth: 1.2, dash: [4, 2]))
-                                        )
-                                        .frame(width: rect.width, height: rect.height)
-                                        .offset(x: rect.minX, y: rect.minY)
-                                        .allowsHitTesting(false)
                                 }
 
                                 // Playhead needle spanning ruler + all lanes
@@ -6082,8 +6077,55 @@ private final class TimelineMarqueeNSView: NSView {
     private var didDrag: Bool = false
     private var shiftHeld: Bool = false
     private var resignObserver: NSObjectProtocol?
+    private let marqueeLayer: CAShapeLayer = {
+        let layer = CAShapeLayer()
+        layer.fillColor = NSColor(mtCyanAccent).withAlphaComponent(0.16).cgColor
+        layer.strokeColor = NSColor(mtCyanAccent).withAlphaComponent(0.85).cgColor
+        layer.lineWidth = 1.2
+        layer.lineDashPattern = [4, 2]
+        layer.isHidden = true
+        return layer
+    }()
 
     override var isFlipped: Bool { true }
+
+    override init(frame frameRect: NSRect) {
+        super.init(frame: frameRect)
+        wantsLayer = true
+        layer?.addSublayer(marqueeLayer)
+    }
+
+    required init?(coder: NSCoder) {
+        super.init(coder: coder)
+        wantsLayer = true
+        layer?.addSublayer(marqueeLayer)
+    }
+
+    override func layout() {
+        super.layout()
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        marqueeLayer.frame = bounds
+        CATransaction.commit()
+    }
+
+    private func updateMarqueeLayer(rect: CGRect?) {
+        if marqueeLayer.superlayer == nil {
+            wantsLayer = true
+            layer?.addSublayer(marqueeLayer)
+        }
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        if let rect, rect.width > 2 || rect.height > 2 {
+            marqueeLayer.frame = bounds
+            marqueeLayer.path = CGPath(rect: rect, transform: nil)
+            marqueeLayer.isHidden = false
+        } else {
+            marqueeLayer.path = nil
+            marqueeLayer.isHidden = true
+        }
+        CATransaction.commit()
+    }
 
     override func viewDidMoveToWindow() {
         super.viewDidMoveToWindow()
@@ -6147,6 +6189,13 @@ private final class TimelineMarqueeNSView: NSView {
             if dist < 4 { return }
             didDrag = true
         }
+        let rect = CGRect(
+            x: min(origin.x, clamped.x),
+            y: min(origin.y, clamped.y),
+            width: abs(clamped.x - origin.x),
+            height: abs(clamped.y - origin.y)
+        )
+        updateMarqueeLayer(rect: rect)
         onDragChanged?(origin, clamped, shiftHeld)
     }
 
@@ -6157,6 +6206,7 @@ private final class TimelineMarqueeNSView: NSView {
         dragOrigin = nil
         didDrag = false
         shiftHeld = false
+        updateMarqueeLayer(rect: nil)
         onDragEnded?(wasDrag, wasShift)
     }
 
@@ -6171,6 +6221,7 @@ private final class TimelineMarqueeNSView: NSView {
         dragOrigin = nil
         didDrag = false
         shiftHeld = false
+        updateMarqueeLayer(rect: nil)
     }
 
     private func cancelActiveDragIfNeeded() {
@@ -6178,6 +6229,7 @@ private final class TimelineMarqueeNSView: NSView {
         dragOrigin = nil
         didDrag = false
         shiftHeld = false
+        updateMarqueeLayer(rect: nil)
         onDragEnded?(true, false)
     }
 }

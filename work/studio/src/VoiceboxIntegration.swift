@@ -697,10 +697,14 @@ final class VoiceboxServiceController: ObservableObject {
     }
 
     /// Automatically repairs known bundled sample transcript typos (e.g., 筱西) in existing user databases
-    /// without touching any user-edited transcripts.
-    static func migrateKnownSampleTranscriptFixes(in targetDir: URL) {
+    /// without touching any user-edited transcripts. Must be invoked off the main thread.
+    nonisolated static func migrateKnownSampleTranscriptFixes(in targetDir: URL) {
         let dbPath = targetDir.appendingPathComponent("voicebox.db").path
         guard FileManager.default.fileExists(atPath: dbPath) else { return }
+        let defaultsKey = "Klipora.voicebox.migratedSampleTranscripts.v1"
+        if UserDefaults.standard.string(forKey: defaultsKey) == dbPath {
+            return
+        }
         let proc = Process()
         proc.executableURL = URL(fileURLWithPath: "/usr/bin/sqlite3")
         let sql = """
@@ -712,11 +716,20 @@ final class VoiceboxServiceController: ObservableObject {
         proc.arguments = [dbPath, sql]
         proc.standardOutput = FileHandle.nullDevice
         proc.standardError = FileHandle.nullDevice
-        try? proc.run()
-        proc.waitUntilExit()
+        do {
+            try proc.run()
+            proc.waitUntilExit()
+            if proc.terminationStatus == 0 {
+                UserDefaults.standard.set(dbPath, forKey: defaultsKey)
+            }
+        } catch {
+            // Non-fatal: skip transcript migration if sqlite3 cannot run
+        }
     }
 
-    static func seedDefaultVoiceLibraryIfNeeded(into targetDir: URL) {
+    private var seedLibraryTask: Task<Void, Never>?
+
+    nonisolated static func seedDefaultVoiceLibraryIfNeeded(into targetDir: URL) {
         let fm = FileManager.default
         let targetDB = targetDir.appendingPathComponent("voicebox.db")
         if fm.fileExists(atPath: targetDB.path) {
@@ -755,9 +768,13 @@ final class VoiceboxServiceController: ObservableObject {
         }
         self.dataDirPath = resolvedDataDir
 
-        // First-run deployment: if voicebox.db does not exist yet and a bundled default voice pack is present,
-        // unpack the pre-built 68-voice seed library cleanly without overwriting any existing user data.
-        Self.seedDefaultVoiceLibraryIfNeeded(into: URL(fileURLWithPath: resolvedDataDir, isDirectory: true))
+        // First-run deployment & transcript migration MUST run off the main thread:
+        // Process.waitUntilExit() spins the calling thread's CFRunLoop, which lets SwiftUI
+        // re-enter VoiceboxServiceController.shared during dispatch_once and crash with SIGTRAP.
+        let seedTargetURL = URL(fileURLWithPath: resolvedDataDir, isDirectory: true)
+        self.seedLibraryTask = Task.detached(priority: .userInitiated) {
+            Self.seedDefaultVoiceLibraryIfNeeded(into: seedTargetURL)
+        }
 
         let defaultModelsDir = home.appendingPathComponent("Library/Application Support/Klipora/models/huggingface/hub", isDirectory: true).path
         if let savedModelsDir = UserDefaults.standard.string(forKey: Self.modelsDirDefaultsKey),
@@ -1140,6 +1157,10 @@ final class VoiceboxServiceController: ObservableObject {
         // Step 5: Launch owned voicebox-server
         ownership = .starting
         lastError = nil
+
+        if let seedTask = seedLibraryTask {
+            await seedTask.value
+        }
 
         let fm = FileManager.default
         let dataDir = effectiveDataDir
