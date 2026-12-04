@@ -1,5 +1,35 @@
 # Changelog & Debug Log / 更新與除錯紀錄
 
+> **Closed-Source Binary Releases (`v1.3.0+`)**：自 `v1.3.0` 起 Klipora 轉為閉源發行，僅透過 [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases) 提供預編譯 `.dmg` 安裝包，不再推送新版原始碼至公開倉庫。
+
+## v1.3.2 — 2026-12-05 (UTC+8)
+### Full 58 FFmpeg `xfade` Transitions, One-Click Visual Auto-Edit & Floating AI Edit Assistant Drawer / 全 58 種轉場分類分頁、一鍵視覺看圖剪輯與右下角 AI 剪輯助理
+- **全 58 種 FFmpeg `xfade` 轉場＋6 大分類分頁**：
+  - 完整收錄 FFmpeg 原生 58 種轉場（＋硬切共 59 選項），依 `基本`、`擦拭`、`推滑`、`覆蓋`、`幾何`、`特效` 分頁呈現（同時支援左側轉場庫與右側同軌轉場面板），並補齊上下滑入、上下柔邊、四向覆蓋／揭開、水平／垂直開合門、動態模糊等即時預覽遮罩。
+- **剪輯頁「一鍵剪輯」＋視覺聯絡表（Visual Contact Sheet）看圖排軌**：
+  - 按下素材庫上方「一鍵剪輯」，自動以原生 `AVAssetImageGenerator`＋`CoreGraphics` 產出帶編號與秒數的視覺聯絡表並交給多模態 AI Agent 看圖，即使面對隨機命名的手機影片／照片也能依視覺敘事邏輯自動排軌、裁切精華段、配轉場與音軌。
+  - 右下角「工作紀錄」旁新增浮動 **AI 剪輯助理對話框**，即時顯示工作進度與軌道同步摘要，並支援直接補充配樂、旁白、節奏調整等連續指令（含防重複疊音保護）。
+
+---
+
+## v1.3.1 — 2026-12-05 (UTC+8)
+### Core Reliability, Model Integrity & Zero-Warning Hardening / 核心穩定性、單一模型探測與零警告強化
+- **Skill 匯入與 GitHub 一鍵安裝防護**：Skills 管理面板新增 GitHub 網址一鍵安裝；本機匯入與下載改採 `FileManager.replaceItemAt` 原子替換並保護外部目錄所有權。
+- **可靠子行程執行器**：雙 pipe 並發排空防止大量輸出互等卡死、支援取消傳遞與逾時 `SIGTERM → SIGKILL` 升級。
+- **單一模型完整性探測與下載鎖定**：統一 Kokoro / BreezyVoice / Qwen3-TTS（單一 snapshot 全 shard 驗證）/ Breeze-ASR-26 探測真相；HF 下載鎖定 commit SHA 並於驗證完成後原子更新 `refs/main`；封存解壓拒絕所有連結與特殊項目。
+- **效能與品質**：新增單次匯出範圍的 `ffprobe` 快取、SHA-256 附件去重、Antigravity CLI 橋接 `stderr` 分離，並達成全專案 **0 編譯警告**。
+
+---
+
+## v1.3.0 — 2026-12-04 (UTC+8)
+### 60-Style Visual StyleBook, Broadcast Audio Mastering & Unified Multi-Select Editing / 60 種視覺風格圖鑑、廣播級母帶化開關與多選批次編輯
+- **60 種原創視覺風格圖鑑（Visual StyleBook）**：內建 6 大分類 × 60 張原創縮圖卡片，生成模式支援單選提示詞注入，創作模式支援多選最多 3 種風格（1 主＋2 輔）以 Style Pills 帶入對話與多輪上下文。
+- **廣播級音訊母帶化開關（`-14 LUFS`＋人聲提亮＋配樂避讓）**：輸出面板可自由勾選是否開啟 256k AAC / 48kHz 母帶化鏈，並精簡移除右側重複的匯出按鈕。
+- **獨立影片淡入／淡出與統一多選批次調整**：影片軌新增獨立 `fadeIn`/`fadeOut`（與匯出曲線一致）、統一框選與 `⌘/Shift` 點選支援影片與音訊批次調參、支援 `V1 ↔ V2` 與 `A1 ↔ A2` 跨軌拖曳。
+- **Kokoro 82M 預設英文 TTS**：與 MediaTek BreezyVoice（台灣國語預設）並列，切換英文聲紋自動選用 Kokoro 82M。
+
+---
+
 ## v1.2.7 — 2026-12-03 21:10 (UTC+8)
 ### Built-In Local Streamable HTTP MCP Automation Server (`127.0.0.1:17499/mcp`) / 內建原生本機 Streamable HTTP MCP 自動化伺服器
 - **原生 Swift 本機 MCP 伺服器（`KliporaMCPServer.swift`、`Studio.swift`、`CreativeAgentViews.swift`、`PortabilitySetupViews.swift`、`build-app.sh`）**：
