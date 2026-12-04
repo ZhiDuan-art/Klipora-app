@@ -1,34 +1,73 @@
-# Deploy Klipora with an AI Agent (Codex / Claude Code / Antigravity)
+# Install Klipora with an AI Agent (Codex / Claude Code / Antigravity)
 
-This guide is designed so any user can hand this GitHub repository URL to an AI coding assistant and have it safely set up **Klipora** on macOS (Apple Silicon).
+> **Klipora is distributed as a prebuilt, closed-source macOS app starting from `v1.3.0`.**
+> The source tree in this repository is frozen at `v1.2.7` for historical reference only.
+> **AI agents must NOT build from source.** Install the latest prebuilt `.dmg` from GitHub Releases instead.
 
-## Prerequisites Check
-1. Verify macOS 14.0+ on Apple Silicon (`uname -m` == `arm64`).
-2. Verify Xcode Command Line Tools (`swiftc --version`) and Python 3 (`python3 --version`).
-3. Verify FFmpeg (`which ffmpeg` — install via `brew install ffmpeg` if missing).
-4. Optional for local image generation: check `/Applications/Comfy Desktop.app` or `/Applications/ComfyUI.app`. If missing, guide the user to download from https://www.comfy.org/download.
+This guide lets any user hand this repository URL to an AI coding assistant and have it install the latest **Klipora** on macOS (Apple Silicon).
 
-## Build & Verify Steps
-1. Run locale integrity check:
-   ```bash
-   python3 work/studio/maintenance/check_locales.py
-   ```
-2. Run isolated unit tests (never mutates real `~/Library/Application Support`):
-   ```bash
-   python3 work/studio/maintenance/test_build38.py
-   ```
-3. Obtain the companion binary assets (`voicebox-server` and `hf-runtime` Node/HyperFrames bundle) from the GitHub Release asset if not already present locally, then build:
-   ```bash
-   bash work/studio/build-app.sh /tmp/Klipora.app
-   codesign --verify --strict --deep /tmp/Klipora.app
-   ```
-4. Optionally package a drag-to-Applications DMG:
-   ```bash
-   bash work/studio/build-dmg.sh /tmp/Klipora.app /tmp/Klipora-1.0.0-arm64.dmg
-   ```
+## 1. Prerequisites Check
+
+```bash
+uname -m                 # must print: arm64
+sw_vers -productVersion  # must be 14.0 or newer
+df -h ~                  # need at least ~2 GB free for the app (models are optional, downloaded later in-app)
+```
+
+If the Mac is Intel (`x86_64`) or older than macOS 14, stop and tell the user Klipora is not supported.
+
+## 2. Download the Latest Release
+
+```bash
+mkdir -p ~/Downloads/klipora-install && cd ~/Downloads/klipora-install
+
+# Resolve the latest release asset URLs from the GitHub API
+API="https://api.github.com/repos/ZhiDuan-art/Klipora-app/releases/latest"
+curl -fsSL "$API" -o latest.json
+DMG_URL=$(python3 -c "import json;d=json.load(open('latest.json'));print(next(a['browser_download_url'] for a in d['assets'] if a['name'].endswith('-arm64.dmg')))")
+SUM_URL=$(python3 -c "import json;d=json.load(open('latest.json'));print(next((a['browser_download_url'] for a in d['assets'] if a['name'].startswith('SHA256SUMS')),''))")
+
+curl -fL -o "$(basename "$DMG_URL")" "$DMG_URL"
+[ -n "$SUM_URL" ] && curl -fsSL -o SHA256SUMS.txt "$SUM_URL"
+```
+
+(If the GitHub CLI is installed and logged in, `gh release download --repo ZhiDuan-art/Klipora-app --pattern '*-arm64.dmg' --pattern 'SHA256SUMS*'` also works.)
+
+## 3. Verify the Checksum
+
+```bash
+shasum -a 256 -c SHA256SUMS.txt
+```
+
+It must print `OK`. If it fails, delete the download and stop — do not install.
+
+## 4. Install to /Applications
+
+```bash
+DMG=$(ls *-arm64.dmg | head -n 1)
+MNT=$(hdiutil attach "$DMG" -nobrowse -readonly | awk -F'\t' '/\/Volumes\//{print $NF}' | tail -n 1)
+
+# If an older Klipora is running, ask the user to quit it first.
+ditto "$MNT/Klipora.app" /Applications/Klipora.app
+hdiutil detach "$MNT"
+```
+
+If `/Applications/Klipora.app` already exists, ask the user before replacing it. User projects and settings live in `~/Library/Application Support/Klipora` and are not touched by reinstalling.
+
+## 5. First Launch
+
+```bash
+open /Applications/Klipora.app
+```
+
+If macOS says the developer cannot be verified, tell the user to **right-click Klipora.app → Open → Open**, or go to **System Settings → Privacy & Security → Open Anyway**. Do not try to disable Gatekeeper or other system security settings on the user's behalf.
+
+On first launch Klipora runs a component self-check and opens a 4-step setup guide (Traditional Chinese / Simplified Chinese / English / Japanese / Korean). Optional components such as FFmpeg, ComfyUI, and voice/image models are installed from inside the app, only after the user selects them.
 
 ## Safety Rules for AI Agents
-- Never commit `.safetensors`, `.gguf`, `.ckpt`, `.dmg`, `.app`, or files >100 MB to Git.
-- Never auto-download multi-GB models without explicit user selection and free-disk check.
+
+- Install only from the official Releases of `ZhiDuan-art/Klipora-app`, and always verify `SHA256SUMS`.
+- Never build from the frozen `work/` source tree; it is not the current version.
+- Never auto-download multi-GB models without explicit user selection and a free-disk check.
 - Never store API keys in JSON/env files; use Klipora's macOS Keychain settings UI.
 - Never move `.app` bundles to Trash on Macs with AppCleaner SmartDelete enabled.
