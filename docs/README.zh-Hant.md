@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="banners/klipora-banner-zh-Hant.png" alt="Klipora v1.2.0 橫幅 Banner" width="100%" />
+<img src="banners/klipora-banner-zh-Hant.png" alt="Klipora v1.3.2 橫幅 Banner" width="100%" />
 
 # Klipora
 
@@ -28,10 +28,16 @@
 
 *全新 `v1.3.2` 64 秒官方展示片——全程於 Klipora 內完成：採用 **60 種原創視覺風格圖鑑**多風格畫面、**MediaTek BreezyVoice 台灣國語**與 **Kokoro 82M 英文**神經旁白、Suno 電影配樂、**`-14 LUFS` 廣播級音訊母帶化**與 58 種 FFmpeg `xfade` 轉場：*
 
-[![▶ 觀看 Klipora v1.3.2 官方宣傳片](banners/showcase-v132-poster.jpg)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.3.2/Klipora-Showcase-v1.3.2-tw-720p-preview.mp4)
+**[⬇ 下載 v1.3.2 繁體中文 1080p 高畫質原檔 (66 MB)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.3.2/Klipora-Showcase-v1.3.2-tw-1080p.mp4)** · **[⬇ Download v1.3.2 English 1080p Master (50 MB)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.3.2/Klipora-Showcase-v1.3.2-en-1080p.mp4)**
 
-- **繁體中文配音版（BreezyVoice 台灣國語）：** **[▶ 720p 快速預覽版 (6.6 MB)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.3.2/Klipora-Showcase-v1.3.2-tw-720p-preview.mp4)** · **[⬇ 1080p 高畫質原檔 (66 MB)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.3.2/Klipora-Showcase-v1.3.2-tw-1080p.mp4)**
-- **English Showcase (Kokoro 82M):** **[▶ 720p Fast Preview (6.5 MB)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.3.2/Klipora-Showcase-v1.3.2-en-720p-preview.mp4)** · **[⬇ 1080p Full Master (50 MB)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.3.2/Klipora-Showcase-v1.3.2-en-1080p.mp4)**
+https://github.com/user-attachments/assets/09774bd1-9ddf-43b6-a7ec-a088f1055eeb
+
+<details>
+<summary>▶ Watch English Voiceover Version (英文 Kokoro 82M 配音＋字幕版 · 64s)</summary>
+
+https://github.com/user-attachments/assets/29eb794a-1d13-460e-93de-09fdf6f1625c
+
+</details>
 
 ---
 

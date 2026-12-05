@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/banners/klipora-banner-en.png" alt="Klipora v1.2.0 Hero Banner" width="100%" />
+<img src="docs/banners/klipora-banner-en.png" alt="Klipora v1.3.2 Hero Banner" width="100%" />
 
 # Klipora
 
@@ -29,10 +29,16 @@
 
 *Official `v1.3.2` 64-second showcase film — produced end-to-end inside Klipora with 20+ curated styles from the **60-Style Visual StyleBook**, **MediaTek BreezyVoice** (Taiwan Mandarin) & **Kokoro 82M** (English) neural narration, Suno cinema score, broadcast **`-14 LUFS`** vocal-clarity audio mastering, and 58 FFmpeg `xfade` transitions:*
 
-[![▶ Watch Klipora v1.3.2 Showcase Film](docs/banners/showcase-v132-poster.jpg)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.3.2/Klipora-Showcase-v1.3.2-en-720p-preview.mp4)
+**[⬇ Download v1.3.2 English 1080p Master (50 MB)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.3.2/Klipora-Showcase-v1.3.2-en-1080p.mp4)** · **[⬇ 下載 v1.3.2 繁體中文配音版 1080p 原檔 (66 MB)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.3.2/Klipora-Showcase-v1.3.2-tw-1080p.mp4)**
 
-- **English Showcase:** **[▶ 720p Fast Preview (6.5 MB)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.3.2/Klipora-Showcase-v1.3.2-en-720p-preview.mp4)** · **[⬇ 1080p Full Master (50 MB)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.3.2/Klipora-Showcase-v1.3.2-en-1080p.mp4)**
-- **繁體中文配音版（BreezyVoice 台灣國語）：** **[▶ 720p 快速預覽版 (6.6 MB)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.3.2/Klipora-Showcase-v1.3.2-tw-720p-preview.mp4)** · **[⬇ 1080p 高畫質原檔 (66 MB)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.3.2/Klipora-Showcase-v1.3.2-tw-1080p.mp4)**
+https://github.com/user-attachments/assets/29eb794a-1d13-460e-93de-09fdf6f1625c
+
+<details>
+<summary>▶ Watch Traditional Chinese Voiceover Version (繁體中文 BreezyVoice 台灣國語配音＋字幕版 · 64s)</summary>
+
+https://github.com/user-attachments/assets/09774bd1-9ddf-43b6-a7ec-a088f1055eeb
+
+</details>
 
 ---
 
