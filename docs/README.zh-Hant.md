@@ -12,7 +12,7 @@
 
 [![Platform](https://img.shields.io/badge/macOS-14.0%2B%20Apple%20Silicon-111113?style=flat-square)](#硬體需求建議)
 [![Languages](https://img.shields.io/badge/支援語言-繁中%20%7C%20简中%20%7C%20EN%20%7C%20日本語%20%7C%20한국어-4F8BFF?style=flat-square)](#5-國語言在地化)
-[![Release](https://img.shields.io/badge/下載-v1.2.7%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.7)
+[![Release](https://img.shields.io/badge/下載-v1.3.2%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.2)
 [![贊助支持](https://img.shields.io/badge/%E8%B4%8A%E5%8A%A9%E6%94%AF%E6%8C%81-%E2%9D%A4%20Portaly-EA4AAA?style=flat-square)](https://portaly.cc/chihtuan)
 [![更新與除錯紀錄](https://img.shields.io/badge/%E6%9B%B4%E6%96%B0%E8%88%87%E9%99%A4%E9%8C%AF%E7%B4%80%E9%8C%84-CHANGELOG-2B2B30?style=flat-square)](../CHANGELOG.md)
 
@@ -20,42 +20,39 @@
 
 ---
 
-> **最新發布 — `v1.2.7`（2026-12-03）**：**內建原生本機 Streamable HTTP MCP 自動化伺服器（`127.0.0.1:17499/mcp`）** — 以 macOS 原生 `Network.framework` 零依賴實作 MCP `2025-03-26`／`2024-11-05` 伺服器（強制本機迴路、Bearer Token 驗證、DNS Rebinding 防護與即時狀態顯示），開放 9 項工具讓外部 **Claude Code**、**Codex**、**Antigravity** 即時讀取專案、匯入素材、多軌組軌與觸發匯出。查看完整 **[更新與除錯紀錄（CHANGELOG.md）](../CHANGELOG.md)** · **[下載 v1.2.7 DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.7)**。
+> **閉源發行公告（2026-12-05）**：自 **`v1.3.0`** 起，Klipora 轉為**閉源二進位發行**（本倉庫內的公開原始碼停留在 `v1.2.7`），所有最新功能與更新均持續透過 **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases)** 提供 `.dmg` 安裝檔免費下載使用。
+>
+> **最新發布 — `v1.3.2`（2026-12-05）**：**60 種原創視覺風格圖鑑**、**全 58 種 FFmpeg `xfade` 轉場（6 大分類分頁）**、**剪輯頁「一鍵剪輯」視覺聯絡表看圖排軌＋右下角 AI 剪輯助理對話框**、**廣播級音訊母帶化開關（`-14 LUFS`＋人聲提亮＋配樂避讓）**、**Kokoro 82M 預設英文 TTS** 與**統一多選批次調參／跨軌拖曳**。查看 **[更新紀錄（CHANGELOG.md）](../CHANGELOG.md)** · **[下載 v1.3.2 DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.2)**。
 
-## 實機操作宣傳影片（`v1.2.0` 童話紙雕版）
+## 實機宣傳影片（`v1.3.2` 60 風格圖鑑 × 多軌母帶展示版）
 
-*全新 `v1.2.0` 官方童話宣傳片——全程由 Klipora 端對端實作：串接 Codex `papercraft` 技能渲染 3D 立體紙雕場景、Google Colab `10Eros-Max 8-step` 奇幻電影鏡頭、實機操作介面、本機神經語音旁白與八音盒配樂，並由 AI Agent 直接組軌進時間軸輸出：*
-**[▶ 下載 v1.2.0 繁體中文 1080p 高畫質原檔](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.2.0/Klipora-Promo-v1.2.0-zh-Hant-1080p.mp4)** · **[▶ Download v1.2.0 English 1080p Master](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.2.0/Klipora-Promo-v1.2.0-en-1080p.mp4)**
+*全新 `v1.3.2` 64 秒官方展示片——全程於 Klipora 內完成：採用 **60 種原創視覺風格圖鑑**多風格畫面、**MediaTek BreezyVoice 台灣國語**與 **Kokoro 82M 英文**神經旁白、Suno 電影配樂、**`-14 LUFS` 廣播級音訊母帶化**與 58 種 FFmpeg `xfade` 轉場：*
 
-https://github.com/user-attachments/assets/cc1d94fc-a790-42d0-917a-f2ca4bbc4517
+[![▶ 觀看 Klipora v1.3.2 官方宣傳片](banners/showcase-v132-poster.jpg)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.3.2/Klipora-Showcase-v1.3.2-tw-720p-preview.mp4)
 
-<details>
-<summary>▶ Watch English Voiceover Version (英文童話配音＋字幕版 · 48s)</summary>
-
-https://github.com/user-attachments/assets/e8b7f079-5c4e-4485-b661-e9e10f96c248
-
-</details>
+- **繁體中文配音版（BreezyVoice 台灣國語）：** **[▶ 720p 快速預覽版 (6.6 MB)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.3.2/Klipora-Showcase-v1.3.2-tw-720p-preview.mp4)** · **[⬇ 1080p 高畫質原檔 (66 MB)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.3.2/Klipora-Showcase-v1.3.2-tw-1080p.mp4)**
+- **English Showcase (Kokoro 82M):** **[▶ 720p Fast Preview (6.5 MB)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.3.2/Klipora-Showcase-v1.3.2-en-720p-preview.mp4)** · **[⬇ 1080p Full Master (50 MB)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.3.2/Klipora-Showcase-v1.3.2-en-1080p.mp4)**
 
 ---
 
-## 介面展示（`v1.2.0` 實機截圖）
+## 介面展示（`v1.3.2` 實機截圖）
 
 <table>
   <tr>
-    <th width="50%" align="center">「創作」AI Agent 首頁與跨機本機 Skills 中心</th>
-    <th width="50%" align="center">AI 影像生成工作區（9 種比例・1K–8K・FP8）</th>
+    <th width="50%" align="center">「創作」AI Agent 首頁與 60 種風格圖鑑</th>
+    <th width="50%" align="center">內建 60 種原創視覺風格圖鑑（6 大分類・原創縮圖）</th>
   </tr>
   <tr>
     <td width="50%" align="center"><img src="screenshots/01-startup-selfcheck.png" alt="創作 AI Agent 首頁" width="100%" /></td>
+    <td width="50%" align="center"><img src="screenshots/05-visual-stylebook-60.jpg" alt="60 種視覺風格圖鑑" width="100%" /></td>
+  </tr>
+  <tr>
+    <th width="50%" align="center">v1.3.2 多軌專業剪輯（一鍵視覺剪輯＋AI 剪輯助理）</th>
+    <th width="50%" align="center">AI 影像生成工作區（9 種比例・1K–8K・FP8）</th>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="screenshots/03-edit-workspace.png" alt="v1.3.2 多軌剪輯工作區" width="100%" /></td>
     <td width="50%" align="center"><img src="screenshots/02-generate-workspace.png" alt="生成工作區" width="100%" /></td>
-  </tr>
-  <tr>
-    <th width="50%" align="center">多軌專業剪輯工作區（AI Agent 自動組軌童話紙雕宣傳片）</th>
-    <th width="50%" align="center">設定頁、四步驟快速補裝與 5 國語言</th>
-  </tr>
-  <tr>
-    <td width="50%" align="center"><img src="screenshots/03-edit-workspace.png" alt="剪輯工作區" width="100%" /></td>
-    <td width="50%" align="center"><img src="screenshots/04-settings-connections.png" alt="元件與連線設定" width="100%" /></td>
   </tr>
 </table>
 

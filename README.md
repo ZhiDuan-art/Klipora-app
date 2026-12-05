@@ -25,40 +25,35 @@
 >
 > **Latest Release — `v1.3.2` (2026-12-05):** **60-Style Visual StyleBook**, **All 58 FFmpeg `xfade` Transitions (6 Category Tabs)**, **One-Click Visual Auto-Edit (Contact Sheet + Floating Bottom-Right AI Edit Assistant Drawer)**, **Broadcast Audio Mastering Toggle (`-14 LUFS` + Vocal Presence + Auto-Ducking)**, **Kokoro 82M Default English TTS**, **Unified Multi-Select Batch Editing & Cross-Track Drag**, and **Zero-Warning Core Reliability Hardening**. See **[Changelog](CHANGELOG.md)** · **[Download v1.3.2 DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.2)**.
 
-## Product Demo Video (`v1.2.0`)
+## Product Showcase Film (`v1.3.2` — 60-Style Visual StyleBook & Multitrack Master)
 
-*Official `v1.2.0` Fairytale Papercraft promo — produced end-to-end with Klipora: 3D pop-up paper dioramas via the `papercraft` Skill, Colab `10Eros-Max 8-step` cinema, live Create Agent & Multitrack UI walkthroughs, local neural narration & bespoke music-box score:*
-**[▶ Download v1.2.0 English 1080p Master](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.2.0/Klipora-Promo-v1.2.0-en-1080p.mp4)** · **[▶ Download v1.2.0 繁體中文配音版 1080p 原檔](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.2.0/Klipora-Promo-v1.2.0-zh-Hant-1080p.mp4)**
+*Official `v1.3.2` 64-second showcase film — produced end-to-end inside Klipora with 20+ curated styles from the **60-Style Visual StyleBook**, **MediaTek BreezyVoice** (Taiwan Mandarin) & **Kokoro 82M** (English) neural narration, Suno cinema score, broadcast **`-14 LUFS`** vocal-clarity audio mastering, and 58 FFmpeg `xfade` transitions:*
 
-https://github.com/user-attachments/assets/e8b7f079-5c4e-4485-b661-e9e10f96c248
+[![▶ Watch Klipora v1.3.2 Showcase Film](docs/banners/showcase-v132-poster.jpg)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.3.2/Klipora-Showcase-v1.3.2-en-720p-preview.mp4)
 
-<details>
-<summary>▶ Watch Traditional Chinese Voiceover Version (繁體中文童話配音＋字幕版 · 48s)</summary>
-
-https://github.com/user-attachments/assets/cc1d94fc-a790-42d0-917a-f2ca4bbc4517
-
-</details>
+- **English Showcase:** **[▶ 720p Fast Preview (6.5 MB)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.3.2/Klipora-Showcase-v1.3.2-en-720p-preview.mp4)** · **[⬇ 1080p Full Master (50 MB)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.3.2/Klipora-Showcase-v1.3.2-en-1080p.mp4)**
+- **繁體中文配音版（BreezyVoice 台灣國語）：** **[▶ 720p 快速預覽版 (6.6 MB)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.3.2/Klipora-Showcase-v1.3.2-tw-720p-preview.mp4)** · **[⬇ 1080p 高畫質原檔 (66 MB)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.3.2/Klipora-Showcase-v1.3.2-tw-1080p.mp4)**
 
 ---
 
-## Interface Showcase (`v1.2.0` Live Captures)
+## Interface Showcase (`v1.3.2` Live Captures)
 
 <table>
   <tr>
-    <th width="50%" align="center">"Create" AI Agent Home &amp; Cross-Mac Local Skills Hub</th>
-    <th width="50%" align="center">AI Image &amp; Video Generation Workspace (9 Ratios · 1K–8K · FP8)</th>
+    <th width="50%" align="center">"Create" AI Agent Home &amp; 60-Style Visual StyleBook</th>
+    <th width="50%" align="center">Built-In 60-Style Visual StyleBook (6 Categories · Original Thumbnails)</th>
   </tr>
   <tr>
     <td width="50%" align="center"><img src="docs/screenshots/01-startup-selfcheck.png" alt="Create AI Agent Home" width="100%" /></td>
+    <td width="50%" align="center"><img src="docs/screenshots/05-visual-stylebook-60.jpg" alt="60-Style Visual StyleBook" width="100%" /></td>
+  </tr>
+  <tr>
+    <th width="50%" align="center">v1.3.2 Multitrack Editor — One-Click Visual Auto-Edit &amp; AI Edit Assistant</th>
+    <th width="50%" align="center">AI Image &amp; Video Generation Workspace (9 Ratios · 1K–8K · FP8)</th>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="docs/screenshots/03-edit-workspace.png" alt="v1.3.2 Multitrack Edit Workspace" width="100%" /></td>
     <td width="50%" align="center"><img src="docs/screenshots/02-generate-workspace.png" alt="Generate Workspace" width="100%" /></td>
-  </tr>
-  <tr>
-    <th width="50%" align="center">Multitrack Editor — AI-Assembled Papercraft Fairytale Timeline</th>
-    <th width="50%" align="center">Setup, 4-Step Onboarding &amp; 5-Language Connections</th>
-  </tr>
-  <tr>
-    <td width="50%" align="center"><img src="docs/screenshots/03-edit-workspace.png" alt="Edit Workspace" width="100%" /></td>
-    <td width="50%" align="center"><img src="docs/screenshots/04-settings-connections.png" alt="Setup &amp; Connections" width="100%" /></td>
   </tr>
 </table>
 
@@ -74,11 +69,11 @@ Most AI creators bounce between 5 disconnected tools: one web tab for generating
   - Start any project with a single prompt and drag-and-drop attachments using your local **Antigravity**, **Claude Code**, or **Codex CLI** agent in **Auto** or **Confirm Plan** mode.
   - **Cross-Mac Dynamic Skill Discovery**: Automatically discovers and deduplicates installed skills across `~/.codex/skills`, `~/.agents/skills`, `~/.claude/skills`, `~/.gemini/antigravity/skills`, and Klipora's own folder/ZIP imports (zero hardcoded paths) — including 3D pop-up scenes via `papercraft`.
   - **Direct Multitrack Timeline Control**: Agents inspect live project snapshots and non-destructively append video clips, voiceovers, music, and subtitles straight onto your timeline.
-- **Local Neural Voice Studio (`VoiceDesign` + `BreezyVoice` + `Qwen3-TTS`)**:
-  - **`Qwen3-TTS 1.7B VoiceDesign` (MLX 8-bit)**: Invent completely new voices from natural-language persona descriptions (age, gender, accent, emotion) with 4 quick presets and one-click **"Save as Profile"** into your 68-voice library.
-  - **`MediaTek BreezyVoice` (Default Taiwanese Mandarin)**, **`Qwen3-TTS 1.7B Base`**, **`Chatterbox Turbo`**, plus offline **`Breeze-ASR-26`** automatic subtitles & vocal separation.
-- **Local-First AI Image & Video Generation**: Native ComfyUI bridge with curated profiles (**`Z-Image Turbo FP8` 16GB Lite**, `Z-Image Turbo`, `RedCraft 1.5 AIO`, `MOSS-Image BF16`, `Krea-2 Turbo BF16`, plus local `Wan 2.2 14B MoE 4-step`, `Wan 2.2 5B`, and `LTX-Video 13B` with Apple Silicon MPS FP8→FP16 hook), hardware requirement badges, **9 common aspect ratios + Auto-Match Source Aspect + `1K / 2K / 4K / 8K` image output**, top-level **Img2Img Denoise slider**, and custom `.safetensors` / LoRA management.
-- **Pro Multitrack Video Editor**: Native SwiftUI + CoreText + FFmpeg + HyperFrames timeline with **marquee drag multi-selection**, batch ripple delete across video/audio/text/shape tracks, **per-clip stutter-free audio playback**, 14 transitions, color filters, and 10-bit HEVC / H.264 MP4 export.
+- **60-Style Visual StyleBook (`v1.3.0`)**: Built-in 6-category × 60 original thumbnail visual style browser — single-select prompt injection in **Generate** mode, and multi-select up to 3 styles (1 Primary + 2 Supporting Style Pills) in **Create** Agent mode.
+- **One-Click Visual Auto-Edit & Floating AI Edit Assistant (`v1.3.2`)**: Click **"一鍵剪輯" (One-Click Auto-Edit)** in the Edit Media Library to generate a numbered **Visual Contact Sheet** so multimodal AI Agents visually understand even randomly named clips, auto-arrange narrative cuts & transitions onto the timeline, and continue refining music/voiceover/pacing in the bottom-right floating **AI Edit Assistant** drawer.
+- **Pro Multitrack Video Editor (All 58 FFmpeg `xfade` Transitions)**: Native SwiftUI + CoreText + FFmpeg + HyperFrames timeline with **6-category 58-transition picker**, unified marquee & `⌘/Shift` **multi-select batch editing** across video & audio tracks, **cross-track vertical drag (`V1 ↔ V2` / `A1 ↔ A2`)**, independent video fade-in/fade-out, and optional **Broadcast Audio Mastering (`-14 LUFS` + vocal clarity + BGM auto-ducking)** in 10-bit HEVC / H.264 MP4 export.
+- **Local Neural Voice Studio (`BreezyVoice` + `Kokoro 82M` + `Qwen3-TTS VoiceDesign`)**:
+  - **`MediaTek BreezyVoice` (Default Taiwanese Mandarin)** with Apple Silicon MPS acceleration & 258-entry Taiwan pronunciation dictionary, **`Kokoro 82M` (Default English)**, **`Qwen3-TTS 1.7B VoiceDesign` (MLX 8-bit)**, plus offline **`Breeze-ASR-26`** automatic subtitles & vocal separation.
 - **Upgraded Google Colab Cloud Studio & Optional APIs**: Auto-reconnecting Google Colab OAuth bridge with **L4 / G4 / A100** GPUs, translucent hover-info picker for **`UPD5` / `10Eros-Max 8-step` / `PRISM`** H3 video models, **60s seamless multi-segment auto-extend**, **15-min Keep-Warm GPU toggle** with hardened watchdog shutdown, and `503` backoff retry — alongside opt-in OpenAI and Gemini image APIs (Keychain-only storage).
 - **Rebuilt 4-Step Onboarding Wizard**: Background engine setup & starter model downloads (including the 16GB FP8 3-file starter pack) that continue even if you close the wizard.
 
@@ -109,26 +104,14 @@ Switch languages anytime inside **Setup & Connections** or the **Onboarding Wiza
 ## Installation
 
 ### Option 1 — Download `.dmg` (Recommended)
-1. Download **`Klipora-1.2.7-arm64.dmg`** from [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.7).
+1. Download **`Klipora-1.3.2-arm64.dmg`** from [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.2).
 2. Drag **Klipora.app** into **Applications**.
-3. **First-launch macOS Gatekeeper approval** (open-source ad-hoc signed build, not Apple-notarized):
-   - Try opening **Klipora.app** once; when macOS blocks it, click **Done** (do **not** move to Trash).
-   - Open **System Settings → Privacy & Security**, scroll down to **Security**, and click **Open Anyway** next to Klipora, then authenticate with Touch ID or your password.
-   - *(Optional Terminal shortcut if macOS says the app is "damaged":)*
-     ```bash
-     xattr -cr /Applications/Klipora.app
-     ```
+3. **First-launch macOS Gatekeeper approval** (ad-hoc signed build, not Apple-notarized):
+   - Right-click **Klipora.app** → **Open** → **Open** (or go to **System Settings → Privacy & Security → Open Anyway**).
 4. Follow the built-in 4-step Onboarding Wizard to check hardware, connect ComfyUI, and select starter models.
 
-### Option 2 — Deploy Automatically with Your AI Coding Agent (Codex / Claude / Antigravity)
-Give your AI coding agent `https://github.com/ZhiDuan-art/Klipora-app` and ask it to follow **[DEPLOY_WITH_AI.md](DEPLOY_WITH_AI.md)**.
-
-### Option 3 — Build from Source
-```bash
-git clone https://github.com/ZhiDuan-art/Klipora-app.git
-cd Klipora-app/work/studio
-bash build-app.sh /tmp/Klipora.app
-```
+### Option 2 — Install Automatically with Your AI Coding Agent (Codex / Claude / Antigravity)
+Give your AI coding agent `https://github.com/ZhiDuan-art/Klipora-app` and ask it to follow **[DEPLOY_WITH_AI.md](DEPLOY_WITH_AI.md)** — it automatically downloads the latest verified `.dmg` from Releases and installs it to `/Applications`.
 
 ---
 
