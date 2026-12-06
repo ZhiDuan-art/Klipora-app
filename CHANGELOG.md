@@ -2,6 +2,19 @@
 
 > **Closed-Source Binary Releases (`v1.3.0+`)**：自 `v1.3.0` 起 Klipora 轉為閉源發行，僅透過 [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases) 提供預編譯 `.dmg` 安裝包，不再推送新版原始碼至公開倉庫。
 
+## v1.3.3 — 2026-12-06 (UTC+8)
+### Zero-Black-Flash Frame-Grid Transition Rendering & Auto/Manual Detach Video Audio / 轉場零閃黑影格網格修復與音畫分離（自動／手動）
+- **徹底修復多軌轉場匯出閃黑與小數秒數交界 1 格黑畫面**：
+  - 所有視訊鏈（含轉場鏈與單段無轉場片段）統一量化至共用 `1/fps` 影格網格，並將中段與尾段轉場鏈收斂為同一套建構邏輯，消除尾段截斷與多段累積影格漂移。
+  - 補齊 `overlap <= transition` 雙向補幀與 `overlap > transition` 前緣裁切處理，並全面升級為 48kHz 取樣級 `adelay={samples}S:all=1`；統一 Swift UI 預覽與 Python 匯出端的相鄰轉場間距容差（`<= 0.15s`）。
+  - 通過 FFmpeg `blackdetect=d=0.02:pix_th=0.10` 極端回歸實測（含 5 段 `1.02s` 小數秒數連環轉場＋硬切＋尾段轉場與重疊大於轉場），**全數 0 黑格、精準至單一影格**。
+- **新增「音畫分離（Detach Video Audio）」與 PTS 精準同步**：
+  - 工具列新增「自動分音」開關與「分離音訊」按鈕、影片片段右鍵支援單選／多選分離至獨立音軌，並整合至 AI Agent / MCP 自動排軌流程。
+  - 具備冪等防重複分離、同時設定 `muted = true` 避免音量關鍵影格造成雙重出聲、略過倒放與變速曲線片段防呆、完整轉移 `voiceCleanup`／`audioEffect`、優先選用未靜音且增益為 1.0 之音軌。
+  - 匯出端保留延遲音軌（`.mp4` 音訊 stream `start_time > 0`）的開頭靜音偏移；波形圖改採 `CMSampleBuffer` PTS 對齊容器時間軸；音軌探測快取升級為執行緒安全＋修改時間失效機制，絕不將逾時誤快取為無音軌。
+
+---
+
 ## v1.3.2 — 2026-12-05 (UTC+8)
 ### Full 58 FFmpeg `xfade` Transitions, One-Click Visual Auto-Edit & Floating AI Edit Assistant Drawer / 全 58 種轉場分類分頁、一鍵視覺看圖剪輯與右下角 AI 剪輯助理
 - **全 58 種 FFmpeg `xfade` 轉場＋6 大分類分頁**：

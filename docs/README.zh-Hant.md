@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="banners/klipora-banner-zh-Hant.png" alt="Klipora v1.3.2 橫幅 Banner" width="100%" />
+<img src="banners/klipora-banner-zh-Hant.png" alt="Klipora v1.3.3 橫幅 Banner" width="100%" />
 
 # Klipora
 
@@ -12,7 +12,7 @@
 
 [![Platform](https://img.shields.io/badge/macOS-14.0%2B%20Apple%20Silicon-111113?style=flat-square)](#硬體需求建議)
 [![Languages](https://img.shields.io/badge/支援語言-繁中%20%7C%20简中%20%7C%20EN%20%7C%20日本語%20%7C%20한국어-4F8BFF?style=flat-square)](#5-國語言在地化)
-[![Release](https://img.shields.io/badge/下載-v1.3.2%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.2)
+[![Release](https://img.shields.io/badge/下載-v1.3.3%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.3)
 [![贊助支持](https://img.shields.io/badge/%E8%B4%8A%E5%8A%A9%E6%94%AF%E6%8C%81-%E2%9D%A4%20Portaly-EA4AAA?style=flat-square)](https://portaly.cc/chihtuan)
 [![更新與除錯紀錄](https://img.shields.io/badge/%E6%9B%B4%E6%96%B0%E8%88%87%E9%99%A4%E9%8C%AF%E7%B4%80%E9%8C%84-CHANGELOG-2B2B30?style=flat-square)](../CHANGELOG.md)
 
@@ -20,9 +20,9 @@
 
 ---
 
-> **閉源發行公告（2026-12-05）**：自 **`v1.3.0`** 起，Klipora 轉為**閉源二進位發行**（本倉庫內的公開原始碼停留在 `v1.2.7`），所有最新功能與更新均持續透過 **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases)** 提供 `.dmg` 安裝檔免費下載使用。
+> **閉源發行公告（2026-12-05）**：自 **`v1.3.0`** 起，Klipora 轉為**閉源二進位發行**（本倉庫內的公開原始碼停留在 `v1.2.7` 不再更新），所有最新功能與更新均持續透過 **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases)** 提供 `.dmg` 安裝檔免費下載使用。
 >
-> **最新發布 — `v1.3.2`（2026-12-05）**：**60 種原創視覺風格圖鑑**、**全 58 種 FFmpeg `xfade` 轉場（6 大分類分頁）**、**剪輯頁「一鍵剪輯」視覺聯絡表看圖排軌＋右下角 AI 剪輯助理對話框**、**廣播級音訊母帶化開關（`-14 LUFS`＋人聲提亮＋配樂避讓）**、**Kokoro 82M 預設英文 TTS** 與**統一多選批次調參／跨軌拖曳**。查看 **[更新紀錄（CHANGELOG.md）](../CHANGELOG.md)** · **[下載 v1.3.2 DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.2)**。
+> **最新發布 — `v1.3.3`（2026-12-06）**：**零閃黑影格網格轉場渲染**（統一 `1/fps` 影格量化、支援重疊大於轉場與 48kHz 取樣級 `adelay`）、**自動／手動音畫分離（Detach Audio）**（含冪等防護、延遲音軌 PTS 偏移保留與 PTS 對齊波形圖），並整合 `v1.3.0–v1.3.2` 全套升級（**60 種原創視覺風格圖鑑**、**全 58 種 FFmpeg `xfade` 轉場**、**一鍵視覺看圖剪輯＋AI 剪輯助理**、**`-14 LUFS` 廣播級音訊母帶化**、**Kokoro 82M 英文 TTS**）。查看 **[更新紀錄（CHANGELOG.md）](../CHANGELOG.md)** · **[下載 v1.3.3 DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.3)**。
 
 ## 實機宣傳影片（`v1.3.2` 60 風格圖鑑 × 多軌母帶展示版）
 
@@ -70,11 +70,12 @@ https://github.com/user-attachments/assets/29eb794a-1d13-460e-93de-09fdf6f1625c
   - 開啟即進入一句話創作台，支援 `+` 多檔拖放附件、切換本機 **Antigravity** / **Claude Code** / **Codex CLI** 與 `Auto` / `先確認計畫` 雙模式。
   - **跨機動態偵測本機 Skills**：自動掃描並整合 `~/.codex/skills`、`~/.agents/skills`、`~/.claude/skills`、`~/.gemini/antigravity/skills` 與 Klipora 自訂匯入（資料夾 / ZIP），零寫死個人路徑；原生橋接 `papercraft` 3D 紙雕場景與語音驅動分鏡。
   - **AI Agent 直接操作多軌時間軸**：Agent 可讀取專案軌道快照並安全非破壞性（`append`）將成片、紙雕場景、旁白、配樂與字幕直接放進剪輯時間軸。
-- **本機神經語音工作室（`VoiceDesign` + `BreezyVoice` + `Qwen3-TTS`）**：
-  - **`Qwen3-TTS 1.7B VoiceDesign`（Apple Silicon MLX 8-bit）**：免參考音檔，直接用自然語言描述性別、年齡、個性與口音捏出全新聲線，內建 4 組範本並支援一鍵「**存成專屬角色**」加入 68 聲線角色庫。
-  - 內建 **`MediaTek BreezyVoice`**（預設台灣國語 · 68 聲線共用）、**`Qwen3-TTS 1.7B Base`**、**`Chatterbox Turbo`**，以及離線 **`Breeze-ASR-26`** 台灣國語自動字幕與人聲分離。
+- **60 種原創視覺風格圖鑑（`v1.3.0`）**：內建 6 大分類 × 60 張原創縮圖卡片，生成模式支援單選提示詞注入，創作模式支援多選最多 3 種風格（1 主＋2 輔）以 Style Pills 帶入 AI 對話。
+- **一鍵視覺看圖剪輯與右下角 AI 剪輯助理（`v1.3.2`）**：點擊素材庫「**一鍵剪輯**」自動生成帶編號與秒數的視覺聯絡表（Contact Sheet），讓多模態 AI Agent 看懂隨機命名素材再自動排軌與配轉場，並於右下角浮動「**AI 剪輯助理**」連續調整配樂、旁白與節奏。
+- **原生多軌專業影音剪輯（全 58 種 FFmpeg `xfade` 轉場＋音畫分離）**：結合 SwiftUI、CoreText 字幕渲染、FFmpeg 與 HyperFrames，支援 **6 大分類 58 種轉場**與**零閃黑影格網格渲染**、**自動／手動音畫分離（Detach Audio）**、框選與 `⌘/Shift` 多選批次調參、跨軌拖曳（`V1 ↔ V2` / `A1 ↔ A2`）、獨立影片淡入淡出，以及可自由開關的**廣播級音訊母帶化（`-14 LUFS`＋人聲提亮＋配樂自動避讓）**與 10-bit HEVC / H.264 MP4 匯出。
+- **本機神經語音工作室（`BreezyVoice` + `Kokoro 82M` + `Qwen3-TTS VoiceDesign`）**：
+  - **`MediaTek BreezyVoice`（預設台灣國語）** 支援 Apple Silicon MPS GPU 加速與內建 258 條台灣發音詞典、**`Kokoro 82M`（預設英文）**、**`Qwen3-TTS 1.7B VoiceDesign`（Apple Silicon MLX 8-bit）** 免參考音檔自然語言捏聲，以及離線 **`Breeze-ASR-26`** 台灣國語自動字幕與人聲分離。
 - **本機優先 AI 圖片與影片生成**：原生整合 ComfyUI，內建精選生圖設定檔（**`Z-Image Turbo FP8` 16GB 輕量版**、`Z-Image Turbo`、`RedCraft 1.5 AIO`、`MOSS-Image BF16`、`Krea-2 Turbo BF16`）與本機 `Wan 2.2 14B MoE 4-step` / `Wan 2.2 5B` / `LTX-Video 13B` 影片（含 Apple Silicon MPS FP8→FP16 Hook），標註各模型硬體建議門檻，支援 **9 組常見比例＋自適應原圖比例＋`1K / 2K / 4K / 8K` 解析度**、外顯 **Denoise 滑桿**與自訂 `.safetensors` / LoRA 管理。
-- **原生多軌影音剪輯**：結合 SwiftUI、CoreText 字幕渲染、FFmpeg 與 HyperFrames，支援**滑鼠拖曳框選多素材**、跨軌批次波紋刪除、**各音訊片段獨立播放器零卡頓同步**、14 種轉場、濾鏡與 10-bit HEVC / H.264 MP4 匯出。
 - **升級版 Google Colab 雲端與選用 API**：支援**啟動自動連線**、**L4 / G4 / A100** GPU、毛玻璃懸停說明選單（**`UPD5` / `10Eros-Max 8-step` / `PRISM`**）、**60 秒自動分段無縫續接**、**15 分鐘保留熱機開關**與 `503` 自動重試，並可選用 OpenAI / Gemini 官方圖片 API（金鑰僅存於 macOS Keychain）。
 - **重製四步驟背景首次引導**：引擎建置與模型下載（含 16GB FP8 輕量 3 檔包）全面背景化，關閉視窗不中斷。
 
@@ -99,9 +100,9 @@ https://github.com/user-attachments/assets/29eb794a-1d13-460e-93de-09fdf6f1625c
 ## 安裝方式
 
 ### 方式一：直接下載 `.dmg` 安裝檔（推薦）
-1. 前往 [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.7) 下載 **`Klipora-1.2.7-arm64.dmg`**。
+1. 前往 [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.3) 下載 **`Klipora-1.3.3-arm64.dmg`**。
 2. 將 **Klipora.app** 拖曳至 **Applications（應用程式）** 資料夾。
-3. **首次開啟需透過 macOS「隱私權與安全性」允許執行**（本專案為開源免費內測版，尚未經 Apple 公證，macOS 15+ 已取消右鍵開啟）：
+3. **首次開啟需透過 macOS「隱私權與安全性」允許執行**（自 `v1.3.0` 起為免費下載的閉源發行版本，採本機 ad-hoc 簽章、尚未經 Apple 公證，macOS 15+ 已取消右鍵開啟）：
    - 先雙擊開啟一次 **Klipora.app**；跳出「無法打開／未驗證開發者」提示時點「**完成**」（請勿移至垃圾桶）。
    - 開啟 **系統設定 → 隱私權與安全性**，向下捲動至「**安全性**」區塊，點選 Klipora 旁的「**強制打開**」並輸入密碼／指紋即可啟動。
    - *（若系統顯示「已損毀」或想用指令一次解除隔離，也可於終端機執行：）*
