@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="banners/klipora-banner-ko.png" alt="Klipora v1.2.0 히어로 배너" width="100%" />
+<img src="banners/klipora-banner-ko.png" alt="Klipora v1.3.3 히어로 배너" width="100%" />
 
 # Klipora
 
@@ -12,7 +12,7 @@
 
 [![Platform](https://img.shields.io/badge/macOS-14.0%2B%20Apple%20Silicon-111113?style=flat-square)](#권장-사양)
 [![Languages](https://img.shields.io/badge/지원언어-繁中%20%7C%20简中%20%7C%20EN%20%7C%20日本語%20%7C%20한국어-4F8BFF?style=flat-square)](#5개국어-현지화)
-[![Release](https://img.shields.io/badge/다운로드-v1.2.7%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.7)
+[![Release](https://img.shields.io/badge/다운로드-v1.3.3%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.3)
 [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4%20Support%20Klipora-EA4AAA?style=flat-square)](https://portaly.cc/chihtuan)
 [![변경 및 디버그 로그](https://img.shields.io/badge/Changelog-Debug%20Log-2B2B30?style=flat-square)](../CHANGELOG.md)
 
@@ -20,42 +20,45 @@
 
 ---
 
-> **최신 릴리스 — `v1.2.7` (2026-12-03)**: **네이티브 로컬 Streamable HTTP MCP 서버 내장 (`127.0.0.1:17499/mcp`)** — macOS 네이티브 `Network.framework` 기반 무의존 MCP 서버(루프백 전용 바인딩·Bearer 토큰 인증·DNS 리바인딩 방어·실시간 상태 표시)와 9개 실시간 도구를 추가해 외부 **Claude Code**, **Codex**, **Antigravity**에서 Klipora를 직접 제어할 수 있습니다. **[CHANGELOG.md](../CHANGELOG.md)** · **[v1.2.7 DMG 다운로드](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.7)**.
+> **클로즈드 소스 배포 안내 (2026-12-05)**: **`v1.3.0`**부터 Klipora는 **클로즈드 소스 바이너리 배포**로 전환되었습니다(본 저장소의 공개 소스 코드는 `v1.2.7`에 동결되어 있습니다). 최신 버전(`v1.3.3+`)은 계속해서 **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases)**에서 `.dmg` 설치 파일을 무료로 다운로드하여 사용할 수 있습니다.
+>
+> **최신 릴리스 — `v1.3.3` (2026-12-06)**: **블랙 프레임 없는 프레임 그리드 전환 렌더링**(`1/fps` 공통 양자화, `overlap > transition` 지원, 48kHz 샘플 정밀 `adelay`), **자동/수동 오디오 분리(Detach Audio)**(중복 방지 멱등성, 지연 오디오 PTS 오프셋 유지, PTS 정렬 파형 표시) 탑재 및 `v1.3.0–v1.3.2` 핵심 업데이트 통합(**60종 오리지널 Visual StyleBook**, **전체 58종 FFmpeg `xfade` 전환**, **원클릭 시각 자동 편집 + AI 편집 어시스턴트**, **`-14 LUFS` 방송급 오디오 마스터링**, **Kokoro 82M 영어 TTS**). **[CHANGELOG.md](../CHANGELOG.md)** · **[v1.3.3 DMG 다운로드](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.3)**.
 
-## 실기 데모 영상 (`v1.2.0` 동화 페이퍼크래프트 프로모)
+## 실기 쇼케이스 영상 (`v1.3.2` 60 스타일북 × 멀티트랙 마스터)
 
-*공식 `v1.2.0` 동화 프로모 — `papercraft` 스킬 3D 팝업 페이퍼 디오라마, Colab `10Eros-Max 8-step` 시네마, 실기 AI Agent·멀티트랙 UI 워크스루, 로컬 뉴럴 내레이션 및 오르골 사운드트랙까지 Klipora로 전 과정 제작:*
-**[▶ v1.2.0 영문판 1080p 원본 다운로드](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.2.0/Klipora-Promo-v1.2.0-en-1080p.mp4)** · **[▶ v1.2.0 번체중문판 1080p](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.2.0/Klipora-Promo-v1.2.0-zh-Hant-1080p.mp4)**
+*공식 `v1.3.2` 64초 쇼케이스 필름 — **60종 Visual StyleBook**의 다채로운 비주얼, **MediaTek BreezyVoice** 및 **Kokoro 82M(영어)** 뉴럴 내레이션, Suno 시네마 스코어, **`-14 LUFS` 방송급 오디오 마스터링**, 58종 FFmpeg `xfade` 전환까지 Klipora 내부에서 전 과정 제작:*
 
-https://github.com/user-attachments/assets/e8b7f079-5c4e-4485-b661-e9e10f96c248
+**[⬇ v1.3.2 영문판 1080p 마스터 다운로드 (50 MB)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.3.2/Klipora-Showcase-v1.3.2-en-1080p.mp4)** · **[⬇ v1.3.2 번체중문판 1080p 원본 (66 MB)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.3.2/Klipora-Showcase-v1.3.2-tw-1080p.mp4)**
+
+https://github.com/user-attachments/assets/29eb794a-1d13-460e-93de-09fdf6f1625c
 
 <details>
-<summary>▶ 繁體中文 내레이션 및 자막 버전 보기 (48s)</summary>
+<summary>▶ 繁體中文 내레이션 및 자막 버전 보기 (BreezyVoice · 64s)</summary>
 
-https://github.com/user-attachments/assets/cc1d94fc-a790-42d0-917a-f2ca4bbc4517
+https://github.com/user-attachments/assets/09774bd1-9ddf-43b6-a7ec-a088f1055eeb
 
 </details>
 
 ---
 
-## 인터페이스 미리보기 (`v1.2.0` 실기 캡처)
+## 인터페이스 미리보기 (`v1.3.2` 실기 캡처)
 
 <table>
   <tr>
-    <th width="50%" align="center">"창작" AI Agent 홈 &amp; 로컬 Skills 허브</th>
-    <th width="50%" align="center">AI 이미지·영상 생성 작업 공간 (9 비율·1K–8K·FP8)</th>
+    <th width="50%" align="center">"창작" AI Agent 홈 &amp; 60종 스타일북</th>
+    <th width="50%" align="center">내장 60종 Visual StyleBook (6개 카테고리·오리지널 썸네일)</th>
   </tr>
   <tr>
     <td width="50%" align="center"><img src="screenshots/01-startup-selfcheck.png" alt="창작 AI Agent 홈" width="100%" /></td>
-    <td width="50%" align="center"><img src="screenshots/02-generate-workspace.png" alt="이미지 생성 작업 공간" width="100%" /></td>
+    <td width="50%" align="center"><img src="screenshots/05-visual-stylebook-60.jpg" alt="60종 Visual StyleBook" width="100%" /></td>
   </tr>
   <tr>
-    <th width="50%" align="center">멀티트랙 편집기 (AI 자동 조립 동화 페이퍼크래프트 타임라인)</th>
-    <th width="50%" align="center">구성요소·4단계 설정·5개국어</th>
+    <th width="50%" align="center">멀티트랙 편집기 (원클릭 시각 자동 편집 + AI 편집 어시스턴트)</th>
+    <th width="50%" align="center">AI 이미지·영상 생성 작업 공간 (9 비율·1K–8K·FP8)</th>
   </tr>
   <tr>
     <td width="50%" align="center"><img src="screenshots/03-edit-workspace.png" alt="영상 편집기" width="100%" /></td>
-    <td width="50%" align="center"><img src="screenshots/04-settings-connections.png" alt="구성요소 및 연결 설정" width="100%" /></td>
+    <td width="50%" align="center"><img src="screenshots/02-generate-workspace.png" alt="이미지 생성 작업 공간" width="100%" /></td>
   </tr>
 </table>
 
@@ -64,10 +67,12 @@ https://github.com/user-attachments/assets/cc1d94fc-a790-42d0-917a-f2ca4bbc4517
 ## 주요 기능
 
 - **"창작" AI Agent 홈 & 크로스 Mac 로컬 Skills 허브**: `+` 다중 파일 첨부, **Antigravity / Claude Code / Codex CLI** 전환 및 `Auto` / 계획 확인 모드 지원. `~/.codex/skills`, `~/.agents/skills`, `~/.claude/skills`, `~/.gemini/antigravity/skills`를 동적으로 스캔하고 `papercraft` 결과물을 타임라인에 비파괴로 직접 추가합니다.
-- **로컬 뉴럴 보이스 스튜디오 (`VoiceDesign` + `BreezyVoice` + `Qwen3-TTS`)**: **`Qwen3-TTS 1.7B VoiceDesign`** (MLX 8-bit)으로 텍스트 설명만으로 새 음성을 생성하고 원클릭으로 68 보이스 라이브러리에 저장. **`MediaTek BreezyVoice`**, **`Qwen3-TTS 1.7B Base`**, **`Chatterbox Turbo`** 및 오프라인 **`Breeze-ASR-26`** 자동 자막·보컬 분리 지원.
-- **로컬 우선 AI 이미지·영상 생성**: ComfyUI 네이티브 연동(**`Z-Image Turbo FP8` 16GB 라이트**, `Z-Image Turbo`, `RedCraft 1.5 AIO`, `MOSS-Image BF16`, `Krea-2 Turbo BF16`, `Wan 2.2 14B MoE 4-step`, `LTX-Video 13B`), 하드웨어 권장 사양 배지, **9가지 주요 비율 + `1K / 2K / 4K / 8K` 해상도**, 사용자 정의 `.safetensors` / LoRA 관리.
-- **네이티브 멀티트랙 영상 편집**: **마키 드래그 다중 선택**, 전체 트랙 일괄 리플 삭제, **클립별 독립 오디오 재생**, 14종 전환 효과, 10-bit HEVC / H.264 MP4 내보내기.
-- **Google Colab A100 및 공식 API**: 실행 시 자동 재연결, **L4 / G4 / A100**, 반투명 호버 모델 피커(**`UPD5` / `10Eros-Max 8-step` / `PRISM`**), **60초 자동 연속 연장**, **15분 웜 GPU 유지**, `503` 자동 재시도 및 선택적 OpenAI / Gemini API 지원.
+- **60종 오리지널 Visual StyleBook (`v1.3.0`)**: 6개 카테고리 × 60장 오리지널 썸네일 내장. 생성 모드에서는 단일 선택 프롬프트 주입, 창작 모드에서는 최대 3개 스타일(메인 1 + 보조 2)을 Style Pills로 AI 대화에 전달할 수 있습니다.
+- **원클릭 시각 자동 편집 & 플로팅 AI 편집 어시스턴트 (`v1.3.2`)**: 미디어 라이브러리의 **원클릭 편집** 버튼으로 번호·초 단위가 표시된 **비주얼 컨택트 시트**를 자동 생성하여 무작위 파일명 클립도 멀티모달 AI가 시각적으로 이해하고 자동 배치합니다. 우측 하단 플로팅 **AI 편집 어시스턴트**로 BGM, 내레이션, 템포를 이어서 조정할 수 있습니다.
+- **네이티브 멀티트랙 영상 편집 (전체 58종 FFmpeg `xfade` + 오디오 분리)**: **6개 카테고리 58종 전환**과 **블랙 프레임 없는 프레임 그리드 렌더링**, **자동/수동 오디오 분리(Detach Audio)**, 마키 및 `⌘/Shift` 다중 선택 일괄 조정, 트랙 간 드래그(`V1 ↔ V2` / `A1 ↔ A2`), 독립 영상 페이드 인/아웃, 켜고 끌 수 있는 **방송급 오디오 마스터링(`-14 LUFS` + 보컬 선명화 + BGM 자동 더킹)** 및 10-bit HEVC / H.264 MP4 내보내기를 지원합니다.
+- **로컬 뉴럴 보이스 스튜디오 (`BreezyVoice` + `Kokoro 82M` + `Qwen3-TTS VoiceDesign`)**: Apple Silicon MPS GPU 가속 **`MediaTek BreezyVoice`**, 기본 영어 TTS **`Kokoro 82M`**, 참조 오디오 없이 텍스트로 음성을 설계하는 **`Qwen3-TTS 1.7B VoiceDesign`** (MLX 8-bit), 오프라인 **`Breeze-ASR-26`** 자동 자막·보컬 분리 지원.
+- **로컬 우선 AI 이미지·영상 생성**: ComfyUI 네이티브 연동(**`Z-Image Turbo FP8` 16GB 라이트**, `Z-Image Turbo`, `RedCraft 1.5 AIO`, `MOSS-Image BF16`, `Krea-2 Turbo BF16`, `Wan 2.2 14B MoE 4-step`, `Wan 2.2 5B`, `LTX-Video 13B`), 하드웨어 권장 사양 배지, **9가지 주요 비율 + `1K / 2K / 4K / 8K` 해상도**, 사용자 정의 `.safetensors` / LoRA 관리.
+- **Google Colab A100 및 공식 API**: 실행 시 자동 재연결, **L4 / G4 / A100**, 반투명 호버 모델 피커(**`UPD5` / `10Eros-Max 8-step` / `PRISM`**), **60초 자동 연속 연장**, **15분 웜 GPU 유지**, `503` 자동 재시도 및 선택적 OpenAI / Gemini API 지원(키는 macOS 키체인에만 저장).
 - **개편된 4단계 초기 설정**: 창을 닫아도 백그라운드에서 엔진 설치 및 모델 다운로드(16GB FP8 스타터 팩 포함)가 계속 진행됩니다.
 
 ---
@@ -90,12 +95,12 @@ https://github.com/user-attachments/assets/cc1d94fc-a790-42d0-917a-f2ca4bbc4517
 
 ## 설치 방법
 
-1. [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.2.7)에서 **`Klipora-1.2.7-arm64.dmg`**를 다운로드하고 **Klipora.app**을 **Applications** 폴더로 드래그합니다.
-2. **첫 실행 시 macOS「개인정보 보호 및 보안」에서 허용해 주세요** (오픈소스 미공증 빌드):
+1. [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.3)에서 **`Klipora-1.3.3-arm64.dmg`**를 다운로드하고 **Klipora.app**을 **Applications** 폴더로 드래그합니다.
+2. **첫 실행 시 macOS「개인정보 보호 및 보안」에서 허용해 주세요** (`v1.3.0` 이후 무료 클로즈드 소스 배포 빌드, 로컬 ad-hoc 서명·Apple 미공증):
    - 먼저 **Klipora.app**을 한 번 실행하고 보안 경고가 뜨면 **완료**를 누릅니다 (휴지통으로 이동하지 마세요).
    - **시스템 설정 → 개인정보 보호 및 보안**으로 이동해 아래 **보안** 섹션에서 Klipora 옆의 **확인 없이 열기**를 클릭한 뒤 암호/Touch ID로 인증합니다.
    - *("손상되어 열 수 없음"이 표시되면 터미널에서 `xattr -cr /Applications/Klipora.app`을 실행하세요.)*
-3. Codex 등 AI 코딩 에이전트에 `https://github.com/ZhiDuan-art/Klipora-app`을 전달하고 **[DEPLOY_WITH_AI.md](../DEPLOY_WITH_AI.md)**에 따라 자동 배포할 수도 있습니다.
+3. Codex, Claude Code, Antigravity 등 AI 코딩 에이전트에 `https://github.com/ZhiDuan-art/Klipora-app`을 전달하고 **[DEPLOY_WITH_AI.md](../DEPLOY_WITH_AI.md)**에 따라 자동 배포할 수도 있습니다.
 
 ---
 
