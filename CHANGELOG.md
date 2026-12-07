@@ -12,6 +12,8 @@
   - 依顯存階級統一排列為 **`L4 · 24GB 省額度`** → **`A100 · 40/80GB 均衡`** → **`G4 · 96GB 旗艦 Blackwell`**（消除過去誤認 G4 為低階卡的錯覺），並於選單下方即時顯示架構、VRAM、估算 CU/h 與適用場景。
 - **授權與清單品牌清理（`THIRD_PARTY_NOTICES.md`、`dependency_manifest.json`）**：
   - 將公開授權說明與依賴清單中殘留的舊產品名 `MotionDesk` 統一更新為 `Klipora` / `Klipora.app`，同時依法保留第三方 MIT 開源元件 `Voicebox` 的原始著作權歸屬宣告與技術相容識別鍵。
+- **修復非零起點音訊片段提前於 `00:00` 出聲（`timeline_render.py`）**：
+  - 修正 FFmpeg `adelay` 在靜音延遲影格輸出 `AV_NOPTS_VALUE` 導致後續 `atrim=0:total_duration` 誤刪開頭靜音的問題：於全部 6 處 `adelay` 後緊接 `asetpts=N/SR/TB`，確保空白音軌區間 100% 保持靜音、音訊準時於指定 `timelineStart` 出聲。
 
 ---
 
