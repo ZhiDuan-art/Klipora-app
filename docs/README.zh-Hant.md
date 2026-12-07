@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="banners/klipora-banner-zh-Hant.png" alt="Klipora v1.3.4 橫幅 Banner" width="100%" />
+<img src="banners/klipora-banner-zh-Hant.png" alt="Klipora 2027 橫幅 Banner" width="100%" />
 
-# Klipora
+# Klipora 2027
 
 **專為 Apple Silicon 打造的 AI Agent 創作工作站 × 本機影像生成 × 神經語音 × 多軌影音剪輯**
 
@@ -12,7 +12,7 @@
 
 [![Platform](https://img.shields.io/badge/macOS-14.0%2B%20Apple%20Silicon-111113?style=flat-square)](#硬體需求建議)
 [![Languages](https://img.shields.io/badge/支援語言-繁中%20%7C%20简中%20%7C%20EN%20%7C%20日本語%20%7C%20한국어-4F8BFF?style=flat-square)](#5-國語言在地化)
-[![Release](https://img.shields.io/badge/下載-v1.3.4%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.4)
+[![Release](https://img.shields.io/badge/下載-2027.01%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)
 [![贊助支持](https://img.shields.io/badge/%E8%B4%8A%E5%8A%A9%E6%94%AF%E6%8C%81-%E2%9D%A4%20Portaly-EA4AAA?style=flat-square)](https://portaly.cc/chihtuan)
 [![更新與除錯紀錄](https://img.shields.io/badge/%E6%9B%B4%E6%96%B0%E8%88%87%E9%99%A4%E9%8C%AF%E7%B4%80%E9%8C%84-CHANGELOG-2B2B30?style=flat-square)](../CHANGELOG.md)
 
@@ -20,28 +20,13 @@
 
 ---
 
-> **閉源發行公告（2026-12-05）**：自 **`v1.3.0`** 起，Klipora 轉為**閉源二進位發行**（本倉庫內的公開原始碼停留在 `v1.2.7` 不再更新），所有最新功能與更新均持續透過 **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases)** 提供 `.dmg` 安裝檔免費下載使用。
+> **Klipora 2027（`2027.01`）** — Apple Silicon macOS 免費發行版，請透過 **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)** 下載 `.dmg` 安裝檔。
 >
-> **最新發布 — `v1.3.4`（2026-12-07）**：**Google Colab 智慧搶卡與滿載備援策略**（`412`/`401`/配額錯誤即時中斷不空等、`503` 有限抖動退避、使用者可控「不換卡／僅降級省額度／全機型自動備援」＋CU 安全門檻＋`nvidia-smi` 實際顯卡回報）、**全介面補齊 `L4 (24GB) → A100 (40/80GB) → G4 (96GB 旗艦 Blackwell)` 顯卡規格說明**，並清理授權與清單中的舊產品名（保留第三方 Voicebox MIT 歸屬）；完整承接 `v1.3.3` 零閃黑轉場與音畫分離。查看 **[更新紀錄（CHANGELOG.md）](../CHANGELOG.md)** · **[下載 v1.3.4 DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.4)**。
-
-## 實機宣傳影片（`v1.3.2` 60 風格圖鑑 × 多軌母帶展示版）
-
-*全新 `v1.3.2` 64 秒官方展示片——全程於 Klipora 內完成：採用 **60 種原創視覺風格圖鑑**多風格畫面、**MediaTek BreezyVoice 台灣國語**與 **Kokoro 82M 英文**神經旁白、Suno 電影配樂、**`-14 LUFS` 廣播級音訊母帶化**與 58 種 FFmpeg `xfade` 轉場：*
-
-**[⬇ 下載 v1.3.2 繁體中文 1080p 高畫質原檔 (66 MB)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.3.2/Klipora-Showcase-v1.3.2-tw-1080p.mp4)** · **[⬇ Download v1.3.2 English 1080p Master (50 MB)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.3.2/Klipora-Showcase-v1.3.2-en-1080p.mp4)**
-
-https://github.com/user-attachments/assets/09774bd1-9ddf-43b6-a7ec-a088f1055eeb
-
-<details>
-<summary>▶ Watch English Voiceover Version (英文 Kokoro 82M 配音＋字幕版 · 64s)</summary>
-
-https://github.com/user-attachments/assets/29eb794a-1d13-460e-93de-09fdf6f1625c
-
-</details>
+> **核心亮點**：**全新 Adobe 風格 Klipora 2027 藝術啟動畫面**、**33 位精選國際化聲線（女聲／男聲／兒童／長輩四大類＋全新本機 Qwen3-TTS 試聽）**、**全介面 5 國語言即時切換（978 詞條零重啟）**、**Google Colab 智慧滿載備援與 `L4 / A100 / G4 (96GB 旗艦)` 顯卡規格說明**、**全 58 種零閃黑影格網格轉場**、**自動／手動音畫分離**、**60 種原創視覺風格圖鑑**與**一鍵視覺看圖剪輯**。查看 **[更新紀錄（CHANGELOG.md）](../CHANGELOG.md)** · **[下載 Klipora 2027 (2027.01) DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)**。
 
 ---
 
-## 介面展示（`v1.3.2` 實機截圖）
+## 介面展示（`2027` 實機截圖）
 
 <table>
   <tr>
@@ -53,11 +38,11 @@ https://github.com/user-attachments/assets/29eb794a-1d13-460e-93de-09fdf6f1625c
     <td width="50%" align="center"><img src="screenshots/05-visual-stylebook-60.jpg" alt="60 種視覺風格圖鑑" width="100%" /></td>
   </tr>
   <tr>
-    <th width="50%" align="center">v1.3.2 多軌專業剪輯（一鍵視覺剪輯＋AI 剪輯助理）</th>
+    <th width="50%" align="center">2027 多軌專業剪輯（一鍵視覺剪輯＋AI 剪輯助理）</th>
     <th width="50%" align="center">AI 影像生成工作區（9 種比例・1K–8K・FP8）</th>
   </tr>
   <tr>
-    <td width="50%" align="center"><img src="screenshots/03-edit-workspace.png" alt="v1.3.2 多軌剪輯工作區" width="100%" /></td>
+    <td width="50%" align="center"><img src="screenshots/03-edit-workspace.png" alt="2027 多軌剪輯工作區" width="100%" /></td>
     <td width="50%" align="center"><img src="screenshots/02-generate-workspace.png" alt="生成工作區" width="100%" /></td>
   </tr>
 </table>
@@ -70,8 +55,8 @@ https://github.com/user-attachments/assets/29eb794a-1d13-460e-93de-09fdf6f1625c
   - 開啟即進入一句話創作台，支援 `+` 多檔拖放附件、切換本機 **Antigravity** / **Claude Code** / **Codex CLI** 與 `Auto` / `先確認計畫` 雙模式。
   - **跨機動態偵測本機 Skills**：自動掃描並整合 `~/.codex/skills`、`~/.agents/skills`、`~/.claude/skills`、`~/.gemini/antigravity/skills` 與 Klipora 自訂匯入（資料夾 / ZIP），零寫死個人路徑；原生橋接 `papercraft` 3D 紙雕場景與語音驅動分鏡。
   - **AI Agent 直接操作多軌時間軸**：Agent 可讀取專案軌道快照並安全非破壞性（`append`）將成片、紙雕場景、旁白、配樂與字幕直接放進剪輯時間軸。
-- **60 種原創視覺風格圖鑑（`v1.3.0`）**：內建 6 大分類 × 60 張原創縮圖卡片，生成模式支援單選提示詞注入，創作模式支援多選最多 3 種風格（1 主＋2 輔）以 Style Pills 帶入 AI 對話。
-- **一鍵視覺看圖剪輯與右下角 AI 剪輯助理（`v1.3.2`）**：點擊素材庫「**一鍵剪輯**」自動生成帶編號與秒數的視覺聯絡表（Contact Sheet），讓多模態 AI Agent 看懂隨機命名素材再自動排軌與配轉場，並於右下角浮動「**AI 剪輯助理**」連續調整配樂、旁白與節奏。
+- **60 種原創視覺風格圖鑑（`2027`）**：內建 6 大分類 × 60 張原創縮圖卡片，生成模式支援單選提示詞注入，創作模式支援多選最多 3 種風格（1 主＋2 輔）以 Style Pills 帶入 AI 對話。
+- **一鍵視覺看圖剪輯與右下角 AI 剪輯助理（`2027`）**：點擊素材庫「**一鍵剪輯**」自動生成帶編號與秒數的視覺聯絡表（Contact Sheet），讓多模態 AI Agent 看懂隨機命名素材再自動排軌與配轉場，並於右下角浮動「**AI 剪輯助理**」連續調整配樂、旁白與節奏。
 - **原生多軌專業影音剪輯（全 58 種 FFmpeg `xfade` 轉場＋音畫分離）**：結合 SwiftUI、CoreText 字幕渲染、FFmpeg 與 HyperFrames，支援 **6 大分類 58 種轉場**與**零閃黑影格網格渲染**、**自動／手動音畫分離（Detach Audio）**、框選與 `⌘/Shift` 多選批次調參、跨軌拖曳（`V1 ↔ V2` / `A1 ↔ A2`）、獨立影片淡入淡出，以及可自由開關的**廣播級音訊母帶化（`-14 LUFS`＋人聲提亮＋配樂自動避讓）**與 10-bit HEVC / H.264 MP4 匯出。
 - **本機神經語音工作室（`BreezyVoice` + `Kokoro 82M` + `Qwen3-TTS VoiceDesign`）**：
   - **`MediaTek BreezyVoice`（預設台灣國語）** 支援 Apple Silicon MPS GPU 加速與內建 258 條台灣發音詞典、**`Kokoro 82M`（預設英文）**、**`Qwen3-TTS 1.7B VoiceDesign`（Apple Silicon MLX 8-bit）** 免參考音檔自然語言捏聲，以及離線 **`Breeze-ASR-26`** 台灣國語自動字幕與人聲分離。
@@ -100,9 +85,9 @@ https://github.com/user-attachments/assets/29eb794a-1d13-460e-93de-09fdf6f1625c
 ## 安裝方式
 
 ### 方式一：直接下載 `.dmg` 安裝檔（推薦）
-1. 前往 [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.4) 下載 **`Klipora-1.3.4-arm64.dmg`**。
+1. 前往 [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01) 下載 **`Klipora-2027.01-arm64.dmg`**。
 2. 將 **Klipora.app** 拖曳至 **Applications（應用程式）** 資料夾。
-3. **首次開啟需透過 macOS「隱私權與安全性」允許執行**（自 `v1.3.0` 起為免費下載的閉源發行版本，採本機 ad-hoc 簽章、尚未經 Apple 公證，macOS 15+ 已取消右鍵開啟）：
+3. **首次開啟需透過 macOS「隱私權與安全性」允許執行**（免費發行版，採本機 ad-hoc 簽章、尚未經 Apple 公證，macOS 15+ 已取消右鍵開啟）：
    - 先雙擊開啟一次 **Klipora.app**；跳出「無法打開／未驗證開發者」提示時點「**完成**」（請勿移至垃圾桶）。
    - 開啟 **系統設定 → 隱私權與安全性**，向下捲動至「**安全性**」區塊，點選 Klipora 旁的「**強制打開**」並輸入密碼／指紋即可啟動。
    - *（若系統顯示「已損毀」或想用指令一次解除隔離，也可於終端機執行：）*

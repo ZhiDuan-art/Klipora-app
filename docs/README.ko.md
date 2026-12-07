@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="banners/klipora-banner-ko.png" alt="Klipora v1.3.4 히어로 배너" width="100%" />
+<img src="banners/klipora-banner-ko.png" alt="Klipora 2027 히어로 배너" width="100%" />
 
-# Klipora
+# Klipora 2027
 
 **Apple Silicon용 AI Agent 크리에이티브 스튜디오 × 로컬 이미지 생성 × 뉴럴 보이스 × 멀티트랙 영상 편집**
 
@@ -12,7 +12,7 @@
 
 [![Platform](https://img.shields.io/badge/macOS-14.0%2B%20Apple%20Silicon-111113?style=flat-square)](#권장-사양)
 [![Languages](https://img.shields.io/badge/지원언어-繁中%20%7C%20简中%20%7C%20EN%20%7C%20日本語%20%7C%20한국어-4F8BFF?style=flat-square)](#5개국어-현지화)
-[![Release](https://img.shields.io/badge/다운로드-v1.3.4%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.4)
+[![Release](https://img.shields.io/badge/다운로드-2027.01%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)
 [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4%20Support%20Klipora-EA4AAA?style=flat-square)](https://portaly.cc/chihtuan)
 [![변경 및 디버그 로그](https://img.shields.io/badge/Changelog-Debug%20Log-2B2B30?style=flat-square)](../CHANGELOG.md)
 
@@ -20,28 +20,13 @@
 
 ---
 
-> **클로즈드 소스 배포 안내 (2026-12-05)**: **`v1.3.0`**부터 Klipora는 **클로즈드 소스 바이너리 배포**로 전환되었습니다(본 저장소의 공개 소스 코드는 `v1.2.7`에 동결되어 있습니다). 최신 버전(`v1.3.4+`)은 계속해서 **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases)**에서 `.dmg` 설치 파일을 무료로 다운로드하여 사용할 수 있습니다.
+> **Klipora 2027 (`2027.01`)** — Apple Silicon macOS 무료 릴리스입니다. **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)**에서 `.dmg` 설치 파일을 다운로드하세요.
 >
-> **최신 릴리스 — `v1.3.4` (2026-12-07)**: **Google Colab 스마트 GPU 할당 및 폴백 전략**(`412`/`401`/할당량 부족 즉시 중단, `503` 유한 지터 백오프, 사용자 제어형「지정 고정 / 절약 다운그레이드 / 전체 자동 폴백」+ CU 안전 가드 + `nvidia-smi` 실제 GPU 리포트), **전 UI `L4 (24GB) → A100 (40/80GB) → G4 (96GB 플래그십 Blackwell)` GPU 사양 안내** 및 라이선스 문서 브랜드 정리. **[CHANGELOG.md](../CHANGELOG.md)** · **[v1.3.4 DMG 다운로드](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.4)**.
-
-## 실기 쇼케이스 영상 (`v1.3.2` 60 스타일북 × 멀티트랙 마스터)
-
-*공식 `v1.3.2` 64초 쇼케이스 필름 — **60종 Visual StyleBook**의 다채로운 비주얼, **MediaTek BreezyVoice** 및 **Kokoro 82M(영어)** 뉴럴 내레이션, Suno 시네마 스코어, **`-14 LUFS` 방송급 오디오 마스터링**, 58종 FFmpeg `xfade` 전환까지 Klipora 내부에서 전 과정 제작:*
-
-**[⬇ v1.3.2 영문판 1080p 마스터 다운로드 (50 MB)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.3.2/Klipora-Showcase-v1.3.2-en-1080p.mp4)** · **[⬇ v1.3.2 번체중문판 1080p 원본 (66 MB)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.3.2/Klipora-Showcase-v1.3.2-tw-1080p.mp4)**
-
-https://github.com/user-attachments/assets/29eb794a-1d13-460e-93de-09fdf6f1625c
-
-<details>
-<summary>▶ 繁體中文 내레이션 및 자막 버전 보기 (BreezyVoice · 64s)</summary>
-
-https://github.com/user-attachments/assets/09774bd1-9ddf-43b6-a7ec-a088f1055eeb
-
-</details>
+> **핵심 하이라이트**: **Adobe 스타일 Klipora 2027 아트 스플래시 화면**, **엄선 33종 국제화 보이스(여성/남성/어린이/시니어 + 로컬 Qwen3-TTS 미리듣기)**, **전 UI 5개국어 실시간 전환(978 키)**, **Google Colab 스마트 폴백(`L4 / A100 / G4 96GB`)**, **블랙 프레임 없는 58종 전환**, **자동/수동 오디오 분리**, **60종 Visual StyleBook**, **원클릭 시각 자동 편집**. **[CHANGELOG.md](../CHANGELOG.md)** · **[Klipora 2027 (2027.01) DMG 다운로드](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)**.
 
 ---
 
-## 인터페이스 미리보기 (`v1.3.2` 실기 캡처)
+## 인터페이스 미리보기 (`2027` 실기 캡처)
 
 <table>
   <tr>
@@ -67,8 +52,8 @@ https://github.com/user-attachments/assets/09774bd1-9ddf-43b6-a7ec-a088f1055eeb
 ## 주요 기능
 
 - **"창작" AI Agent 홈 & 크로스 Mac 로컬 Skills 허브**: `+` 다중 파일 첨부, **Antigravity / Claude Code / Codex CLI** 전환 및 `Auto` / 계획 확인 모드 지원. `~/.codex/skills`, `~/.agents/skills`, `~/.claude/skills`, `~/.gemini/antigravity/skills`를 동적으로 스캔하고 `papercraft` 결과물을 타임라인에 비파괴로 직접 추가합니다.
-- **60종 오리지널 Visual StyleBook (`v1.3.0`)**: 6개 카테고리 × 60장 오리지널 썸네일 내장. 생성 모드에서는 단일 선택 프롬프트 주입, 창작 모드에서는 최대 3개 스타일(메인 1 + 보조 2)을 Style Pills로 AI 대화에 전달할 수 있습니다.
-- **원클릭 시각 자동 편집 & 플로팅 AI 편집 어시스턴트 (`v1.3.2`)**: 미디어 라이브러리의 **원클릭 편집** 버튼으로 번호·초 단위가 표시된 **비주얼 컨택트 시트**를 자동 생성하여 무작위 파일명 클립도 멀티모달 AI가 시각적으로 이해하고 자동 배치합니다. 우측 하단 플로팅 **AI 편집 어시스턴트**로 BGM, 내레이션, 템포를 이어서 조정할 수 있습니다.
+- **60종 오리지널 Visual StyleBook (`2027`)**: 6개 카테고리 × 60장 오리지널 썸네일 내장. 생성 모드에서는 단일 선택 프롬프트 주입, 창작 모드에서는 최대 3개 스타일(메인 1 + 보조 2)을 Style Pills로 AI 대화에 전달할 수 있습니다.
+- **원클릭 시각 자동 편집 & 플로팅 AI 편집 어시스턴트 (`2027`)**: 미디어 라이브러리의 **원클릭 편집** 버튼으로 번호·초 단위가 표시된 **비주얼 컨택트 시트**를 자동 생성하여 무작위 파일명 클립도 멀티모달 AI가 시각적으로 이해하고 자동 배치합니다. 우측 하단 플로팅 **AI 편집 어시스턴트**로 BGM, 내레이션, 템포를 이어서 조정할 수 있습니다.
 - **네이티브 멀티트랙 영상 편집 (전체 58종 FFmpeg `xfade` + 오디오 분리)**: **6개 카테고리 58종 전환**과 **블랙 프레임 없는 프레임 그리드 렌더링**, **자동/수동 오디오 분리(Detach Audio)**, 마키 및 `⌘/Shift` 다중 선택 일괄 조정, 트랙 간 드래그(`V1 ↔ V2` / `A1 ↔ A2`), 독립 영상 페이드 인/아웃, 켜고 끌 수 있는 **방송급 오디오 마스터링(`-14 LUFS` + 보컬 선명화 + BGM 자동 더킹)** 및 10-bit HEVC / H.264 MP4 내보내기를 지원합니다.
 - **로컬 뉴럴 보이스 스튜디오 (`BreezyVoice` + `Kokoro 82M` + `Qwen3-TTS VoiceDesign`)**: Apple Silicon MPS GPU 가속 **`MediaTek BreezyVoice`**, 기본 영어 TTS **`Kokoro 82M`**, 참조 오디오 없이 텍스트로 음성을 설계하는 **`Qwen3-TTS 1.7B VoiceDesign`** (MLX 8-bit), 오프라인 **`Breeze-ASR-26`** 자동 자막·보컬 분리 지원.
 - **로컬 우선 AI 이미지·영상 생성**: ComfyUI 네이티브 연동(**`Z-Image Turbo FP8` 16GB 라이트**, `Z-Image Turbo`, `RedCraft 1.5 AIO`, `MOSS-Image BF16`, `Krea-2 Turbo BF16`, `Wan 2.2 14B MoE 4-step`, `Wan 2.2 5B`, `LTX-Video 13B`), 하드웨어 권장 사양 배지, **9가지 주요 비율 + `1K / 2K / 4K / 8K` 해상도**, 사용자 정의 `.safetensors` / LoRA 관리.
@@ -95,8 +80,8 @@ https://github.com/user-attachments/assets/09774bd1-9ddf-43b6-a7ec-a088f1055eeb
 
 ## 설치 방법
 
-1. [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.4)에서 **`Klipora-1.3.4-arm64.dmg`**를 다운로드하고 **Klipora.app**을 **Applications** 폴더로 드래그합니다.
-2. **첫 실행 시 macOS「개인정보 보호 및 보안」에서 허용해 주세요** (`v1.3.0` 이후 무료 클로즈드 소스 배포 빌드, 로컬 ad-hoc 서명·Apple 미공증):
+1. [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)에서 **`Klipora-2027.01-arm64.dmg`**를 다운로드하고 **Klipora.app**을 **Applications** 폴더로 드래그합니다.
+2. **첫 실행 시 macOS「개인정보 보호 및 보안」에서 허용해 주세요** (Apple Silicon 무료 배포 빌드, 로컬 ad-hoc 서명·Apple 미공증):
    - 먼저 **Klipora.app**을 한 번 실행하고 보안 경고가 뜨면 **완료**를 누릅니다 (휴지통으로 이동하지 마세요).
    - **시스템 설정 → 개인정보 보호 및 보안**으로 이동해 아래 **보안** 섹션에서 Klipora 옆의 **확인 없이 열기**를 클릭한 뒤 암호/Touch ID로 인증합니다.
    - *("손상되어 열 수 없음"이 표시되면 터미널에서 `xattr -cr /Applications/Klipora.app`을 실행하세요.)*

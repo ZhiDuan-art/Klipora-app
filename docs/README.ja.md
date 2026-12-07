@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="banners/klipora-banner-ja.png" alt="Klipora v1.3.4 ヒーローバナー" width="100%" />
+<img src="banners/klipora-banner-ja.png" alt="Klipora 2027 ヒーローバナー" width="100%" />
 
-# Klipora
+# Klipora 2027
 
 **Apple Silicon 向け AI Agent クリエイティブスタジオ × ローカル画像生成 × 音声合成 × マルチトラック動画編集**
 
@@ -12,7 +12,7 @@
 
 [![Platform](https://img.shields.io/badge/macOS-14.0%2B%20Apple%20Silicon-111113?style=flat-square)](#推奨動作環境)
 [![Languages](https://img.shields.io/badge/対応言語-繁中%20%7C%20简中%20%7C%20EN%20%7C%20日本語%20%7C%20한국어-4F8BFF?style=flat-square)](#5ヶ国語ローカライズ)
-[![Release](https://img.shields.io/badge/ダウンロード-v1.3.4%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.4)
+[![Release](https://img.shields.io/badge/ダウンロード-2027.01%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)
 [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4%20Support%20Klipora-EA4AAA?style=flat-square)](https://portaly.cc/chihtuan)
 [![更新・デバッグ履歴](https://img.shields.io/badge/Changelog-Debug%20Log-2B2B30?style=flat-square)](../CHANGELOG.md)
 
@@ -20,28 +20,13 @@
 
 ---
 
-> **クローズドソース配布のお知らせ（2026-12-05）**：**`v1.3.0`** より Klipora は**クローズドソースのバイナリ配布**へ移行しました（本リポジトリ内の公開ソースコードは `v1.2.7` で凍結されています）。最新バージョン（`v1.3.4+`）は引き続き **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases)** から `.dmg` インストーラーを無料でダウンロードしてご利用いただけます。
+> **Klipora 2027（`2027.01`）** — Apple Silicon macOS 向け無料リリース版です。**[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)** より `.dmg` をダウンロードしてご利用ください。
 >
-> **最新リリース — `v1.3.4`（2026-12-07）**：**Google Colab スマート GPU 割当＆フォールバック戦略**（`412`/`401`/クォータ不足の即時失敗、`503` の有限ジッターバックオフ、ユーザー制御の「指定固定／省コスト降格のみ／全機種自動フォールバック」＋CU 安全ガード＋`nvidia-smi` 実機レポート）、**全 UI での `L4 (24GB) → A100 (40/80GB) → G4 (96GB フラッグシップ Blackwell)` GPU 仕様表示**、およびライセンス表記のブランド統一。詳細は **[CHANGELOG.md](../CHANGELOG.md)** · **[v1.3.4 DMG をダウンロード](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.4)**。
-
-## 実機デモ動画（`v1.3.2` 60 スタイル図鑑 × マルチトラック・マスター版）
-
-*公式 `v1.3.2` 64 秒ショーケース映像 — **60 種 Visual StyleBook** の多彩なビジュアル、**MediaTek BreezyVoice**・**Kokoro 82M（英語）**のニューラルナレーション、Suno シネマ音楽、**`-14 LUFS` 放送基準オーディオマスタリング**、58 種 FFmpeg `xfade` トランジションまで全工程を Klipora 内で制作：*
-
-**[⬇ v1.3.2 英語版 1080p マスターをダウンロード (50 MB)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.3.2/Klipora-Showcase-v1.3.2-en-1080p.mp4)** · **[⬇ v1.3.2 繁體中文版 1080p 原本 (66 MB)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.3.2/Klipora-Showcase-v1.3.2-tw-1080p.mp4)**
-
-https://github.com/user-attachments/assets/29eb794a-1d13-460e-93de-09fdf6f1625c
-
-<details>
-<summary>▶ 繁體中文ナレーション＆字幕版を見る（BreezyVoice · 64s）</summary>
-
-https://github.com/user-attachments/assets/09774bd1-9ddf-43b6-a7ec-a088f1055eeb
-
-</details>
+> **主なハイライト**：**Adobe 風 Klipora 2027 アート起動画面**、**厳選 33 種の国際化ボイス（女性・男性・子ども・シニア＋ローカル Qwen3-TTS 試聴）**、**全 UI 5 ヶ国語リアルタイム切替（978 語彙）**、**Google Colab スマートフォールバック（`L4 / A100 / G4 96GB`）**、**黒フレームゼロの 58 種トランジション**、**自動／手動オーディオ分離**、**60 種 Visual StyleBook**、**ワンクリック視覚自動編集**。詳細は **[CHANGELOG.md](../CHANGELOG.md)** · **[Klipora 2027 (2027.01) DMG をダウンロード](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)**。
 
 ---
 
-## インターフェース紹介（`v1.3.2` 実機スクリーンショット）
+## インターフェース紹介（`2027` 実機スクリーンショット）
 
 <table>
   <tr>
@@ -67,8 +52,8 @@ https://github.com/user-attachments/assets/09774bd1-9ddf-43b6-a7ec-a088f1055eeb
 ## 主な特徴
 
 - **「作成」AI Agent ホーム＆クロス Mac ローカル Skills ハブ**：`+` マルチファイル添付・**Antigravity / Claude Code / Codex CLI** 切替・`Auto` / 計画確認モードに対応。`~/.codex/skills`・`~/.agents/skills`・`~/.claude/skills`・`~/.gemini/antigravity/skills` を動的スキャンし、`papercraft` などのスキル成果物をタイムラインへ直接非破壊で配置可能。
-- **60 種オリジナル Visual StyleBook（`v1.3.0`）**：6 カテゴリ × 60 枚のオリジナルサムネイルを内蔵。生成モードでは単一選択でプロンプト注入、作成モードでは最大 3 スタイル（メイン 1＋サブ 2）を Style Pills として AI 会話へ渡せます。
-- **ワンクリック視覚自動編集＆フローティング AI 編集アシスタント（`v1.3.2`）**：メディアライブラリの「ワンクリック編集」から番号・秒数付き**ビジュアルコンタクトシート**を自動生成し、ランダムファイル名の素材でもマルチモーダル AI が内容を視覚理解して自動配置。右下のフローティング **AI 編集アシスタント**で BGM・ナレーション・テンポを続けて調整できます。
+- **60 種オリジナル Visual StyleBook（`2027`）**：6 カテゴリ × 60 枚のオリジナルサムネイルを内蔵。生成モードでは単一選択でプロンプト注入、作成モードでは最大 3 スタイル（メイン 1＋サブ 2）を Style Pills として AI 会話へ渡せます。
+- **ワンクリック視覚自動編集＆フローティング AI 編集アシスタント（`2027`）**：メディアライブラリの「ワンクリック編集」から番号・秒数付き**ビジュアルコンタクトシート**を自動生成し、ランダムファイル名の素材でもマルチモーダル AI が内容を視覚理解して自動配置。右下のフローティング **AI 編集アシスタント**で BGM・ナレーション・テンポを続けて調整できます。
 - **ネイティブ・マルチトラック動画編集（全 58 種 FFmpeg `xfade`＋オーディオ分離）**：**6 カテゴリ 58 種トランジション**と**黒フレームゼロのフレームグリッド描画**、**自動／手動オーディオ分離（Detach Audio）**、マーキー＆`⌘/Shift` 複数選択の一括パラメータ調整、トラック間ドラッグ（`V1 ↔ V2` / `A1 ↔ A2`）、独立フェードイン／アウト、オン／オフ可能な**放送基準オーディオマスタリング（`-14 LUFS`＋ボーカル明瞭化＋BGM 自動ダッキング）**、10-bit HEVC / H.264 MP4 書き出しに対応。
 - **ローカル音声スタジオ（`BreezyVoice` + `Kokoro 82M` + `Qwen3-TTS VoiceDesign`）**：Apple Silicon MPS GPU 加速の **`MediaTek BreezyVoice`**、デフォルト英語 TTS **`Kokoro 82M`**、参照音声不要の **`Qwen3-TTS 1.7B VoiceDesign`**（MLX 8-bit）、オフライン **`Breeze-ASR-26`** 自動字幕・ボーカル分離を統合。
 - **ローカル完結の AI 画像・動画生成**：ComfyUI ネイティブ連携（**`Z-Image Turbo FP8` 16GB 軽量版**・`Z-Image Turbo`・`RedCraft 1.5 AIO`・`MOSS-Image BF16`・`Krea-2 Turbo BF16`・`Wan 2.2 14B MoE 4-step`・`Wan 2.2 5B`・`LTX-Video 13B`）、推奨メモリ表示、**9 種類の定番比率＋`1K / 2K / 4K / 8K` 解像度**、カスタム `.safetensors` / LoRA 管理。
@@ -95,8 +80,8 @@ https://github.com/user-attachments/assets/09774bd1-9ddf-43b6-a7ec-a088f1055eeb
 
 ## インストール方法
 
-1. [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.4) から **`Klipora-1.3.4-arm64.dmg`** をダウンロードし、**Klipora.app** を **Applications** へドラッグします。
-2. **初回起動時は macOS の「プライバシーとセキュリティ」から許可してください**（`v1.3.0` 以降の無料クローズドソース配布ビルド、ad-hoc 署名・Apple 未公証のため）：
+1. [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01) から **`Klipora-2027.01-arm64.dmg`** をダウンロードし、**Klipora.app** を **Applications** へドラッグします。
+2. **初回起動時は macOS の「プライバシーとセキュリティ」から許可してください**（Apple Silicon 無料リリース版・ad-hoc 署名・Apple 未公証のため）：
    - まず **Klipora.app** を一度開き、警告ダイアログが出たら「**完了**」をクリックします（ゴミ箱に入れないでください）。
    - **システム設定 → プライバシーとセキュリティ** を開き、下部の「**セキュリティ**」欄にある Klipora 横の「**このまま開く**」をクリックして認証します。
    - *（「壊れているため開けません」と表示される場合は、ターミナルで `xattr -cr /Applications/Klipora.app` を実行してください。）*
