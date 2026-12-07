@@ -26,6 +26,23 @@
 
 ---
 
+## Product Showcase Film (`v1.3.2` — 60-Style Visual StyleBook & Multitrack Master)
+
+*Official `v1.3.2` 64-second showcase film — produced end-to-end inside Klipora with 20+ curated styles from the **60-Style Visual StyleBook**, **MediaTek BreezyVoice** (Taiwan Mandarin) & **Kokoro 82M** (English) neural narration, Suno cinema score, broadcast **`-14 LUFS`** vocal-clarity audio mastering, and 58 FFmpeg `xfade` transitions:*
+
+**[⬇ Download v1.3.2 English 1080p Master (50 MB)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.3.2/Klipora-Showcase-v1.3.2-en-1080p.mp4)** · **[⬇ 下載 v1.3.2 繁體中文配音版 1080p 原檔 (66 MB)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.3.2/Klipora-Showcase-v1.3.2-tw-1080p.mp4)**
+
+https://github.com/user-attachments/assets/29eb794a-1d13-460e-93de-09fdf6f1625c
+
+<details>
+<summary>▶ Watch Traditional Chinese Voiceover Version (繁體中文 BreezyVoice 台灣國語配音＋字幕版 · 64s)</summary>
+
+https://github.com/user-attachments/assets/09774bd1-9ddf-43b6-a7ec-a088f1055eeb
+
+</details>
+
+---
+
 ## Interface Showcase (`2027` Live Captures)
 
 <table>
@@ -34,7 +51,7 @@
     <th width="50%" align="center">Built-In 60-Style Visual StyleBook (6 Categories · Original Thumbnails)</th>
   </tr>
   <tr>
-    <td width="50%" align="center"><img src="docs/screenshots/01-startup-selfcheck.png" alt="Create AI Agent Home" width="100%" /></td>
+    <td width="50%" align="center"><img src="docs/screenshots/en/01-create.png" alt="Create AI Agent Home" width="100%" /></td>
     <td width="50%" align="center"><img src="docs/screenshots/05-visual-stylebook-60.jpg" alt="60-Style Visual StyleBook" width="100%" /></td>
   </tr>
   <tr>
@@ -42,8 +59,8 @@
     <th width="50%" align="center">AI Image &amp; Video Generation Workspace (9 Ratios · 1K–8K · FP8)</th>
   </tr>
   <tr>
-    <td width="50%" align="center"><img src="docs/screenshots/03-edit-workspace.png" alt="2027 Multitrack Edit Workspace" width="100%" /></td>
-    <td width="50%" align="center"><img src="docs/screenshots/02-generate-workspace.png" alt="Generate Workspace" width="100%" /></td>
+    <td width="50%" align="center"><img src="docs/screenshots/en/03-edit.png" alt="2027 Multitrack Edit Workspace" width="100%" /></td>
+    <td width="50%" align="center"><img src="docs/screenshots/en/02-generate.png" alt="Generate Workspace" width="100%" /></td>
   </tr>
 </table>
 

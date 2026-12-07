@@ -26,6 +26,23 @@
 
 ---
 
+## 実機デモ動画（`v1.3.2` 60 スタイル図鑑 × マルチトラック・マスター版）
+
+*公式 `v1.3.2` 64 秒ショーケース映像 — **60 種 Visual StyleBook** の多彩なビジュアル、**MediaTek BreezyVoice**・**Kokoro 82M（英語）**のニューラルナレーション、Suno シネマ音楽、**`-14 LUFS` 放送基準オーディオマスタリング**、58 種 FFmpeg `xfade` トランジションまで全工程を Klipora 内で制作：*
+
+**[⬇ v1.3.2 英語版 1080p マスターをダウンロード (50 MB)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.3.2/Klipora-Showcase-v1.3.2-en-1080p.mp4)** · **[⬇ v1.3.2 繁體中文版 1080p 原本 (66 MB)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.3.2/Klipora-Showcase-v1.3.2-tw-1080p.mp4)**
+
+https://github.com/user-attachments/assets/29eb794a-1d13-460e-93de-09fdf6f1625c
+
+<details>
+<summary>▶ 繁體中文ナレーション＆字幕版を見る（BreezyVoice · 64s）</summary>
+
+https://github.com/user-attachments/assets/09774bd1-9ddf-43b6-a7ec-a088f1055eeb
+
+</details>
+
+---
+
 ## インターフェース紹介（`2027` 実機スクリーンショット）
 
 <table>
@@ -34,7 +51,7 @@
     <th width="50%" align="center">内蔵 60 種 Visual StyleBook（6 カテゴリ・オリジナルサムネイル）</th>
   </tr>
   <tr>
-    <td width="50%" align="center"><img src="screenshots/01-startup-selfcheck.png" alt="作成 AI Agent ホーム" width="100%" /></td>
+    <td width="50%" align="center"><img src="screenshots/ja/01-create.png" alt="作成 AI Agent ホーム" width="100%" /></td>
     <td width="50%" align="center"><img src="screenshots/05-visual-stylebook-60.jpg" alt="60 種 Visual StyleBook" width="100%" /></td>
   </tr>
   <tr>
@@ -42,8 +59,8 @@
     <th width="50%" align="center">AI 画像・動画生成ワークスペース（9 比率・1K–8K・FP8）</th>
   </tr>
   <tr>
-    <td width="50%" align="center"><img src="screenshots/03-edit-workspace.png" alt="動画編集ワークスペース" width="100%" /></td>
-    <td width="50%" align="center"><img src="screenshots/02-generate-workspace.png" alt="画像生成ワークスペース" width="100%" /></td>
+    <td width="50%" align="center"><img src="screenshots/ja/03-edit.png" alt="動画編集ワークスペース" width="100%" /></td>
+    <td width="50%" align="center"><img src="screenshots/ja/02-generate.png" alt="画像生成ワークスペース" width="100%" /></td>
   </tr>
 </table>
 

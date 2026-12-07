@@ -26,6 +26,23 @@
 
 ---
 
+## 실기 쇼케이스 영상 (`v1.3.2` 60 스타일북 × 멀티트랙 마스터)
+
+*공식 `v1.3.2` 64초 쇼케이스 필름 — **60종 Visual StyleBook**의 다채로운 비주얼, **MediaTek BreezyVoice** 및 **Kokoro 82M(영어)** 뉴럴 내레이션, Suno 시네마 스코어, **`-14 LUFS` 방송급 오디오 마스터링**, 58종 FFmpeg `xfade` 전환까지 Klipora 내부에서 전 과정 제작:*
+
+**[⬇ v1.3.2 영문판 1080p 마스터 다운로드 (50 MB)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.3.2/Klipora-Showcase-v1.3.2-en-1080p.mp4)** · **[⬇ v1.3.2 번체중문판 1080p 원본 (66 MB)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.3.2/Klipora-Showcase-v1.3.2-tw-1080p.mp4)**
+
+https://github.com/user-attachments/assets/29eb794a-1d13-460e-93de-09fdf6f1625c
+
+<details>
+<summary>▶ 繁體中文 내레이션 및 자막 버전 보기 (BreezyVoice · 64s)</summary>
+
+https://github.com/user-attachments/assets/09774bd1-9ddf-43b6-a7ec-a088f1055eeb
+
+</details>
+
+---
+
 ## 인터페이스 미리보기 (`2027` 실기 캡처)
 
 <table>
@@ -34,7 +51,7 @@
     <th width="50%" align="center">내장 60종 Visual StyleBook (6개 카테고리·오리지널 썸네일)</th>
   </tr>
   <tr>
-    <td width="50%" align="center"><img src="screenshots/01-startup-selfcheck.png" alt="창작 AI Agent 홈" width="100%" /></td>
+    <td width="50%" align="center"><img src="screenshots/ko/01-create.png" alt="창작 AI Agent 홈" width="100%" /></td>
     <td width="50%" align="center"><img src="screenshots/05-visual-stylebook-60.jpg" alt="60종 Visual StyleBook" width="100%" /></td>
   </tr>
   <tr>
@@ -42,8 +59,8 @@
     <th width="50%" align="center">AI 이미지·영상 생성 작업 공간 (9 비율·1K–8K·FP8)</th>
   </tr>
   <tr>
-    <td width="50%" align="center"><img src="screenshots/03-edit-workspace.png" alt="영상 편집기" width="100%" /></td>
-    <td width="50%" align="center"><img src="screenshots/02-generate-workspace.png" alt="이미지 생성 작업 공간" width="100%" /></td>
+    <td width="50%" align="center"><img src="screenshots/ko/03-edit.png" alt="영상 편집기" width="100%" /></td>
+    <td width="50%" align="center"><img src="screenshots/ko/02-generate.png" alt="이미지 생성 작업 공간" width="100%" /></td>
   </tr>
 </table>
 

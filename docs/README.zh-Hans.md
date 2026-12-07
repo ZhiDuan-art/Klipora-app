@@ -26,6 +26,23 @@
 
 ---
 
+## 实机宣传视频（`v1.3.2` 60 风格图鉴 × 多轨母带展示版）
+
+*全新 `v1.3.2` 64 秒官方展示片——全程于 Klipora 内完成：采用 **60 种原创视觉风格图鉴**多风格画面、**MediaTek BreezyVoice** 与 **Kokoro 82M 英文**神经旁白、Suno 电影配乐、**`-14 LUFS` 广播级音频母带化**与 58 种 FFmpeg `xfade` 转场：*
+
+**[⬇ 下载 v1.3.2 中文 1080p 高画质原档 (66 MB)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.3.2/Klipora-Showcase-v1.3.2-tw-1080p.mp4)** · **[⬇ Download v1.3.2 English 1080p Master (50 MB)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.3.2/Klipora-Showcase-v1.3.2-en-1080p.mp4)**
+
+https://github.com/user-attachments/assets/09774bd1-9ddf-43b6-a7ec-a088f1055eeb
+
+<details>
+<summary>▶ Watch English Voiceover Version (英文 Kokoro 82M 配音＋字幕版 · 64s)</summary>
+
+https://github.com/user-attachments/assets/29eb794a-1d13-460e-93de-09fdf6f1625c
+
+</details>
+
+---
+
 ## 界面展示（`2027` 实机截图）
 
 <table>
@@ -34,7 +51,7 @@
     <th width="50%" align="center">内置 60 种原创视觉风格图鉴（6 大分类・原创缩略图）</th>
   </tr>
   <tr>
-    <td width="50%" align="center"><img src="screenshots/01-startup-selfcheck.png" alt="创作 AI Agent 首页" width="100%" /></td>
+    <td width="50%" align="center"><img src="screenshots/zh-Hans/01-create.png" alt="创作 AI Agent 首页" width="100%" /></td>
     <td width="50%" align="center"><img src="screenshots/05-visual-stylebook-60.jpg" alt="60 种视觉风格图鉴" width="100%" /></td>
   </tr>
   <tr>
@@ -42,8 +59,8 @@
     <th width="50%" align="center">AI 图像生成工作区（9 种比例・1K–8K・FP8）</th>
   </tr>
   <tr>
-    <td width="50%" align="center"><img src="screenshots/03-edit-workspace.png" alt="多轨剪辑工作区" width="100%" /></td>
-    <td width="50%" align="center"><img src="screenshots/02-generate-workspace.png" alt="生成工作区" width="100%" /></td>
+    <td width="50%" align="center"><img src="screenshots/zh-Hans/03-edit.png" alt="多轨剪辑工作区" width="100%" /></td>
+    <td width="50%" align="center"><img src="screenshots/zh-Hans/02-generate.png" alt="生成工作区" width="100%" /></td>
   </tr>
 </table>
 
