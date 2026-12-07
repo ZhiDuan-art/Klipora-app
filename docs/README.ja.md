@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="banners/klipora-banner-ja.png" alt="Klipora v1.3.3 ヒーローバナー" width="100%" />
+<img src="banners/klipora-banner-ja.png" alt="Klipora v1.3.4 ヒーローバナー" width="100%" />
 
 # Klipora
 
@@ -12,7 +12,7 @@
 
 [![Platform](https://img.shields.io/badge/macOS-14.0%2B%20Apple%20Silicon-111113?style=flat-square)](#推奨動作環境)
 [![Languages](https://img.shields.io/badge/対応言語-繁中%20%7C%20简中%20%7C%20EN%20%7C%20日本語%20%7C%20한국어-4F8BFF?style=flat-square)](#5ヶ国語ローカライズ)
-[![Release](https://img.shields.io/badge/ダウンロード-v1.3.3%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.3)
+[![Release](https://img.shields.io/badge/ダウンロード-v1.3.4%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.4)
 [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4%20Support%20Klipora-EA4AAA?style=flat-square)](https://portaly.cc/chihtuan)
 [![更新・デバッグ履歴](https://img.shields.io/badge/Changelog-Debug%20Log-2B2B30?style=flat-square)](../CHANGELOG.md)
 
@@ -20,9 +20,9 @@
 
 ---
 
-> **クローズドソース配布のお知らせ（2026-12-05）**：**`v1.3.0`** より Klipora は**クローズドソースのバイナリ配布**へ移行しました（本リポジトリ内の公開ソースコードは `v1.2.7` で凍結されています）。最新バージョン（`v1.3.3+`）は引き続き **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases)** から `.dmg` インストーラーを無料でダウンロードしてご利用いただけます。
+> **クローズドソース配布のお知らせ（2026-12-05）**：**`v1.3.0`** より Klipora は**クローズドソースのバイナリ配布**へ移行しました（本リポジトリ内の公開ソースコードは `v1.2.7` で凍結されています）。最新バージョン（`v1.3.4+`）は引き続き **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases)** から `.dmg` インストーラーを無料でダウンロードしてご利用いただけます。
 >
-> **最新リリース — `v1.3.3`（2026-12-06）**：**黒フレームゼロのフレームグリッド・トランジション描画**（共通 `1/fps` 量子化、`overlap > transition` 対応、48kHz サンプル精度 `adelay`）、**自動／手動オーディオ分離（Detach Audio）**（冪等性保護、遅延音声ストリームの PTS オフセット保持、PTS 同期波形表示）を搭載。さらに `v1.3.0–v1.3.2` の全機能（**60 種オリジナル Visual StyleBook**、**全 58 種 FFmpeg `xfade` トランジション**、**ワンクリック視覚自動編集＋AI 編集アシスタント**、**`-14 LUFS` 放送基準オーディオマスタリング**、**Kokoro 82M 英語 TTS**）を収録。詳細は **[CHANGELOG.md](../CHANGELOG.md)** · **[v1.3.3 DMG をダウンロード](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.3)**。
+> **最新リリース — `v1.3.4`（2026-12-07）**：**Google Colab スマート GPU 割当＆フォールバック戦略**（`412`/`401`/クォータ不足の即時失敗、`503` の有限ジッターバックオフ、ユーザー制御の「指定固定／省コスト降格のみ／全機種自動フォールバック」＋CU 安全ガード＋`nvidia-smi` 実機レポート）、**全 UI での `L4 (24GB) → A100 (40/80GB) → G4 (96GB フラッグシップ Blackwell)` GPU 仕様表示**、およびライセンス表記のブランド統一。詳細は **[CHANGELOG.md](../CHANGELOG.md)** · **[v1.3.4 DMG をダウンロード](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.4)**。
 
 ## 実機デモ動画（`v1.3.2` 60 スタイル図鑑 × マルチトラック・マスター版）
 
@@ -95,7 +95,7 @@ https://github.com/user-attachments/assets/09774bd1-9ddf-43b6-a7ec-a088f1055eeb
 
 ## インストール方法
 
-1. [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.3) から **`Klipora-1.3.3-arm64.dmg`** をダウンロードし、**Klipora.app** を **Applications** へドラッグします。
+1. [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.4) から **`Klipora-1.3.4-arm64.dmg`** をダウンロードし、**Klipora.app** を **Applications** へドラッグします。
 2. **初回起動時は macOS の「プライバシーとセキュリティ」から許可してください**（`v1.3.0` 以降の無料クローズドソース配布ビルド、ad-hoc 署名・Apple 未公証のため）：
    - まず **Klipora.app** を一度開き、警告ダイアログが出たら「**完了**」をクリックします（ゴミ箱に入れないでください）。
    - **システム設定 → プライバシーとセキュリティ** を開き、下部の「**セキュリティ**」欄にある Klipora 横の「**このまま開く**」をクリックして認証します。

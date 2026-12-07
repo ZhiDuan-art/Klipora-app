@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="banners/klipora-banner-zh-Hant.png" alt="Klipora v1.3.3 橫幅 Banner" width="100%" />
+<img src="banners/klipora-banner-zh-Hant.png" alt="Klipora v1.3.4 橫幅 Banner" width="100%" />
 
 # Klipora
 
@@ -12,7 +12,7 @@
 
 [![Platform](https://img.shields.io/badge/macOS-14.0%2B%20Apple%20Silicon-111113?style=flat-square)](#硬體需求建議)
 [![Languages](https://img.shields.io/badge/支援語言-繁中%20%7C%20简中%20%7C%20EN%20%7C%20日本語%20%7C%20한국어-4F8BFF?style=flat-square)](#5-國語言在地化)
-[![Release](https://img.shields.io/badge/下載-v1.3.3%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.3)
+[![Release](https://img.shields.io/badge/下載-v1.3.4%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.4)
 [![贊助支持](https://img.shields.io/badge/%E8%B4%8A%E5%8A%A9%E6%94%AF%E6%8C%81-%E2%9D%A4%20Portaly-EA4AAA?style=flat-square)](https://portaly.cc/chihtuan)
 [![更新與除錯紀錄](https://img.shields.io/badge/%E6%9B%B4%E6%96%B0%E8%88%87%E9%99%A4%E9%8C%AF%E7%B4%80%E9%8C%84-CHANGELOG-2B2B30?style=flat-square)](../CHANGELOG.md)
 
@@ -22,7 +22,7 @@
 
 > **閉源發行公告（2026-12-05）**：自 **`v1.3.0`** 起，Klipora 轉為**閉源二進位發行**（本倉庫內的公開原始碼停留在 `v1.2.7` 不再更新），所有最新功能與更新均持續透過 **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases)** 提供 `.dmg` 安裝檔免費下載使用。
 >
-> **最新發布 — `v1.3.3`（2026-12-06）**：**零閃黑影格網格轉場渲染**（統一 `1/fps` 影格量化、支援重疊大於轉場與 48kHz 取樣級 `adelay`）、**自動／手動音畫分離（Detach Audio）**（含冪等防護、延遲音軌 PTS 偏移保留與 PTS 對齊波形圖），並整合 `v1.3.0–v1.3.2` 全套升級（**60 種原創視覺風格圖鑑**、**全 58 種 FFmpeg `xfade` 轉場**、**一鍵視覺看圖剪輯＋AI 剪輯助理**、**`-14 LUFS` 廣播級音訊母帶化**、**Kokoro 82M 英文 TTS**）。查看 **[更新紀錄（CHANGELOG.md）](../CHANGELOG.md)** · **[下載 v1.3.3 DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.3)**。
+> **最新發布 — `v1.3.4`（2026-12-07）**：**Google Colab 智慧搶卡與滿載備援策略**（`412`/`401`/配額錯誤即時中斷不空等、`503` 有限抖動退避、使用者可控「不換卡／僅降級省額度／全機型自動備援」＋CU 安全門檻＋`nvidia-smi` 實際顯卡回報）、**全介面補齊 `L4 (24GB) → A100 (40/80GB) → G4 (96GB 旗艦 Blackwell)` 顯卡規格說明**，並清理授權與清單中的舊產品名（保留第三方 Voicebox MIT 歸屬）；完整承接 `v1.3.3` 零閃黑轉場與音畫分離。查看 **[更新紀錄（CHANGELOG.md）](../CHANGELOG.md)** · **[下載 v1.3.4 DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.4)**。
 
 ## 實機宣傳影片（`v1.3.2` 60 風格圖鑑 × 多軌母帶展示版）
 
@@ -100,7 +100,7 @@ https://github.com/user-attachments/assets/29eb794a-1d13-460e-93de-09fdf6f1625c
 ## 安裝方式
 
 ### 方式一：直接下載 `.dmg` 安裝檔（推薦）
-1. 前往 [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.3) 下載 **`Klipora-1.3.3-arm64.dmg`**。
+1. 前往 [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.4) 下載 **`Klipora-1.3.4-arm64.dmg`**。
 2. 將 **Klipora.app** 拖曳至 **Applications（應用程式）** 資料夾。
 3. **首次開啟需透過 macOS「隱私權與安全性」允許執行**（自 `v1.3.0` 起為免費下載的閉源發行版本，採本機 ad-hoc 簽章、尚未經 Apple 公證，macOS 15+ 已取消右鍵開啟）：
    - 先雙擊開啟一次 **Klipora.app**；跳出「無法打開／未驗證開發者」提示時點「**完成**」（請勿移至垃圾桶）。

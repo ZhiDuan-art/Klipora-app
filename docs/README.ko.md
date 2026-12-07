@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="banners/klipora-banner-ko.png" alt="Klipora v1.3.3 히어로 배너" width="100%" />
+<img src="banners/klipora-banner-ko.png" alt="Klipora v1.3.4 히어로 배너" width="100%" />
 
 # Klipora
 
@@ -12,7 +12,7 @@
 
 [![Platform](https://img.shields.io/badge/macOS-14.0%2B%20Apple%20Silicon-111113?style=flat-square)](#권장-사양)
 [![Languages](https://img.shields.io/badge/지원언어-繁中%20%7C%20简中%20%7C%20EN%20%7C%20日本語%20%7C%20한국어-4F8BFF?style=flat-square)](#5개국어-현지화)
-[![Release](https://img.shields.io/badge/다운로드-v1.3.3%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.3)
+[![Release](https://img.shields.io/badge/다운로드-v1.3.4%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.4)
 [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4%20Support%20Klipora-EA4AAA?style=flat-square)](https://portaly.cc/chihtuan)
 [![변경 및 디버그 로그](https://img.shields.io/badge/Changelog-Debug%20Log-2B2B30?style=flat-square)](../CHANGELOG.md)
 
@@ -20,9 +20,9 @@
 
 ---
 
-> **클로즈드 소스 배포 안내 (2026-12-05)**: **`v1.3.0`**부터 Klipora는 **클로즈드 소스 바이너리 배포**로 전환되었습니다(본 저장소의 공개 소스 코드는 `v1.2.7`에 동결되어 있습니다). 최신 버전(`v1.3.3+`)은 계속해서 **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases)**에서 `.dmg` 설치 파일을 무료로 다운로드하여 사용할 수 있습니다.
+> **클로즈드 소스 배포 안내 (2026-12-05)**: **`v1.3.0`**부터 Klipora는 **클로즈드 소스 바이너리 배포**로 전환되었습니다(본 저장소의 공개 소스 코드는 `v1.2.7`에 동결되어 있습니다). 최신 버전(`v1.3.4+`)은 계속해서 **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases)**에서 `.dmg` 설치 파일을 무료로 다운로드하여 사용할 수 있습니다.
 >
-> **최신 릴리스 — `v1.3.3` (2026-12-06)**: **블랙 프레임 없는 프레임 그리드 전환 렌더링**(`1/fps` 공통 양자화, `overlap > transition` 지원, 48kHz 샘플 정밀 `adelay`), **자동/수동 오디오 분리(Detach Audio)**(중복 방지 멱등성, 지연 오디오 PTS 오프셋 유지, PTS 정렬 파형 표시) 탑재 및 `v1.3.0–v1.3.2` 핵심 업데이트 통합(**60종 오리지널 Visual StyleBook**, **전체 58종 FFmpeg `xfade` 전환**, **원클릭 시각 자동 편집 + AI 편집 어시스턴트**, **`-14 LUFS` 방송급 오디오 마스터링**, **Kokoro 82M 영어 TTS**). **[CHANGELOG.md](../CHANGELOG.md)** · **[v1.3.3 DMG 다운로드](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.3)**.
+> **최신 릴리스 — `v1.3.4` (2026-12-07)**: **Google Colab 스마트 GPU 할당 및 폴백 전략**(`412`/`401`/할당량 부족 즉시 중단, `503` 유한 지터 백오프, 사용자 제어형「지정 고정 / 절약 다운그레이드 / 전체 자동 폴백」+ CU 안전 가드 + `nvidia-smi` 실제 GPU 리포트), **전 UI `L4 (24GB) → A100 (40/80GB) → G4 (96GB 플래그십 Blackwell)` GPU 사양 안내** 및 라이선스 문서 브랜드 정리. **[CHANGELOG.md](../CHANGELOG.md)** · **[v1.3.4 DMG 다운로드](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.4)**.
 
 ## 실기 쇼케이스 영상 (`v1.3.2` 60 스타일북 × 멀티트랙 마스터)
 
@@ -95,7 +95,7 @@ https://github.com/user-attachments/assets/09774bd1-9ddf-43b6-a7ec-a088f1055eeb
 
 ## 설치 방법
 
-1. [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.3)에서 **`Klipora-1.3.3-arm64.dmg`**를 다운로드하고 **Klipora.app**을 **Applications** 폴더로 드래그합니다.
+1. [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.4)에서 **`Klipora-1.3.4-arm64.dmg`**를 다운로드하고 **Klipora.app**을 **Applications** 폴더로 드래그합니다.
 2. **첫 실행 시 macOS「개인정보 보호 및 보안」에서 허용해 주세요** (`v1.3.0` 이후 무료 클로즈드 소스 배포 빌드, 로컬 ad-hoc 서명·Apple 미공증):
    - 먼저 **Klipora.app**을 한 번 실행하고 보안 경고가 뜨면 **완료**를 누릅니다 (휴지통으로 이동하지 마세요).
    - **시스템 설정 → 개인정보 보호 및 보안**으로 이동해 아래 **보안** 섹션에서 Klipora 옆의 **확인 없이 열기**를 클릭한 뒤 암호/Touch ID로 인증합니다.

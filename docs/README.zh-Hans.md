@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="banners/klipora-banner-zh-Hans.png" alt="Klipora v1.3.3 横幅 Banner" width="100%" />
+<img src="banners/klipora-banner-zh-Hans.png" alt="Klipora v1.3.4 横幅 Banner" width="100%" />
 
 # Klipora
 
@@ -12,7 +12,7 @@
 
 [![Platform](https://img.shields.io/badge/macOS-14.0%2B%20Apple%20Silicon-111113?style=flat-square)](#硬件需求建议)
 [![Languages](https://img.shields.io/badge/支持语言-繁中%20%7C%20简中%20%7C%20EN%20%7C%20日本語%20%7C%20한국어-4F8BFF?style=flat-square)](#5-国语言本地化)
-[![Release](https://img.shields.io/badge/下载-v1.3.3%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.3)
+[![Release](https://img.shields.io/badge/下载-v1.3.4%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.4)
 [![赞助支持](https://img.shields.io/badge/%E8%B5%9E%E5%8A%A9%E6%94%AF%E6%8C%81-%E2%9D%A4%20Portaly-EA4AAA?style=flat-square)](https://portaly.cc/chihtuan)
 [![更新与除错记录](https://img.shields.io/badge/%E6%9B%B4%E6%96%B0%E4%B8%8E%E9%99%A4%E9%94%99%E8%AE%B0%E5%BD%95-CHANGELOG-2B2B30?style=flat-square)](../CHANGELOG.md)
 
@@ -22,7 +22,7 @@
 
 > **闭源发行公告（2026-12-05）**：自 **`v1.3.0`** 起，Klipora 转为**闭源二进制发行**（本仓库内的公开源代码停留在 `v1.2.7` 不再更新），所有最新功能与更新均持续通过 **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases)** 提供 `.dmg` 安装包免费下载使用。
 >
-> **最新发布 — `v1.3.3`（2026-12-06）**：**零闪黑帧网格转场渲染**（统一 `1/fps` 帧量化、支持重叠大于转场与 48kHz 采样级 `adelay`）、**自动／手动音画分离（Detach Audio）**（含幂等防护、延迟音轨 PTS 偏移保留与 PTS 对齐波形图），并整合 `v1.3.0–v1.3.2` 全套升级（**60 种原创视觉风格图鉴**、**全 58 种 FFmpeg `xfade` 转场**、**一键视觉看图剪辑＋AI 剪辑助理**、**`-14 LUFS` 广播级音频母带化**、**Kokoro 82M 英文 TTS**）。查看 **[更新与除错记录（CHANGELOG.md）](../CHANGELOG.md)** · **[下载 v1.3.3 DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.3)**。
+> **最新发布 — `v1.3.4`（2026-12-07）**：**Google Colab 智能抢卡与满载备援策略**（`412`/`401`/配额错误即时中断、`503` 有限抖动退避、用户可控“不换卡／仅降级省额度／全机型自动备援”＋CU 安全门槛＋`nvidia-smi` 实际显卡回报）、**全界面补齐 `L4 (24GB) → A100 (40/80GB) → G4 (96GB 旗舰 Blackwell)` 显卡规格说明**，并清理授权与清单中的旧产品名；完整承接 `v1.3.3` 零闪黑转场与音画分离。查看 **[更新与除错记录（CHANGELOG.md）](../CHANGELOG.md)** · **[下载 v1.3.4 DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.4)**。
 
 ## 实机宣传视频（`v1.3.2` 60 风格图鉴 × 多轨母带展示版）
 
@@ -95,7 +95,7 @@ https://github.com/user-attachments/assets/29eb794a-1d13-460e-93de-09fdf6f1625c
 
 ## 安装方式
 
-1. 前往 [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.3) 下载 **`Klipora-1.3.3-arm64.dmg`**，将 **Klipora.app** 拖入 **Applications（应用程序）**。
+1. 前往 [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.4) 下载 **`Klipora-1.3.4-arm64.dmg`**，将 **Klipora.app** 拖入 **Applications（应用程序）**。
 2. **首次打开需在 macOS「隐私与安全性」中强制打开**（自 `v1.3.0` 起为免费下载的闭源发行版本，采用本地 ad-hoc 签名、尚未经 Apple 公证，macOS 15+ 已取消右键直接打开）：
    - 先双击打开一次 **Klipora.app**，弹出拦截提示时点“**完成**”（请勿移到废纸篓）。
    - 前往 **系统设置 → 隐私与安全性**，向下滚动至“**安全性**”，点击 Klipora 旁的“**仍要打开**”并验证密码／触控 ID 即可。

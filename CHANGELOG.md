@@ -2,6 +2,19 @@
 
 > **Closed-Source Binary Releases (`v1.3.0+`)**：自 `v1.3.0` 起 Klipora 轉為閉源發行，僅透過 [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases) 提供預編譯 `.dmg` 安裝包，不再推送新版原始碼至公開倉庫。
 
+## v1.3.4 — 2026-12-07 (UTC+8)
+### Smart Colab GPU Fallback Strategy, Clear L4 / A100 / G4 Tier Specs & Brand Notice Cleanup / Colab 智慧搶卡備援策略、L4 / A100 / G4 顯卡規格說明與授權文件品牌清理
+- **Google Colab 智慧搶卡與使用者可控備援策略（`h3run.py`、`worker.py`、`Studio.swift`）**：
+  - 細化錯誤分類：`HTTP 412`（執行中機器過多）、`401/403`（授權失效或條款未確認）、`quota`（額度不足）立即中止並給出明確指引；`503 / 502 / 504 / 429` 或滿載才採有限次數＋隨機抖動退避重試。
+  - 新增「**滿載備援**」選單（預設不自動換卡）：支援 **僅限指定 GPU**、**滿載時僅降級省額度**（絕不自動升貴卡）、**滿載時自動改搶其他可用 GPU**（附帶 CU 安全門檻保護，剩餘 `< 10 CU` 自動跳過 `A100/G4`）。
+  - 熱機沿用（`--reuse`）同步檢查允許的備援機型，開機後即時透過 `nvidia-smi` 回報實際分配的顯卡型號與 VRAM。
+- **全介面補齊 `L4 / A100 / G4` 顯卡等級說明（`Studio.swift`、`KliporaStartupViews.swift`、`PortabilitySetupViews.swift`）**：
+  - 依顯存階級統一排列為 **`L4 · 24GB 省額度`** → **`A100 · 40/80GB 均衡`** → **`G4 · 96GB 旗艦 Blackwell`**（消除過去誤認 G4 為低階卡的錯覺），並於選單下方即時顯示架構、VRAM、估算 CU/h 與適用場景。
+- **授權與清單品牌清理（`THIRD_PARTY_NOTICES.md`、`dependency_manifest.json`）**：
+  - 將公開授權說明與依賴清單中殘留的舊產品名 `MotionDesk` 統一更新為 `Klipora` / `Klipora.app`，同時依法保留第三方 MIT 開源元件 `Voicebox` 的原始著作權歸屬宣告與技術相容識別鍵。
+
+---
+
 ## v1.3.3 — 2026-12-06 (UTC+8)
 ### Zero-Black-Flash Frame-Grid Transition Rendering & Auto/Manual Detach Video Audio / 轉場零閃黑影格網格修復與音畫分離（自動／手動）
 - **徹底修復多軌轉場匯出閃黑與小數秒數交界 1 格黑畫面**：

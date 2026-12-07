@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/banners/klipora-banner-en.png" alt="Klipora v1.3.3 Hero Banner" width="100%" />
+<img src="docs/banners/klipora-banner-en.png" alt="Klipora v1.3.4 Hero Banner" width="100%" />
 
 # Klipora
 
@@ -12,7 +12,7 @@
 
 [![Platform](https://img.shields.io/badge/macOS-14.0%2B%20Apple%20Silicon-111113?style=flat-square)](#hardware-requirements)
 [![Languages](https://img.shields.io/badge/Languages-繁中%20%7C%20简中%20%7C%20EN%20%7C%20日本語%20%7C%20한국어-4F8BFF?style=flat-square)](#5-language-localization)
-[![Release](https://img.shields.io/badge/Release-v1.3.3%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.3)
+[![Release](https://img.shields.io/badge/Release-v1.3.4%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.4)
 [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4%20Support%20Klipora-EA4AAA?style=flat-square)](https://portaly.cc/chihtuan)
 [![Changelog](https://img.shields.io/badge/Changelog-%F0%9F%93%9D%20Debug%20Log-2B2B30?style=flat-square)](CHANGELOG.md)
 
@@ -20,10 +20,10 @@
 
 ---
 
-> **Notice / 閉源發行公告（2026-12-05）：** Starting from **`v1.3.0`**, Klipora transitions to **closed-source binary distribution**. The public source tree in this repository remains frozen at `v1.2.7` for historical reference. All latest versions (`v1.3.3+`) remain freely downloadable and ready to install on Apple Silicon macOS via **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases)**!  
+> **Notice / 閉源發行公告（2026-12-05）：** Starting from **`v1.3.0`**, Klipora transitions to **closed-source binary distribution**. The public source tree in this repository remains frozen at `v1.2.7` for historical reference. All latest versions (`v1.3.4+`) remain freely downloadable and ready to install on Apple Silicon macOS via **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases)**!  
 > **自 `v1.3.0` 起，Klipora 轉為閉源發行**（本倉庫內的公開原始碼停留在 `v1.2.7` 不再更新），所有最新功能與更新均持續透過 **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases)** 提供 `.dmg` 安裝檔免費下載使用。
 >
-> **Latest Release — `v1.3.3` (2026-12-06):** **Zero-Black-Flash Frame-Grid Transition Rendering** (unified `1/fps` frame quantization across chained & unchained clips, `overlap > transition` support, sample-exact `adelay`), **Auto-Detach / Manual Detach Video Audio (`音畫分離`)** with idempotent track management, delayed-audio PTS offset preservation & PTS-aligned waveforms, plus all **`v1.3.0–v1.3.2`** highlights (**60-Style Visual StyleBook**, **58 FFmpeg `xfade` Transitions**, **One-Click Visual Auto-Edit**, **Broadcast `-14 LUFS` Audio Mastering**, **Kokoro 82M English TTS**). See **[Changelog](CHANGELOG.md)** · **[Download v1.3.3 DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.3)**.
+> **Latest Release — `v1.3.4` (2026-12-07):** **Smart Google Colab GPU Allocation & User-Controlled Fallback Strategy** (classified fast-fail on `412`/`401`/quota, finite jittered backoff on `503`, opt-in `None / Downgrade / Any` GPU fallback with CU safety guard & live `nvidia-smi` hardware telemetry), **Clear `L4 (24GB) → A100 (40/80GB) → G4 (96GB Flagship Blackwell)` GPU Tier Descriptions across all UI views**, and **Cleaned Brand Notices (`MotionDesk` → `Klipora`)** — building on `v1.3.3`'s Zero-Black-Flash Transition Rendering & Auto/Manual Detach Video Audio. See **[Changelog](CHANGELOG.md)** · **[Download v1.3.4 DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.4)**.
 
 ## Product Showcase Film (`v1.3.2` — 60-Style Visual StyleBook & Multitrack Master)
 
@@ -110,7 +110,7 @@ Switch languages anytime inside **Setup & Connections** or the **Onboarding Wiza
 ## Installation
 
 ### Option 1 — Download `.dmg` (Recommended)
-1. Download **`Klipora-1.3.3-arm64.dmg`** from [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.3).
+1. Download **`Klipora-1.3.4-arm64.dmg`** from [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/v1.3.4).
 2. Drag **Klipora.app** into **Applications**.
 3. **First-launch macOS Gatekeeper approval** (ad-hoc signed build, not Apple-notarized):
    - Right-click **Klipora.app** → **Open** → **Open** (or go to **System Settings → Privacy & Security → Open Anyway**).
