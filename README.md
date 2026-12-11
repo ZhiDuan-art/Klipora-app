@@ -23,7 +23,13 @@
 
 > **Klipora 2027 (`2027.01`)** — Free Apple Silicon macOS release via **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)** · 📖 **[First-Run 5-Step Setup Guide](docs/GETTING_STARTED.md)**.
 >
-> **Highlights:** **Adobe-Style Klipora 2027 Key-Art Splash Screen**, **33 Curated International Voices** (Female / Male / Kids / Elders with instant local Qwen3-TTS previews), **Complete 5-Language UI (978 keys · live zero-restart switching)**, **Smart Google Colab GPU Fallback (`L4 24GB → A100 40/80GB → G4 96GB Flagship Blackwell`)**, **Zero-Black-Flash Frame-Grid Transitions (58 FFmpeg `xfade`)**, **Auto/Manual Detach Video Audio**, **60-Style Visual StyleBook**, and **One-Click Visual Auto-Edit**. See **[Changelog](CHANGELOG.md)** · **[Download Klipora 2027 (2027.01) DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)**.
+> **Highlights:** **Adobe-Style Klipora 2027 Key-Art Splash Screen**, **33 Curated International Voices** (Female / Male / Kids / Elders with instant local Qwen3-TTS previews), **Complete 5-Language UI (1,340 keys · live zero-restart switching)**, **Smart Google Colab GPU Fallback (`L4 24GB → A100 40/80GB → G4 96GB Flagship Blackwell`)**, **Zero-Black-Flash Frame-Grid Transitions (58 FFmpeg `xfade`)**, **Auto/Manual Detach Video Audio**, **60-Style Visual StyleBook**, and **One-Click Visual Auto-Edit**. See **[Changelog](CHANGELOG.md)** · **[Download Klipora 2027 (2027.01) DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)**.
+
+> [!TIP]
+> ### 📖 First-Run 5-Step Setup Guide · 初次安裝與 5 步驟上手指南
+> New to Klipora? Start here — see what's already bundled vs. optional installs (**FFmpeg** one-click, **Microphone**, **ComfyUI Desktop** for free local generation, and **Google Antigravity** recommended first for all-in-one Google AI Pro + Colab):
+>
+> **[📖 Read Full Guide (English)](docs/GETTING_STARTED.md)** · **[繁體中文指南](docs/GETTING_STARTED.zh-Hant.md)** · **[简体中文指南](docs/GETTING_STARTED.zh-Hans.md)** · **[日本語ガイド](docs/GETTING_STARTED.ja.md)** · **[한국어 가이드](docs/GETTING_STARTED.ko.md)**
 
 ---
 

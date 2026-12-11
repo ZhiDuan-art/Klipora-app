@@ -23,7 +23,13 @@
 
 > **Klipora 2027（`2027.01`）** — Apple Silicon macOS 免费发行版，请通过 **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)** 下载 `.dmg` 安装包 · 📖 **[初次安装与 5 步骤上手指南](GETTING_STARTED.zh-Hans.md)**。
 >
-> **核心亮点**：**全新 Adobe 风格 Klipora 2027 艺术启动画面**、**33 位精选国际化声线（女声／男声／儿童／长辈四大类＋全新本地 Qwen3-TTS 试听）**、**全界面 5 国语言即时切换（978 词条免重启）**、**Google Colab 智能满载备援与 `L4 / A100 / G4 (96GB 旗舰)` 显卡规格说明**、**全 58 种零闪黑帧网格转场**、**自动／手动音画分离**、**60 种原创视觉风格图鉴**与**一键视觉看图剪辑**。查看 **[更新记录（CHANGELOG.md）](../CHANGELOG.md)** · **[下载 Klipora 2027 (2027.01) DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)**。
+> **核心亮点**：**全新 Adobe 风格 Klipora 2027 艺术启动画面**、**33 位精选国际化声线（女声／男声／儿童／长辈四大类＋全新本地 Qwen3-TTS 试听）**、**全界面 5 国语言即时切换（1,340 词条免重启）**、**Google Colab 智能满载备援与 `L4 / A100 / G4 (96GB 旗舰)` 显卡规格说明**、**全 58 种零闪黑帧网格转场**、**自动／手动音画分离**、**60 种原创视觉风格图鉴**与**一键视觉看图剪辑**。查看 **[更新记录（CHANGELOG.md）](../CHANGELOG.md)** · **[下载 Klipora 2027 (2027.01) DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)**。
+
+> [!TIP]
+> ### 📖 初次安装与 5 步骤上手指南
+> 第一次使用 Klipora？这里一次看懂内置组件与选装项目（**FFmpeg 一键安装**、**麦克风权限**、本机生图必备 **ComfyUI Desktop**，以及首推 **Google Antigravity** 一站整合 Google AI Pro＋Colab）：
+>
+> **[📖 阅读完整简体中文上手指南](GETTING_STARTED.zh-Hans.md)** · **[繁體中文](GETTING_STARTED.zh-Hant.md)** · **[English](GETTING_STARTED.md)** · **[日本語](GETTING_STARTED.ja.md)** · **[한국어](GETTING_STARTED.ko.md)**
 
 ---
 

@@ -23,7 +23,13 @@
 
 > **Klipora 2027 (`2027.01`)** — Apple Silicon macOS 무료 릴리스입니다. **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)**에서 `.dmg` 설치 파일을 다운로드하세요 · 📖 **[처음 설치 및 5단계 시작 가이드](GETTING_STARTED.ko.md)**。
 >
-> **핵심 하이라이트**: **Adobe 스타일 Klipora 2027 아트 스플래시 화면**, **엄선 33종 국제화 보이스(여성/남성/어린이/시니어 + 로컬 Qwen3-TTS 미리듣기)**, **전 UI 5개국어 실시간 전환(978 키)**, **Google Colab 스마트 폴백(`L4 / A100 / G4 96GB`)**, **블랙 프레임 없는 58종 전환**, **자동/수동 오디오 분리**, **60종 Visual StyleBook**, **원클릭 시각 자동 편집**. **[CHANGELOG.md](../CHANGELOG.md)** · **[Klipora 2027 (2027.01) DMG 다운로드](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)**.
+> **핵심 하이라이트**: **Adobe 스타일 Klipora 2027 아트 스플래시 화면**, **엄선 33종 국제화 보이스(여성/남성/어린이/시니어 + 로컬 Qwen3-TTS 미리듣기)**, **전 UI 5개국어 실시간 전환(1,340 키)**, **Google Colab 스마트 폴백(`L4 / A100 / G4 96GB`)**, **블랙 프레임 없는 58종 전환**, **자동/수동 오디오 분리**, **60종 Visual StyleBook**, **원클릭 시각 자동 편집**. **[CHANGELOG.md](../CHANGELOG.md)** · **[Klipora 2027 (2027.01) DMG 다운로드](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)**.
+
+> [!TIP]
+> ### 📖 처음 설치 및 5단계 시작 가이드
+> Klipora가 처음이신가요? 내장 구성 요소와 선택 설치 항목(**FFmpeg 원클릭 설치**, **마이크 권한**, 로컬 생성용 **ComfyUI Desktop**, Google AI Pro+Colab 통합 추천 **Google Antigravity**)을 한눈에 정리했습니다:
+>
+> **[📖 한국어 시작 가이드 읽기](GETTING_STARTED.ko.md)** · **[English](GETTING_STARTED.md)** · **[繁體中文](GETTING_STARTED.zh-Hant.md)** · **[简体中文](GETTING_STARTED.zh-Hans.md)** · **[日本語](GETTING_STARTED.ja.md)**
 
 ---
 

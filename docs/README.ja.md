@@ -23,7 +23,13 @@
 
 > **Klipora 2027（`2027.01`）** — Apple Silicon macOS 向け無料リリース版です。**[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)** より `.dmg` をダウンロードしてご利用ください · 📖 **[初回インストール＆5 ステップ導入ガイド](GETTING_STARTED.ja.md)**。
 >
-> **主なハイライト**：**Adobe 風 Klipora 2027 アート起動画面**、**厳選 33 種の国際化ボイス（女性・男性・子ども・シニア＋ローカル Qwen3-TTS 試聴）**、**全 UI 5 ヶ国語リアルタイム切替（978 語彙）**、**Google Colab スマートフォールバック（`L4 / A100 / G4 96GB`）**、**黒フレームゼロの 58 種トランジション**、**自動／手動オーディオ分離**、**60 種 Visual StyleBook**、**ワンクリック視覚自動編集**。詳細は **[CHANGELOG.md](../CHANGELOG.md)** · **[Klipora 2027 (2027.01) DMG をダウンロード](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)**。
+> **主なハイライト**：**Adobe 風 Klipora 2027 アート起動画面**、**厳選 33 種の国際化ボイス（女性・男性・子ども・シニア＋ローカル Qwen3-TTS 試聴）**、**全 UI 5 ヶ国語リアルタイム切替（1,340 語彙）**、**Google Colab スマートフォールバック（`L4 / A100 / G4 96GB`）**、**黒フレームゼロの 58 種トランジション**、**自動／手動オーディオ分離**、**60 種 Visual StyleBook**、**ワンクリック視覚自動編集**。詳細は **[CHANGELOG.md](../CHANGELOG.md)** · **[Klipora 2027 (2027.01) DMG をダウンロード](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)**。
+
+> [!TIP]
+> ### 📖 初回インストール＆5 ステップ導入ガイド
+> 初めての方はまずこちらへ。同梱済みツールと任意導入（**FFmpeg ワンクリック導入**・**マイク権限**・ローカル生成向け **ComfyUI Desktop**・Google AI Pro＋Colab 一括対応の **Google Antigravity** 推奨）をまとめて解説：
+>
+> **[📖 日本語ガイドを読む](GETTING_STARTED.ja.md)** · **[English](GETTING_STARTED.md)** · **[繁體中文](GETTING_STARTED.zh-Hant.md)** · **[简体中文](GETTING_STARTED.zh-Hans.md)** · **[한국어](GETTING_STARTED.ko.md)**
 
 ---
 
