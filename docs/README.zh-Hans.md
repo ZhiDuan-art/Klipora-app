@@ -15,7 +15,8 @@
 [![Release](https://img.shields.io/badge/下载-2027.01%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)
 [![初次安装引导](https://img.shields.io/badge/%E5%88%9D%E6%AC%A1%E5%AE%89%E8%A3%85-5%20%E6%AD%A5%E9%AA%A4%E4%B8%8A%E6%89%8B%E6%8C%87%E5%8D%97-2A364C?style=flat-square)](GETTING_STARTED.zh-Hans.md)
 [![赞助支持](https://img.shields.io/badge/%E8%B5%9E%E5%8A%A9%E6%94%AF%E6%8C%81-%E2%9D%A4%20Portaly-EA4AAA?style=flat-square)](https://portaly.cc/chihtuan)
-[![更新与除错记录](https://img.shields.io/badge/%E6%9B%B4%E6%96%B0%E4%B8%8E%E9%99%A4%E9%94%99%E8%AE%B0%E5%BD%95-CHANGELOG-2B2B30?style=flat-square)](../CHANGELOG.md)
+[![更新记录](https://img.shields.io/badge/%E6%9B%B4%E6%96%B0%E8%AE%B0%E5%BD%95-Release%20Notes-2B2B30?style=flat-square)](../CHANGELOG.md)
+[![安全与隐私](https://img.shields.io/badge/%E5%AE%89%E5%85%A8%E4%B8%8E%E9%9A%90%E7%A7%81-SECURITY-26372F?style=flat-square)](../SECURITY.md)
 
 </div>
 

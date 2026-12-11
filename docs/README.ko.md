@@ -15,7 +15,8 @@
 [![Release](https://img.shields.io/badge/다운로드-2027.01%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)
 [![처음 설치 가이드](https://img.shields.io/badge/%EC%B2%98%EC%9D%8C%20%EC%84%A4%EC%B9%98-5%EB%8B%A8%EA%B3%84%20%EA%B0%80%EC%9D%B4%EB%93%9C-2A364C?style=flat-square)](GETTING_STARTED.ko.md)
 [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4%20Support%20Klipora-EA4AAA?style=flat-square)](https://portaly.cc/chihtuan)
-[![변경 및 디버그 로그](https://img.shields.io/badge/Changelog-Debug%20Log-2B2B30?style=flat-square)](../CHANGELOG.md)
+[![릴리스 노트](https://img.shields.io/badge/Release%20Notes-CHANGELOG-2B2B30?style=flat-square)](../CHANGELOG.md)
+[![보안 정책](https://img.shields.io/badge/Security-Local--First-26372F?style=flat-square)](../SECURITY.md)
 
 </div>
 

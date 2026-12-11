@@ -15,7 +15,8 @@
 [![Release](https://img.shields.io/badge/Release-2027.01%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)
 [![Getting Started](https://img.shields.io/badge/Guide-First--Run%20Setup-2A364C?style=flat-square)](docs/GETTING_STARTED.md)
 [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4%20Support%20Klipora-EA4AAA?style=flat-square)](https://portaly.cc/chihtuan)
-[![Changelog](https://img.shields.io/badge/Changelog-%F0%9F%93%9D%20Debug%20Log-2B2B30?style=flat-square)](CHANGELOG.md)
+[![Changelog](https://img.shields.io/badge/Release%20Notes-CHANGELOG-2B2B30?style=flat-square)](CHANGELOG.md)
+[![Security](https://img.shields.io/badge/Security-Local--First%20%26%20Keychain-26372F?style=flat-square)](SECURITY.md)
 
 </div>
 

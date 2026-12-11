@@ -1,8 +1,8 @@
-# Install Klipora with an AI Agent (Codex / Claude Code / Antigravity)
+# Install Klipora with an AI Agent (Antigravity / Codex / Claude Code)
 
-> **Klipora is distributed as a prebuilt, closed-source macOS app starting from `v1.3.0`.**
-> The source tree in this repository is frozen at `v1.2.7` for historical reference only.
-> **AI agents must NOT build from source.** Install the latest prebuilt `.dmg` from GitHub Releases instead.
+> **Klipora is distributed as a prebuilt macOS Apple Silicon app via [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases).**
+> **AI agents must install only the official prebuilt `.dmg` and verify its `SHA256SUMS` checksum.**
+> See [SECURITY.md](SECURITY.md) for Klipora's local-first privacy, Keychain credential handling, and release integrity policy.
 
 This guide lets any user hand this repository URL to an AI coding assistant and have it install the latest **Klipora** on macOS (Apple Silicon).
 
@@ -52,7 +52,7 @@ ditto "$MNT/Klipora.app" /Applications/Klipora.app
 hdiutil detach "$MNT"
 ```
 
-If `/Applications/Klipora.app` already exists, ask the user before replacing it. User projects and settings live in `~/Library/Application Support/Klipora` and are not touched by reinstalling.
+If `/Applications/Klipora.app` already exists, ask the user before replacing it. User projects, models, and settings live in `~/Library/Application Support/Klipora` and are not touched by reinstalling.
 
 ## 5. First Launch
 
@@ -60,14 +60,14 @@ If `/Applications/Klipora.app` already exists, ask the user before replacing it.
 open /Applications/Klipora.app
 ```
 
-If macOS says the developer cannot be verified, tell the user to **right-click Klipora.app → Open → Open**, or go to **System Settings → Privacy & Security → Open Anyway**. Do not try to disable Gatekeeper or other system security settings on the user's behalf.
+If macOS says the developer cannot be verified, tell the user to **right-click `Klipora.app` → Open → Open**, or go to **System Settings → Privacy & Security → Open Anyway**. Do not disable Gatekeeper or run quarantine-stripping commands on the user's behalf.
 
-On first launch Klipora runs a component self-check and opens a 4-step setup guide (Traditional Chinese / Simplified Chinese / English / Japanese / Korean). Optional components such as FFmpeg, ComfyUI, and voice/image models are installed from inside the app, only after the user selects them.
+On first launch Klipora opens a **5-step onboarding wizard** (Traditional Chinese / Simplified Chinese / English / Japanese / Korean). Optional components such as FFmpeg, Microphone access, ComfyUI Desktop integration, local models, and Google Colab are configured from inside the app only after the user chooses them. See [First-Run 5-Step Setup Guide](docs/GETTING_STARTED.md).
 
 ## Safety Rules for AI Agents
 
 - Install only from the official Releases of `ZhiDuan-art/Klipora-app`, and always verify `SHA256SUMS`.
-- Never build from the frozen `work/` source tree; it is not the current version.
+- Never disable Gatekeeper or alter system security settings on the user's behalf.
 - Never auto-download multi-GB models without explicit user selection and a free-disk check.
 - Never store API keys in JSON/env files; use Klipora's macOS Keychain settings UI.
-- Never move `.app` bundles to Trash on Macs with AppCleaner SmartDelete enabled.
+- Never move `.app` bundles to Trash on Macs with AppCleaner SmartDelete enabled (replace directly via `ditto`).
