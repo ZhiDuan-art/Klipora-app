@@ -13,6 +13,7 @@
 [![Platform](https://img.shields.io/badge/macOS-14.0%2B%20Apple%20Silicon-111113?style=flat-square)](#硬件需求建议)
 [![Languages](https://img.shields.io/badge/支持语言-繁中%20%7C%20简中%20%7C%20EN%20%7C%20日本語%20%7C%20한국어-4F8BFF?style=flat-square)](#5-国语言本地化)
 [![Release](https://img.shields.io/badge/下载-2027.01%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)
+[![初次安装引导](https://img.shields.io/badge/%E5%88%9D%E6%AC%A1%E5%AE%89%E8%A3%85-5%20%E6%AD%A5%E9%AA%A4%E4%B8%8A%E6%89%8B%E6%8C%87%E5%8D%97-2A364C?style=flat-square)](GETTING_STARTED.zh-Hans.md)
 [![赞助支持](https://img.shields.io/badge/%E8%B5%9E%E5%8A%A9%E6%94%AF%E6%8C%81-%E2%9D%A4%20Portaly-EA4AAA?style=flat-square)](https://portaly.cc/chihtuan)
 [![更新与除错记录](https://img.shields.io/badge/%E6%9B%B4%E6%96%B0%E4%B8%8E%E9%99%A4%E9%94%99%E8%AE%B0%E5%BD%95-CHANGELOG-2B2B30?style=flat-square)](../CHANGELOG.md)
 
@@ -20,7 +21,7 @@
 
 ---
 
-> **Klipora 2027（`2027.01`）** — Apple Silicon macOS 免费发行版，请通过 **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)** 下载 `.dmg` 安装包。
+> **Klipora 2027（`2027.01`）** — Apple Silicon macOS 免费发行版，请通过 **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)** 下载 `.dmg` 安装包 · 📖 **[初次安装与 5 步骤上手指南](GETTING_STARTED.zh-Hans.md)**。
 >
 > **核心亮点**：**全新 Adobe 风格 Klipora 2027 艺术启动画面**、**33 位精选国际化声线（女声／男声／儿童／长辈四大类＋全新本地 Qwen3-TTS 试听）**、**全界面 5 国语言即时切换（978 词条免重启）**、**Google Colab 智能满载备援与 `L4 / A100 / G4 (96GB 旗舰)` 显卡规格说明**、**全 58 种零闪黑帧网格转场**、**自动／手动音画分离**、**60 种原创视觉风格图鉴**与**一键视觉看图剪辑**。查看 **[更新记录（CHANGELOG.md）](../CHANGELOG.md)** · **[下载 Klipora 2027 (2027.01) DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)**。
 

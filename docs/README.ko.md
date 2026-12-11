@@ -13,6 +13,7 @@
 [![Platform](https://img.shields.io/badge/macOS-14.0%2B%20Apple%20Silicon-111113?style=flat-square)](#권장-사양)
 [![Languages](https://img.shields.io/badge/지원언어-繁中%20%7C%20简中%20%7C%20EN%20%7C%20日本語%20%7C%20한국어-4F8BFF?style=flat-square)](#5개국어-현지화)
 [![Release](https://img.shields.io/badge/다운로드-2027.01%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)
+[![처음 설치 가이드](https://img.shields.io/badge/%EC%B2%98%EC%9D%8C%20%EC%84%A4%EC%B9%98-5%EB%8B%A8%EA%B3%84%20%EA%B0%80%EC%9D%B4%EB%93%9C-2A364C?style=flat-square)](GETTING_STARTED.ko.md)
 [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4%20Support%20Klipora-EA4AAA?style=flat-square)](https://portaly.cc/chihtuan)
 [![변경 및 디버그 로그](https://img.shields.io/badge/Changelog-Debug%20Log-2B2B30?style=flat-square)](../CHANGELOG.md)
 
@@ -20,7 +21,7 @@
 
 ---
 
-> **Klipora 2027 (`2027.01`)** — Apple Silicon macOS 무료 릴리스입니다. **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)**에서 `.dmg` 설치 파일을 다운로드하세요.
+> **Klipora 2027 (`2027.01`)** — Apple Silicon macOS 무료 릴리스입니다. **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)**에서 `.dmg` 설치 파일을 다운로드하세요 · 📖 **[처음 설치 및 5단계 시작 가이드](GETTING_STARTED.ko.md)**。
 >
 > **핵심 하이라이트**: **Adobe 스타일 Klipora 2027 아트 스플래시 화면**, **엄선 33종 국제화 보이스(여성/남성/어린이/시니어 + 로컬 Qwen3-TTS 미리듣기)**, **전 UI 5개국어 실시간 전환(978 키)**, **Google Colab 스마트 폴백(`L4 / A100 / G4 96GB`)**, **블랙 프레임 없는 58종 전환**, **자동/수동 오디오 분리**, **60종 Visual StyleBook**, **원클릭 시각 자동 편집**. **[CHANGELOG.md](../CHANGELOG.md)** · **[Klipora 2027 (2027.01) DMG 다운로드](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)**.
 

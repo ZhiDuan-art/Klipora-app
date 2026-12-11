@@ -13,6 +13,7 @@
 [![Platform](https://img.shields.io/badge/macOS-14.0%2B%20Apple%20Silicon-111113?style=flat-square)](#hardware-requirements)
 [![Languages](https://img.shields.io/badge/Languages-繁中%20%7C%20简中%20%7C%20EN%20%7C%20日本語%20%7C%20한국어-4F8BFF?style=flat-square)](#5-language-localization)
 [![Release](https://img.shields.io/badge/Release-2027.01%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)
+[![Getting Started](https://img.shields.io/badge/Guide-First--Run%20Setup-2A364C?style=flat-square)](docs/GETTING_STARTED.md)
 [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4%20Support%20Klipora-EA4AAA?style=flat-square)](https://portaly.cc/chihtuan)
 [![Changelog](https://img.shields.io/badge/Changelog-%F0%9F%93%9D%20Debug%20Log-2B2B30?style=flat-square)](CHANGELOG.md)
 
@@ -20,7 +21,7 @@
 
 ---
 
-> **Klipora 2027 (`2027.01`)** — Free Apple Silicon macOS release via **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)**.
+> **Klipora 2027 (`2027.01`)** — Free Apple Silicon macOS release via **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)** · 📖 **[First-Run 5-Step Setup Guide](docs/GETTING_STARTED.md)**.
 >
 > **Highlights:** **Adobe-Style Klipora 2027 Key-Art Splash Screen**, **33 Curated International Voices** (Female / Male / Kids / Elders with instant local Qwen3-TTS previews), **Complete 5-Language UI (978 keys · live zero-restart switching)**, **Smart Google Colab GPU Fallback (`L4 24GB → A100 40/80GB → G4 96GB Flagship Blackwell`)**, **Zero-Black-Flash Frame-Grid Transitions (58 FFmpeg `xfade`)**, **Auto/Manual Detach Video Audio**, **60-Style Visual StyleBook**, and **One-Click Visual Auto-Edit**. See **[Changelog](CHANGELOG.md)** · **[Download Klipora 2027 (2027.01) DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)**.
 
