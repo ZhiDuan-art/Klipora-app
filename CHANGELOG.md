@@ -1,5 +1,16 @@
 # Klipora 2027 — Release Notes / 更新紀錄
 
+## 2027.01.1 — Creative History, Live Agent Presence & Bundled Skills (2026-12-14)
+
+### Creative Workspace & Multi-Agent Presence
+- **Persistent Conversation History Sidebar**: Added a collapsible left-hand **Conversation History** sidebar in the Create workspace with `Active` / `Archived` tabs, New Chat, Rename, Archive/Unarchive, and safe Delete (never deletes generated media in `Jobs/`).
+- **Legacy History Migration & In-Chat Media Thumbnails**: Automatically migrates prior `AgentSessions` conversations, preserves original conversation start timestamps (`yyyy/MM/dd HH:mm`) without modifying dates on view-only open, and renders clickable image and video thumbnails directly inside chat bubbles (including automatic session-folder fallback discovery).
+- **Multi-Agent Cursor Presence Overlay**: Built an original, non-interactive SwiftUI multi-agent cursor overlay across the Create workspace and Multitrack Editor canvas so users can follow active AI editing and generation steps in real time, with macOS Reduce Motion / video-playback throttling and a one-click toggle.
+
+### Bundled Creative Skills & Localization
+- **Bundled Read-Only Skills**: Added built-in `banana3-25d-parallax` (2.5D depth-parallax animation workflow, MIT) and `logo-design` (logo design skill with 1,432 reference brand SVGs, MIT + full `TRADEMARKS.md` notice in **Settings → About & Licenses**), auto-discovered from `Contents/Resources/skills/`.
+- **5-Language UI (1,375 keys)**: Expanded and verified 0 missing keys, 0 duplicates, and 0 placeholder mismatches across Traditional Chinese, Simplified Chinese, English, Japanese, and Korean.
+
 ## 2027.01 — Klipora 2027 Launch Edition (2026-12-11)
 
 ### Interface Redesign & First-Run Onboarding (Wave 1)

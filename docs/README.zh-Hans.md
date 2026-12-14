@@ -12,7 +12,7 @@
 
 [![Platform](https://img.shields.io/badge/macOS-14.0%2B%20Apple%20Silicon-111113?style=flat-square)](#硬件需求建议)
 [![Languages](https://img.shields.io/badge/支持语言-繁中%20%7C%20简中%20%7C%20EN%20%7C%20日本語%20%7C%20한국어-4F8BFF?style=flat-square)](#5-国语言本地化)
-[![Release](https://img.shields.io/badge/下载-2027.01%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)
+[![Release](https://img.shields.io/badge/下载-2027.01.1%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.1)
 [![初次安装引导](https://img.shields.io/badge/%E5%88%9D%E6%AC%A1%E5%AE%89%E8%A3%85-5%20%E6%AD%A5%E9%AA%A4%E4%B8%8A%E6%89%8B%E6%8C%87%E5%8D%97-2A364C?style=flat-square)](GETTING_STARTED.zh-Hans.md)
 [![赞助支持](https://img.shields.io/badge/%E8%B5%9E%E5%8A%A9%E6%94%AF%E6%8C%81-%E2%9D%A4%20Portaly-EA4AAA?style=flat-square)](https://portaly.cc/chihtuan)
 [![更新记录](https://img.shields.io/badge/%E6%9B%B4%E6%96%B0%E8%AE%B0%E5%BD%95-Release%20Notes-2B2B30?style=flat-square)](../CHANGELOG.md)
@@ -22,9 +22,9 @@
 
 ---
 
-> **Klipora 2027（`2027.01`）** — Apple Silicon macOS 免费发行版，请通过 **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)** 下载 `.dmg` 安装包 · 📖 **[初次安装与 5 步骤上手指南](GETTING_STARTED.zh-Hans.md)**。
+> **Klipora 2027（`2027.01.1`）** — Apple Silicon macOS 免费发行版，请通过 **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.1)** 下载 `.dmg` 安装包 · 📖 **[初次安装与 5 步骤上手指南](GETTING_STARTED.zh-Hans.md)**。
 >
-> **核心亮点**：**全新 Adobe 风格 Klipora 2027 艺术启动画面**、**33 位精选国际化声线（女声／男声／儿童／长辈四大类＋全新本地 Qwen3-TTS 试听）**、**全界面 5 国语言即时切换（1,340 词条免重启）**、**Google Colab 智能满载备援与 `L4 / A100 / G4 (96GB 旗舰)` 显卡规格说明**、**全 58 种零闪黑帧网格转场**、**自动／手动音画分离**、**60 种原创视觉风格图鉴**与**一键视觉看图剪辑**。查看 **[更新记录（CHANGELOG.md）](../CHANGELOG.md)** · **[下载 Klipora 2027 (2027.01) DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)**。
+> **核心亮点**：**创作页持久化对话记录与对话内图片／视频缩略图预览**、**原生多 Agent 实时动态光标反馈**、**内置 2.5D 视差动画与 Logo 设计 Skill**、**33 位精选国际化声线（本地 Qwen3-TTS 实时试听）**、**全界面 5 国语言即时切换（1,375 词条免重启）**、**Google Colab 智能满载备援（`L4 / A100 / G4 96GB`）**、**全 58 种零闪黑转场**、**60 种原创视觉风格图鉴**与**一键视觉看图剪辑**。查看 **[更新记录（CHANGELOG.md）](../CHANGELOG.md)** · **[下载 Klipora 2027 (2027.01.1) DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.1)**。
 
 > [!TIP]
 > ### 📖 初次安装与 5 步骤上手指南
@@ -105,7 +105,7 @@ https://github.com/user-attachments/assets/29eb794a-1d13-460e-93de-09fdf6f1625c
 
 ## 安装方式
 
-1. 前往 [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01) 下载 **`Klipora-2027.01-arm64.dmg`**，将 **Klipora.app** 拖入 **Applications（应用程序）**。
+1. 前往 [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.1) 下载 **`Klipora-2027.01.1-arm64.dmg`**，将 **Klipora.app** 拖入 **Applications（应用程序）**。
 2. **首次打开需在 macOS「隐私与安全性」中强制打开**（免费发行版，采用本地 ad-hoc 签名、尚未经 Apple 公证，macOS 15+ 已取消右键直接打开）：
    - 先双击打开一次 **Klipora.app**，弹出拦截提示时点“**完成**”（请勿移到废纸篓）。
    - 前往 **系统设置 → 隐私与安全性**，向下滚动至“**安全性**”，点击 Klipora 旁的“**仍要打开**”并验证密码／触控 ID 即可。
