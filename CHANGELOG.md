@@ -1,5 +1,17 @@
 # Klipora 2027 — Release Notes / 更新紀錄
 
+## 2027.01.2 — Zero-Prompt Comfy Desktop Auto-Discovery & Swarm Multi-Cursor Editing (2026-12-16)
+
+### Local ComfyUI Desktop Auto-Discovery
+- **Automatic Comfy Desktop Detection**: Automatically reads `~/Library/Application Support/Comfy Desktop/installations.json` and `settings.json` (plus `~/ComfyUI-Installs/*` and legacy `~/Library/Application Support/ComfyUI/config.json`) so clicking **Start Managed Engine** launches immediately on fresh installs without forcing a manual `~/Documents/ComfyUI` folder picker.
+- **Clear Missing-Runtime Guidance**: If no initialized Comfy Desktop / ComfyUI Python runtime is found, displays a clear dialog with Download / Manual Folder / Cancel actions and adds visible `NSOpenPanel` instructions.
+
+### Multi-Agent Swarm Cursor Choreography & Colab Reliability
+- **Full-Workspace Edit Overlay & Media Library Scanning**: Lifted the non-interactive AI cursor overlay to the entire Edit workspace. During visual analysis and contact-sheet generation, the lead cursor inspects thumbnails inside the left Media Library with gentle hover-safe auto-scrolling and live background step updates.
+- **Multi-Cursor Split & Translucent Ghost Clip Drag-Drop**: When timeline assembly begins, the lead cursor pulses and splits into up to 4 specialist cursors (**AI Editor**, **AI Transitions**, **AI Subtitles**, **AI Voice**) carrying translucent clip/badge cards with real thumbnails from the left panels onto `V1`, `T1`, and `A1` tracks.
+- **Automatic Colab Stale Lease Reconciliation**: `h3run.py sessions` and Klipora's held-GPU banner now reconcile against the live Google Colab server and automatically prune stale local lease files once a runtime has been reclaimed remotely.
+- **5-Language UI (1,395 keys)**: Verified 0 missing keys, 0 duplicates, and 0 placeholder mismatches across Traditional Chinese, Simplified Chinese, English, Japanese, and Korean.
+
 ## 2027.01.1 — Creative History, Live Agent Presence & Bundled Skills (2026-12-14)
 
 ### Creative Workspace & Multi-Agent Presence
