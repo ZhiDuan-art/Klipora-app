@@ -1,5 +1,15 @@
 # Klipora 2027 — Release Notes / 更新紀錄
 
+## 2027.01.3 — Colab Keepalive Heartbeat, Explicit Fallback Consent & Codex-Verified Fixes (2026-12-16)
+
+### Google Colab Reliability & Explicit User Control
+- **8-Minute Keepalive Heartbeat for Held GPUs**: `--keep-until-manual` now runs a detached keepalive watchdog (`colab exec -f status.py` every 8 minutes) so warm Colab GPUs stay alive during 20–30 minute storyboard/keyframe discussions without Google Colab idle-reclaiming them, guarded by `runtime_lock`, a 3-hour safety cap, and remote-reclaim lease pruning.
+- **Explicit Consent Before Local Fallback**: When an approved Colab GPU video job encounters temporary full capacity (`L4 / G4 / A100` unavailable), the Creative Agent now pauses and asks the user before switching to local ComfyUI or motion graphics instead of falling back silently.
+
+### Editing, Comfy Desktop & Stability Polish (Codex-Reviewed)
+- **Cleaner Create Workspace**: Removed the floating AI cursor overlay from the Create chat canvas while keeping full Media Library scanning and 4-specialist Swarm multi-cursor drag-and-drop on the Edit workspace (fixed lead cursor slot contention and one-click Edit stop-cancellation guard).
+- **Complete Comfy Desktop Model Mapping**: Preserved full `checkpoints / diffusion_models / unet / text_encoders / clip / vae / loras` model paths from both the standalone Comfy Desktop core and extra model directories, and enabled manual picker recovery for custom standalone installs outside `~/ComfyUI-Installs`.
+
 ## 2027.01.2 — Zero-Prompt Comfy Desktop Auto-Discovery & Swarm Multi-Cursor Editing (2026-12-16)
 
 ### Local ComfyUI Desktop Auto-Discovery

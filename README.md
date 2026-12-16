@@ -12,7 +12,7 @@
 
 [![Platform](https://img.shields.io/badge/macOS-14.0%2B%20Apple%20Silicon-111113?style=flat-square)](#hardware-requirements)
 [![Languages](https://img.shields.io/badge/Languages-繁中%20%7C%20简中%20%7C%20EN%20%7C%20日本語%20%7C%20한국어-4F8BFF?style=flat-square)](#5-language-localization)
-[![Release](https://img.shields.io/badge/Release-2027.01.2%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.2)
+[![Release](https://img.shields.io/badge/Release-2027.01.3%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.3)
 [![Getting Started](https://img.shields.io/badge/Guide-First--Run%20Setup-2A364C?style=flat-square)](docs/GETTING_STARTED.md)
 [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4%20Support%20Klipora-EA4AAA?style=flat-square)](https://portaly.cc/chihtuan)
 [![Changelog](https://img.shields.io/badge/Release%20Notes-CHANGELOG-2B2B30?style=flat-square)](CHANGELOG.md)
@@ -22,9 +22,9 @@
 
 ---
 
-> **Klipora 2027 (`2027.01.2`)** — Free Apple Silicon macOS release via **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.2)** · 📖 **[First-Run 5-Step Setup Guide](docs/GETTING_STARTED.md)**.
+> **Klipora 2027 (`2027.01.3`)** — Free Apple Silicon macOS release via **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.3)** · 📖 **[First-Run 5-Step Setup Guide](docs/GETTING_STARTED.md)**.
 >
-> **Highlights:** **Zero-Prompt Comfy Desktop Auto-Discovery**, **Swarm Multi-Cursor Split & Ghost Clip Drag-Drop Editing**, **Persistent Creative Conversation History & In-Chat Media Previews**, **Bundled 2.5D Parallax & Logo Design Skills**, **33 Curated International Voices**, **Complete 5-Language UI (1,395 keys · live zero-restart switching)**, **Smart Google Colab GPU Fallback (`L4 / A100 / G4 96GB`)**, **58 Zero-Black-Flash Transitions**, and **One-Click Visual Auto-Edit**. See **[Changelog](CHANGELOG.md)** · **[Download Klipora 2027 (2027.01.2) DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.2)**.
+> **Highlights:** **Colab Held-GPU Keepalive & Explicit Fallback Consent**, **Zero-Prompt Comfy Desktop Auto-Discovery**, **Edit-Mode Swarm Multi-Cursor Split & Ghost Clip Drag-Drop**, **Persistent Creative Conversation History & In-Chat Media Previews**, **Bundled 2.5D Parallax & Logo Design Skills**, **33 Curated International Voices**, **Complete 5-Language UI (1,395 keys · live zero-restart switching)**, **58 Zero-Black-Flash Transitions**, and **One-Click Visual Auto-Edit**. See **[Changelog](CHANGELOG.md)** · **[Download Klipora 2027 (2027.01.3) DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.3)**.
 
 > [!TIP]
 > ### 📖 First-Run 5-Step Setup Guide · 初次安裝與 5 步驟上手指南
@@ -119,7 +119,7 @@ Switch languages anytime inside **Setup & Connections** or the **Onboarding Wiza
 ## Installation
 
 ### Option 1 — Download `.dmg` (Recommended)
-1. Download **`Klipora-2027.01.2-arm64.dmg`** from [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.2).
+1. Download **`Klipora-2027.01.3-arm64.dmg`** from [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.3).
 2. Drag **Klipora.app** into **Applications**.
 3. **First-launch macOS Gatekeeper approval** (ad-hoc signed build, not Apple-notarized):
    - Right-click **Klipora.app** → **Open** → **Open** (or go to **System Settings → Privacy & Security → Open Anyway**).

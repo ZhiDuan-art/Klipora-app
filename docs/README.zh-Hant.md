@@ -12,7 +12,7 @@
 
 [![Platform](https://img.shields.io/badge/macOS-14.0%2B%20Apple%20Silicon-111113?style=flat-square)](#硬體需求建議)
 [![Languages](https://img.shields.io/badge/支援語言-繁中%20%7C%20简中%20%7C%20EN%20%7C%20日本語%20%7C%20한국어-4F8BFF?style=flat-square)](#5-國語言在地化)
-[![Release](https://img.shields.io/badge/下載-2027.01.2%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.2)
+[![Release](https://img.shields.io/badge/下載-2027.01.3%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.3)
 [![初次安裝引導](https://img.shields.io/badge/%E5%88%9D%E6%AC%A1%E5%AE%89%E8%A3%9D-5%20%E6%AD%A5%E9%A9%9F%E4%B8%8A%E6%89%8B%E6%8C%87%E5%8D%97-2A364C?style=flat-square)](GETTING_STARTED.zh-Hant.md)
 [![贊助支持](https://img.shields.io/badge/%E8%B4%8A%E5%8A%A9%E6%94%AF%E6%8C%81-%E2%9D%A4%20Portaly-EA4AAA?style=flat-square)](https://portaly.cc/chihtuan)
 [![更新紀錄](https://img.shields.io/badge/%E6%9B%B4%E6%96%B0%E7%B4%80%E9%8C%84-Release%20Notes-2B2B30?style=flat-square)](../CHANGELOG.md)
@@ -22,9 +22,9 @@
 
 ---
 
-> **Klipora 2027（`2027.01.2`）** — Apple Silicon macOS 免費發行版，請透過 **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.2)** 下載 `.dmg` 安裝檔 · 📖 **[初次安裝與 5 步驟上手指南](GETTING_STARTED.zh-Hant.md)**。
+> **Klipora 2027（`2027.01.3`）** — Apple Silicon macOS 免費發行版，請透過 **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.3)** 下載 `.dmg` 安裝檔 · 📖 **[初次安裝與 5 步驟上手指南](GETTING_STARTED.zh-Hant.md)**。
 >
-> **核心亮點**：**新版 Comfy Desktop 自動偵測免手動選檔**、**AI 剪輯多鼠標分裂與半透明縮圖卡拖放演出**、**創作頁持久化對話紀錄與媒體縮圖預覽**、**內建 2.5D 視差動畫與 Logo 設計 Skill**、**33 位精選國際化聲線**、**全介面 5 國語言即時切換（1,395 詞條零重啟）**、**Google Colab 智慧備援與自動對帳（`L4 / A100 / G4 96GB`）**、**全 58 種零閃黑轉場**與**一鍵視覺看圖剪輯**。查看 **[更新紀錄（CHANGELOG.md）](../CHANGELOG.md)** · **[下載 Klipora 2027 (2027.01.2) DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.2)**。
+> **核心亮點**：**Colab 暫留保活心跳與滿載先問再切本機**、**新版 Comfy Desktop 自動偵測免手動選檔**、**剪輯頁 AI 多鼠標分裂與半透明縮圖卡拖放**、**創作頁持久化對話紀錄與媒體預覽**、**內建 2.5D 視差動畫與 Logo 設計 Skill**、**33 位精選國際化聲線**、**全介面 5 國語言即時切換（1,395 詞條零重啟）**、**全 58 種零閃黑轉場**與**一鍵視覺看圖剪輯**。查看 **[更新紀錄（CHANGELOG.md）](../CHANGELOG.md)** · **[下載 Klipora 2027 (2027.01.3) DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.3)**。
 
 > [!TIP]
 > ### 📖 初次安裝與 5 步驟上手指南
@@ -110,7 +110,7 @@ https://github.com/user-attachments/assets/29eb794a-1d13-460e-93de-09fdf6f1625c
 ## 安裝方式
 
 ### 方式一：直接下載 `.dmg` 安裝檔（推薦）
-1. 前往 [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.2) 下載 **`Klipora-2027.01.2-arm64.dmg`**。
+1. 前往 [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.3) 下載 **`Klipora-2027.01.3-arm64.dmg`**。
 2. 將 **Klipora.app** 拖曳至 **Applications（應用程式）** 資料夾。
 3. **首次開啟需透過 macOS「隱私權與安全性」允許執行**（免費發行版，採本機 ad-hoc 簽章、尚未經 Apple 公證，macOS 15+ 已取消右鍵開啟）：
    - 先雙擊開啟一次 **Klipora.app**；跳出「無法打開／未驗證開發者」提示時點「**完成**」（請勿移至垃圾桶）。

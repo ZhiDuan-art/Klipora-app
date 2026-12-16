@@ -12,7 +12,7 @@
 
 [![Platform](https://img.shields.io/badge/macOS-14.0%2B%20Apple%20Silicon-111113?style=flat-square)](#권장-사양)
 [![Languages](https://img.shields.io/badge/지원언어-繁中%20%7C%20简中%20%7C%20EN%20%7C%20日本語%20%7C%20한국어-4F8BFF?style=flat-square)](#5개국어-현지화)
-[![Release](https://img.shields.io/badge/다운로드-2027.01.2%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.2)
+[![Release](https://img.shields.io/badge/다운로드-2027.01.3%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.3)
 [![처음 설치 가이드](https://img.shields.io/badge/%EC%B2%98%EC%9D%8C%20%EC%84%A4%EC%B9%98-5%EB%8B%A8%EA%B3%84%20%EA%B0%80%EC%9D%B4%EB%93%9C-2A364C?style=flat-square)](GETTING_STARTED.ko.md)
 [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4%20Support%20Klipora-EA4AAA?style=flat-square)](https://portaly.cc/chihtuan)
 [![릴리스 노트](https://img.shields.io/badge/Release%20Notes-CHANGELOG-2B2B30?style=flat-square)](../CHANGELOG.md)
@@ -22,9 +22,9 @@
 
 ---
 
-> **Klipora 2027 (`2027.01.2`)** — Apple Silicon macOS 무료 릴리스입니다. **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.2)**에서 `.dmg` 설치 파일을 다운로드하세요 · 📖 **[처음 설치 및 5단계 시작 가이드](GETTING_STARTED.ko.md)**。
+> **Klipora 2027 (`2027.01.3`)** — Apple Silicon macOS 무료 릴리스입니다. **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.3)**에서 `.dmg` 설치 파일을 다운로드하세요 · 📖 **[처음 설치 및 5단계 시작 가이드](GETTING_STARTED.ko.md)**。
 >
-> **핵심 하이라이트**: **Comfy Desktop 자동 감지(수동 폴더 선택 불필요)**, **AI 편집 멀티 커서 분열 및 반투명 썸네일 카드 드래그 연출**, **창작 대화 기록 영구 저장 및 미디어 미리보기**, **2.5D 패럴랙스 & 로고 디자인 Skill 내장**, **엄선 33종 국제화 보이스**, **전 UI 5개국어 실시간 전환(1,395 키)**, **Google Colab 스마트 폴백 및 자동 동기화(`L4 / A100 / G4 96GB`)**, **블랙 프레임 없는 58종 전환**, **원클릭 시각 자동 편집**. **[CHANGELOG.md](../CHANGELOG.md)** · **[Klipora 2027 (2027.01.2) DMG 다운로드](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.2)**.
+> **핵심 하이라이트**: **Colab 보류 GPU 유지 하트비트 및 로컬 전환 전 사전 확인**, **Comfy Desktop 자동 감지**, **편집 화면 AI 멀티 커서 분열 및 반투명 썸네일 카드 드래그 연출**, **창작 대화 기록 영구 저장 및 미디어 미리보기**, **2.5D 패럴랙스 & 로고 디자인 Skill 내장**, **엄선 33종 국제화 보이스**, **전 UI 5개국어 실시간 전환(1,395 키)**, **블랙 프레임 없는 58종 전환**, **원클릭 시각 자동 편집**. **[CHANGELOG.md](../CHANGELOG.md)** · **[Klipora 2027 (2027.01.3) DMG 다운로드](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.3)**.
 
 > [!TIP]
 > ### 📖 처음 설치 및 5단계 시작 가이드
@@ -105,7 +105,7 @@ https://github.com/user-attachments/assets/09774bd1-9ddf-43b6-a7ec-a088f1055eeb
 
 ## 설치 방법
 
-1. [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.2)에서 **`Klipora-2027.01.2-arm64.dmg`**를 다운로드하고 **Klipora.app**을 **Applications** 폴더로 드래그합니다.
+1. [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.3)에서 **`Klipora-2027.01.3-arm64.dmg`**를 다운로드하고 **Klipora.app**을 **Applications** 폴더로 드래그합니다.
 2. **첫 실행 시 macOS「개인정보 보호 및 보안」에서 허용해 주세요** (Apple Silicon 무료 배포 빌드, 로컬 ad-hoc 서명·Apple 미공증):
    - 먼저 **Klipora.app**을 한 번 실행하고 보안 경고가 뜨면 **완료**를 누릅니다 (휴지통으로 이동하지 마세요).
    - **시스템 설정 → 개인정보 보호 및 보안**으로 이동해 아래 **보안** 섹션에서 Klipora 옆의 **확인 없이 열기**를 클릭한 뒤 암호/Touch ID로 인증합니다.
