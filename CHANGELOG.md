@@ -1,5 +1,15 @@
 # Klipora 2027 — Release Notes / 更新紀錄
 
+## 2027.01.4 — Reliable Transition Drag-Drop, Auth Guard & Audio Clarity (2026-12-17)
+
+### Multitrack Editing & Audio Quality
+- **Fixed Left-Panel Transition Drag-and-Drop**: Wired `md-transition:...` payload detection directly into `TimelineMarqueeNSView` (AppKit drag receiver), preventing the marquee overlay from rejecting non-file string drags. Dropping a transition card now highlights the timeline, respects locked tracks, clamps overlap safely to adjacent clip durations, and snaps accurately to the nearest video seam.
+- **Preserved Detached Video Audio Quality**: Detached video audio clips (`.mp4/.mov/.mkv/...`) placed on `A1 旁白/音效` are no longer mistakenly treated as spoken narration for 85Hz high-pass / vocal EQ, and broadcast `loudnorm` LRA was widened to `11` for more natural ambient soundscapes.
+
+### Creative Agent & Colab Video Models (Codex-Reviewed)
+- **Eliminated False-Positive Mid-Turn `auth_required` Kills**: Added an `agent_authenticated` state guard and restricted plain-text login scanning to non-JSON startup prompts, while properly detecting structured Claude `is_error` / Codex `turn.failed` 401 errors and Codex `mcp_tool_call` events.
+- **Colab H3 Video Model Choice (`prism` / `upd5` / `eros_max`)**: Creative Agent now asks which built-in Colab H3 video model to use during planning (before storyboard approval), and `production_plan.py` smart routing now preserves `eros_max` alongside `prism` and `upd5`.
+
 ## 2027.01.3 — Colab Keepalive Heartbeat, Explicit Fallback Consent & Codex-Verified Fixes (2026-12-16)
 
 ### Google Colab Reliability & Explicit User Control
