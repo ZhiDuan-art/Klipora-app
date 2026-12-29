@@ -1,5 +1,26 @@
 # Klipora 2027 — Release Notes / 更新紀錄
 
+## 2027.01.6 — Klipora AI Director (Phases 1–3), H3-Base-Ref2VA & ZaoSeq Cloud GPU (2026-12-29)
+
+### Klipora AI Director (Cross-Agent Shared Workflow)
+- **Shared Core Engine & `ai-director` Skill**: Unified `director_engine.py`, 16 `klipora_director_*` local MCP tools, and bundled `ai-director` Skill so Codex, Claude Code, Antigravity, and Klipora's native GUI share the exact same `Director/project.json`, snapshots, and validation rules with cross-process locking (`fcntl.flock`), `allow_nan=False`, non-clobbering versioned saves (`os.link`), and cumulative source-path protection.
+- **Six Visual Director Tabs (`Create → AI Director`, with one-click return from `Edit`)**:
+  - **Project Bible**: Character/scene/prop final asset management (distinguishing `direct_model_input` vs. `start_frame_prep`), SHA-256 verification, and reference verification TSV search.
+  - **Storyboard Editor**: Inspect/add panels with director beat metadata (goal, obstacle, action, consequence, next-shot state), dedicated start-frame flags, and direct queueing.
+  - **Storyboard Audition**: Storyboard / Film / Top-Bottom Compare modes with zero-jump single-audio sync, animated title-layer overlays, A/B candidate preview, natural-language issue annotation with automatic neighboring-shot expansion, and non-destructive recut save/restore (full parity with Studio GUI string `start`/`end` clip encoding).
+  - **Offline Generation Queue**: Organize planned shots and reshoots locally without ever renting GPUs or incurring charges automatically.
+  - **Review Center**: Filter issues by verdict, jump straight to audition timecodes, and export versioned Markdown director reports.
+  - **Autonomy & Delivery**: Three operation modes (**Director**, **Collaborative [Recommended Default]**, and **Autonomous** with per-project hard budget caps and shutdown reserves), offline `MockCloudProvider` fault verification, deterministic continuity audit, and per-platform anti-duplicate publish confirmation.
+
+### H3-Base-Ref2VA (INT8 & BF16) & All-Mode Model Hover Cards
+- **MiniMax H3-Base-Ref2VA**: Added both Pruned INT8 and BF16 workflows, unlocked the cloud multi-image/video/audio fusion workspace with one-click `<Picture 1>` / `<Video 1>` / `<Audio 1>` prompt chips, and bundled the official `h3-prompt-writing` Skill.
+- **Hover Model Preview Cards**: Added translucent hover cards explaining model strengths and GPU/VRAM recommendations across Local ComfyUI (Image & Video), Google Colab (Video), and ZaoSeq (Image & Video).
+
+### ZaoSeq Cloud GPU & Zero-Popup Local Secret Storage
+- **ZaoSeq Cloud GPU Integration**: Added progressive GUI setup wizard, one-click Ed25519 SSH key generation, and model-aware GPU selection with streamlined Generation and Settings panels.
+- **Zero-Popup Credential Storage**: Added `0600` local private secret storage with smooth Keychain migration so ad-hoc macOS builds stop prompting repeatedly for Login Keychain passwords on launch.
+- **5-Language Localization (1,648 keys)**: Verified 0 missing keys, 0 duplicates, and 0 placeholder mismatches across Traditional Chinese, Simplified Chinese, English, Japanese, and Korean.
+
 ## 2027.01.4 — Reliable Transition Drag-Drop, Auth Guard & Audio Clarity (2026-12-17)
 
 ### Multitrack Editing & Audio Quality
