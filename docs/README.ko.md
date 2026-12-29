@@ -24,13 +24,24 @@
 
 > **Klipora 2027 (`2027.01.6`)** — Apple Silicon macOS 무료 릴리스입니다. **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.6)**에서 `.dmg` 설치 파일을 다운로드하세요 · 📖 **[처음 설치 및 5단계 시작 가이드](GETTING_STARTED.ko.md)**。
 >
-> **핵심 하이라이트**: **전환 카드 타임라인 드래그 앤 드롭 완벽 지원**, **Colab H3 영상 모델 선택(`prism` / `upd5` / `eros_max`) 및 GPU 유지 하트비트**, **Comfy Desktop 자동 감지**, **편집 화면 AI 멀티 커서 분열 드래그 연출**, **창작 대화 기록 영구 저장 및 미디어 미리보기**, **2.5D 패럴랙스 & 로고 디자인 Skill 내장**, **엄선 33종 국제화 보이스**, **전 UI 5개국어 실시간 전환(1,648 키)**, **원클릭 시각 자동 편집**. **[CHANGELOG.md](../CHANGELOG.md)** · **[Klipora 2027 (2027.01.6) DMG 다운로드](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.6)**.
+> **핵심 하이라이트**: **신규 Klipora AI 디렉터（1~3단계 통합：프로젝트 설정 라이브러리·스토리보드 편집기·스토리보드 시청·오프라인 생성 대기열·리뷰 센터·자율/배포 3모드＋`ai-director` Skill 및 16개 MCP 도구）**, **MiniMax H3-Base-Ref2VA（INT8／BF16）멀티 에셋 융합 및 공식 `h3-prompt-writing` Skill**, **전체 모드 모델 호버 설명 카드（로컬 ComfyUI／Colab／ZaoSeq）**, **ZaoSeq 클라우드 GPU 연동 및 키체인 팝업 없는 로컬 보안 저장소（`0600`）**, 및 **전 UI 5개국어 실시간 전환（1,648 키）**. **[CHANGELOG.md](../CHANGELOG.md)** · **[Klipora 2027 (2027.01.6) DMG 다운로드](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.6)**.
 
 > [!TIP]
 > ### 📖 처음 설치 및 5단계 시작 가이드
 > Klipora가 처음이신가요? 내장 구성 요소와 선택 설치 항목(**FFmpeg 원클릭 설치**, **마이크 권한**, 로컬 생성용 **ComfyUI Desktop**, Google AI Pro+Colab 통합 추천 **Google Antigravity**)을 한눈에 정리했습니다:
 >
 > **[📖 한국어 시작 가이드 읽기](GETTING_STARTED.ko.md)** · **[English](GETTING_STARTED.md)** · **[繁體中文](GETTING_STARTED.zh-Hant.md)** · **[简体中文](GETTING_STARTED.zh-Hans.md)** · **[日本語](GETTING_STARTED.ja.md)**
+
+---
+
+## 신규 기능: Klipora AI 디렉터 (`2027.01.6`)
+
+**창작 → AI 디렉터**에서 자연어로 MV·단편 제작부터 스토리보드 시청, 비파괴 컷 교체, 배포 확인까지 한 번에 진행합니다. UI·로컬 MCP(16개 `klipora_director_*` 도구)·내장 `ai-director` Skill이 동일한 `Director/project.json`을 공유해 **Codex / Claude / Antigravity 간 끊김 없는 인수인계**가 가능합니다:
+
+- **프로젝트 설정 라이브러리**: 캐릭터·배경·소품 확정 이미지(모델 직접 입력 / 시작 프레임 제작용 구분)와 SHA-256 검증 관리.
+- **스토리보드 편집기 및 시청**: 만화/완성 영상/상하 비교 단일 오디오 동기 시청, 타이틀 오버레이, A/B 후보 미리보기 및 비파괴 저장/복원.
+- **오프라인 생성 대기열 및 리뷰 센터**: 자동 GPU 과금 없이 촬영·재촬영 목록 관리 및 Markdown 검수 리포트 내보내기.
+- **자율 및 배포 (3가지 모드)**: **디렉터 모드**, **협업 모드(기본 권장)**, **자율 모드**(프로젝트별 예산 상한 및 자동 종료 규칙), 연속성 규칙 검사 및 플랫폼별 중복 게시 방지.
 
 ---
 

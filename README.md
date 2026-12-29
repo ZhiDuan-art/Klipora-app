@@ -34,6 +34,17 @@
 
 ---
 
+## Klipora AI Director (`2027.01.6` New)
+
+Direct full MVs, short films, and multi-shot projects in natural language inside **Create → AI Director**, sharing one single source of truth (`Director/project.json`, snapshots, `ai-director` Skill, and 16 `klipora_director_*` local MCP tools) across **Codex, Claude Code, Antigravity, and Klipora's native GUI**:
+
+- **Project Bible**: Pin final character, scene, and prop references (`direct_model_input` vs. `start_frame_prep`) with SHA-256 verification and reference-log search.
+- **Storyboard Editor & Storyboard Audition**: Edit shot beats (goal, obstacle, action, consequence, next-shot state), audition **Storyboard / Film / Top-Bottom Compare** with zero-jump single-audio sync, animated title overlays, A/B candidate preview, and non-destructive recut save & one-click restore.
+- **Offline Generation Queue & Review Center**: Queue shots/reshoots offline without auto-renting GPUs, log natural-language review notes with automatic neighboring-shot expansion, and export Markdown director reports.
+- **Autonomy & Delivery (3 Operation Modes)**: Choose **Director Mode**, **Collaborative Mode (Recommended Default)**, or **Autonomous Mode** (per-project hard budget cap & auto-teardown rules), plus deterministic continuity audits and per-platform anti-duplicate publish confirmation.
+
+---
+
 ## Product Showcase Film (`v1.3.2` — 60-Style Visual StyleBook & Multitrack Master)
 
 *Official `v1.3.2` 64-second showcase film — produced end-to-end inside Klipora with 20+ curated styles from the **60-Style Visual StyleBook**, **MediaTek BreezyVoice** (Taiwan Mandarin) & **Kokoro 82M** (English) neural narration, Suno cinema score, broadcast **`-14 LUFS`** vocal-clarity audio mastering, and 58 FFmpeg `xfade` transitions:*

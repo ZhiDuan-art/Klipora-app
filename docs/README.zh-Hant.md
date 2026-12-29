@@ -24,13 +24,24 @@
 
 > **Klipora 2027（`2027.01.6`）** — Apple Silicon macOS 免費發行版，請透過 **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.6)** 下載 `.dmg` 安裝檔 · 📖 **[初次安裝與 5 步驟上手指南](GETTING_STARTED.zh-Hant.md)**。
 >
-> **核心亮點**：**左側轉場卡片順暢拖放進時間軸**、**Colab 影片模型開拍前自選（`prism`／`upd5`／`eros_max`）與暫留保活**、**新版 Comfy Desktop 自動偵測免選檔**、**剪輯頁 AI 多鼠標分裂拖放**、**創作頁持久化對話紀錄與媒體預覽**、**內建 2.5D 視差動畫與 Logo 設計 Skill**、**33 位精選國際化聲線**、**全介面 5 國語言即時切換（1,648 詞條）**與**一鍵視覺看圖剪輯**。查看 **[更新紀錄（CHANGELOG.md）](../CHANGELOG.md)** · **[下載 Klipora 2027 (2027.01.6) DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.6)**。
+> **核心亮點**：**全新 Klipora AI 導演（第一～三階段完整上線：專案設定庫、分鏡編輯器、分鏡試聽、離線生成佇列、審片中心、自主與交付三模式＋`ai-director` Skill 與 16 個共用 MCP 工具）**、**MiniMax H3-Base-Ref2VA（INT8／BF16）多資產融合與官方 `h3-prompt-writing` Skill**、**全模式模型懸停特長說明卡（本機 ComfyUI／Colab／ZaoSeq）**、**ZaoSeq 雲端 GPU 串接與零彈窗本機私密儲存（`0600`）**、**左側轉場卡片拖放**、**完整 5 國語言介面（1,648 詞條）**與**一鍵視覺看圖剪輯**。檢視 **[更新紀錄（CHANGELOG.md）](../CHANGELOG.md)** · **[下載 Klipora 2027 (2027.01.6) DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.6)**。
 
 > [!TIP]
 > ### 📖 初次安裝與 5 步驟上手指南
 > 第一次使用 Klipora？這裡一次看懂哪些已內建、哪些可選裝（**FFmpeg 一鍵安裝**、**麥克風權限**、本機生圖必備 **ComfyUI Desktop**，以及首推 **Google Antigravity** 一站整合 Google AI Pro＋Colab）：
 >
 > **[📖 閱讀完整繁中上手指南](GETTING_STARTED.zh-Hant.md)** · **[English](GETTING_STARTED.md)** · **[简体中文](GETTING_STARTED.zh-Hans.md)** · **[日本語](GETTING_STARTED.ja.md)** · **[한국어](GETTING_STARTED.ko.md)**
+
+---
+
+## 全新功能：Klipora AI 導演（`2027.01.6`）
+
+在 **創作 → AI 導演** 透過自然語言完成 MV、短片與多鏡頭專案的完整製作；介面、本機 MCP（16 個 `klipora_director_*` 工具）與內建 `ai-director` Skill 共用同一份 `Director/project.json` 與版本快照，**Codex / Claude / Antigravity 可無縫接續工作**：
+
+- **專案設定庫**：管理角色、場景、道具定稿圖（區分「直接輸入模型」與「製作起始圖」）、SHA-256 校驗與參考圖校驗表檢索；更換定稿僅標記受影響分鏡，保留已核准成片。
+- **分鏡編輯器與分鏡試聽**：編輯運鏡與導演節拍（目標／阻礙／動作／後果／下一鏡狀態），支援「漫畫分鏡／成片預覽／上下對照」不跳時單一音軌同步試聽、片名圖層疊加、A/B 候選預覽、自然語言審片與非破壞式另存／一鍵回復（剪輯區可一鍵返回同一份分鏡）。
+- **離線生成佇列與審片中心**：整理待拍攝與待補拍清單（絕不自動租機或產生費用），支援判定篩選、定位與匯出 Markdown 導演驗收報告。
+- **自主與交付（三種操作模式）**：提供**導演模式**（逐階段確認）、**協作模式（預設推薦）**（Agent 自主執行，重要階段確認）與**自主模式**（設定單片預算硬上限與自動停機規則），並內建確定性連戲審片與分平台防重複發文確認。
 
 ---
 

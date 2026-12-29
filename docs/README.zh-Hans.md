@@ -24,13 +24,24 @@
 
 > **Klipora 2027（`2027.01.6`）** — Apple Silicon macOS 免费发行版，请通过 **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.6)** 下载 `.dmg` 安装包 · 📖 **[初次安装与 5 步骤上手指南](GETTING_STARTED.zh-Hans.md)**。
 >
-> **核心亮点**：**左侧转场卡片顺畅拖放进时间轴**、**Colab 视频模型开拍前自选（`prism`／`upd5`／`eros_max`）与暂留保活**、**新版 Comfy Desktop 自动检测免选档**、**剪辑页 AI 多光标分裂拖放**、**创作页持久化对话记录与媒体预览**、**内置 2.5D 视差动画与 Logo 设计 Skill**、**33 位精选国际化声线**、**全界面 5 国语言即时切换（1,648 词条）**与**一键视觉看图剪辑**。查看 **[更新记录（CHANGELOG.md）](../CHANGELOG.md)** · **[下载 Klipora 2027 (2027.01.6) DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.6)**。
+> **核心亮点**：**全新 Klipora AI 导演（第一～三阶段完整上线：项目设定库、分镜编辑器、分镜试听、离线生成队列、审片中心、自主与交付三模式＋`ai-director` Skill 与 16 个共用 MCP 工具）**、**MiniMax H3-Base-Ref2VA（INT8／BF16）多资产融合与官方 `h3-prompt-writing` Skill**、**全模式模型悬停特长说明卡（本机 ComfyUI／Colab／ZaoSeq）**、**ZaoSeq 云端 GPU 接入与零弹窗本机私密存储（`0600`）**、**完整 5 国语言界面（1,648 词条）**与**一键视觉看图剪辑**。查看 **[更新记录（CHANGELOG.md）](../CHANGELOG.md)** · **[下载 Klipora 2027 (2027.01.6) DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.6)**。
 
 > [!TIP]
 > ### 📖 初次安装与 5 步骤上手指南
 > 第一次使用 Klipora？这里一次看懂内置组件与选装项目（**FFmpeg 一键安装**、**麦克风权限**、本机生图必备 **ComfyUI Desktop**，以及首推 **Google Antigravity** 一站整合 Google AI Pro＋Colab）：
 >
 > **[📖 阅读完整简体中文上手指南](GETTING_STARTED.zh-Hans.md)** · **[繁體中文](GETTING_STARTED.zh-Hant.md)** · **[English](GETTING_STARTED.md)** · **[日本語](GETTING_STARTED.ja.md)** · **[한국어](GETTING_STARTED.ko.md)**
+
+---
+
+## 全新功能：Klipora AI 导演（`2027.01.6`）
+
+在 **创作 → AI 导演** 通过自然语言完成 MV、短片与多镜头项目的完整制作；界面、本机 MCP（16 个 `klipora_director_*` 工具）与内置 `ai-director` Skill 共用同一份 `Director/project.json` 与版本快照，**Codex / Claude / Antigravity 可无缝接续工作**：
+
+- **项目设定库**：管理角色、场景、道具定稿图（区分“直接输入模型”与“制作起始图”）、SHA-256 校验与参考图校验表检索。
+- **分镜编辑器与分镜试听**：编辑运镜与导演节拍，支持“漫画分镜／成片预览／上下对照”单音轨同步试听、片名图层叠加、A/B 候选预览与非破坏式换镜另存／一键恢复。
+- **离线生成队列与审片中心**：本地整理待拍与补拍清单（绝不自动租机或扣费），支持判定筛选与导出 Markdown 导演验收报告。
+- **自主与交付（三种操作模式）**：支持**导演模式**、**协作模式（默认推荐）**与**自主模式**（单片预算硬上限与自动停机规则），内置确定性连戏审片与分平台防重复发文确认。
 
 ---
 

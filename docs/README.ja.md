@@ -24,13 +24,24 @@
 
 > **Klipora 2027（`2027.01.6`）** — Apple Silicon macOS 向け無料リリース版です。**[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.6)** より `.dmg` をダウンロードしてご利用ください · 📖 **[初回インストール＆5 ステップ導入ガイド](GETTING_STARTED.ja.md)**。
 >
-> **主なハイライト**：**トランジションカードのタイムラインへのスムーズなドラッグ＆ドロップ**、**Colab 動画モデル選択（`prism` / `upd5` / `eros_max`）＆保留 GPU 保活**、**Comfy Desktop 自動検出**、**編集画面 AI マルチカーソル分裂ドラッグ演出**、**創作チャット履歴の永続化＆メディア表示**、**2.5D パララックス＆ロゴデザイン Skill 同梱**、**厳選 33 種の国際化ボイス**、**全 UI 5 ヶ国語リアルタイム切替（1,648 語彙）**、**ワンクリック視覚自動編集**。詳細は **[CHANGELOG.md](../CHANGELOG.md)** · **[Klipora 2027 (2027.01.6) DMG をダウンロード](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.6)**。
+> **主なハイライト**：**新機能 Klipora AI 監督（フェーズ1〜3完全統合：プロジェクト設定庫・絵コンテエディタ・絵コンテ試聴・オフライン生成キュー・レビューセンター・自律/納品3モード＋`ai-director` Skill & 16 MCPツール）**、**MiniMax H3-Base-Ref2VA（INT8／BF16）マルチアセット融合＆公式 `h3-prompt-writing` Skill**、**全モード対応モデルホバー解説カード（ローカル ComfyUI／Colab／ZaoSeq）**、**ZaoSeq クラウド GPU 連携＆ポップアップ不要のローカル暗号管理（`0600`）**、および **全 UI 5 ヶ国語リアルタイム切替（1,648 語彙）**。詳細は **[CHANGELOG.md](../CHANGELOG.md)** · **[Klipora 2027 (2027.01.6) DMG をダウンロード](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.6)**。
 
 > [!TIP]
 > ### 📖 初回インストール＆5 ステップ導入ガイド
 > 初めての方はまずこちらへ。同梱済みツールと任意導入（**FFmpeg ワンクリック導入**・**マイク権限**・ローカル生成向け **ComfyUI Desktop**・Google AI Pro＋Colab 一括対応の **Google Antigravity** 推奨）をまとめて解説：
 >
 > **[📖 日本語ガイドを読む](GETTING_STARTED.ja.md)** · **[English](GETTING_STARTED.md)** · **[繁體中文](GETTING_STARTED.zh-Hant.md)** · **[简体中文](GETTING_STARTED.zh-Hans.md)** · **[한국어](GETTING_STARTED.ko.md)**
+
+---
+
+## 新機能：Klipora AI 監督（AI Director · `2027.01.6`）
+
+**創作 → AI 監督** にて自然言語で MV や短編の企画・絵コンテ試聴・非破壊差し替え・納品確認までを一貫制作。UI・ローカル MCP（16 個の `klipora_director_*` ツール）・同梱 `ai-director` Skill が同一の `Director/project.json` を共有し、**Codex / Claude / Antigravity 間でシームレスに引き継ぎ可能**です：
+
+- **プロジェクト設定庫**：キャラ・背景・小道具の確定画像を SHA-256 付きで管理（モデル直接入力／開始フレーム作成用を区別）。
+- **絵コンテエディタ＆試聴**：漫画／完成映像／上下比較を単一音声で同期試聴、タイトル重ね表示、A/B 候補プレビュー、非破壊保存＆ワンクリック復元。
+- **オフライン生成キュー＆レビューセンター**：自動課金なしで撮影・再撮影予定を整理し、Markdown 検収レポートを出力。
+- **自律と納品（3つの操作モード）**：**監督モード**・**コラボモード（推奨既定）**・**自律モード**（作品別予算上限＆自動終了ルール）、連続性ルール検査、プラットフォーム別重複投稿防止。
 
 ---
 
