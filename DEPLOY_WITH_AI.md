@@ -24,14 +24,14 @@ mkdir -p ~/Downloads/klipora-install && cd ~/Downloads/klipora-install
 # Resolve the latest release asset URLs from the GitHub API
 API="https://api.github.com/repos/ZhiDuan-art/Klipora-app/releases/latest"
 curl -fsSL "$API" -o latest.json
-DMG_URL=$(python3 -c "import json;d=json.load(open('latest.json'));print(next(a['browser_download_url'] for a in d['assets'] if a['name'].endswith('-arm64.dmg')))")
+DMG_URL=$(python3 -c "import json;d=json.load(open('latest.json'));print(next(a['browser_download_url'] for a in d['assets'] if a['name'].endswith('.dmg')))")
 SUM_URL=$(python3 -c "import json;d=json.load(open('latest.json'));print(next((a['browser_download_url'] for a in d['assets'] if a['name'].startswith('SHA256SUMS')),''))")
 
 curl -fL -o "$(basename "$DMG_URL")" "$DMG_URL"
 [ -n "$SUM_URL" ] && curl -fsSL -o SHA256SUMS.txt "$SUM_URL"
 ```
 
-(If the GitHub CLI is installed and logged in, `gh release download --repo ZhiDuan-art/Klipora-app --pattern '*-arm64.dmg' --pattern 'SHA256SUMS*'` also works.)
+(If the GitHub CLI is installed and logged in, `gh release download --repo ZhiDuan-art/Klipora-app --pattern '*.dmg' --pattern 'SHA256SUMS*'` also works.)
 
 ## 3. Verify the Checksum
 
@@ -44,7 +44,7 @@ It must print `OK`. If it fails, delete the download and stop — do not install
 ## 4. Install to /Applications
 
 ```bash
-DMG=$(ls *-arm64.dmg | head -n 1)
+DMG=$(ls *.dmg | head -n 1)
 MNT=$(hdiutil attach "$DMG" -nobrowse -readonly | awk -F'\t' '/\/Volumes\//{print $NF}' | tail -n 1)
 
 # If an older Klipora is running, ask the user to quit it first.

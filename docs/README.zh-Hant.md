@@ -12,7 +12,7 @@
 
 [![Platform](https://img.shields.io/badge/macOS-14.0%2B%20Apple%20Silicon-111113?style=flat-square)](#硬體需求建議)
 [![Languages](https://img.shields.io/badge/支援語言-繁中%20%7C%20简中%20%7C%20EN%20%7C%20日本語%20%7C%20한국어-4F8BFF?style=flat-square)](#5-國語言在地化)
-[![Release](https://img.shields.io/badge/下載-2027.01.6%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.6)
+[![Release](https://img.shields.io/badge/下載-2027.01.7%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.7)
 [![初次安裝引導](https://img.shields.io/badge/%E5%88%9D%E6%AC%A1%E5%AE%89%E8%A3%9D-5%20%E6%AD%A5%E9%A9%9F%E4%B8%8A%E6%89%8B%E6%8C%87%E5%8D%97-2A364C?style=flat-square)](GETTING_STARTED.zh-Hant.md)
 [![贊助支持](https://img.shields.io/badge/%E8%B4%8A%E5%8A%A9%E6%94%AF%E6%8C%81-%E2%9D%A4%20Portaly-EA4AAA?style=flat-square)](https://portaly.cc/chihtuan)
 [![更新紀錄](https://img.shields.io/badge/%E6%9B%B4%E6%96%B0%E7%B4%80%E9%8C%84-Release%20Notes-2B2B30?style=flat-square)](../CHANGELOG.md)
@@ -22,9 +22,9 @@
 
 ---
 
-> **Klipora 2027（`2027.01.6`）** — Apple Silicon macOS 免費發行版，請透過 **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.6)** 下載 `.dmg` 安裝檔 · 📖 **[初次安裝與 5 步驟上手指南](GETTING_STARTED.zh-Hant.md)**。
+> **Klipora 2027（`2027.01.7`）** — Apple Silicon macOS 免費發行版，請透過 **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.7)** 下載 `.dmg` 安裝檔 · 📖 **[初次安裝與 5 步驟上手指南](GETTING_STARTED.zh-Hant.md)**。
 >
-> **核心亮點**：**全新 Klipora AI 導演（第一～三階段完整上線：專案設定庫、分鏡編輯器、分鏡試聽、離線生成佇列、審片中心、自主與交付三模式＋`ai-director` Skill 與 16 個共用 MCP 工具）**、**MiniMax H3-Base-Ref2VA（INT8／BF16）多資產融合與官方 `h3-prompt-writing` Skill**、**全模式模型懸停特長說明卡（本機 ComfyUI／Colab／ZaoSeq）**、**ZaoSeq 雲端 GPU 串接與零彈窗本機私密儲存（`0600`）**、**左側轉場卡片拖放**、**完整 5 國語言介面（1,648 詞條）**與**一鍵視覺看圖剪輯**。檢視 **[更新紀錄（CHANGELOG.md）](../CHANGELOG.md)** · **[下載 Klipora 2027 (2027.01.6) DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.6)**。
+> **核心亮點**：**全新動態短影音工作坊（`創作 → 動態短影音`：60 款風格圖鑑即時純程式動態封面、已連接 AI Agent 切換（Claude／Codex／Antigravity）、自訂畫布解析度與 FPS、互動貝茲速度曲線、一鍵算圖並匯入多軌剪輯）**、**台灣國語與三引擎神經配音自然度升級（BreezyVoice 數字口語化與參考音檔嚴格綁定、Qwen3-TTS VoiceDesign 單段穩定聲線與 Seed 控制）**、**Klipora AI 導演（第一～三階段＋`ai-director` Skill 與 16 個共用 MCP 工具）**、**MiniMax H3-Base-Ref2VA（INT8／BF16）**、**ZaoSeq 雲端 GPU 與零彈窗私密儲存（`0600`）**，以及**完整 5 國語言介面（1,744 詞條）**。檢視 **[更新紀錄（CHANGELOG.md）](../CHANGELOG.md)** · **[下載 Klipora 2027 (2027.01.7) DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.7)**。
 
 > [!TIP]
 > ### 📖 初次安裝與 5 步驟上手指南
@@ -34,7 +34,17 @@
 
 ---
 
-## 全新功能：Klipora AI 導演（`2027.01.6`）
+## 全新功能：動態短影音工作坊（Code Reels · `2027.01.7`）
+
+在 **創作 → 動態短影音** 直接以純程式碼或「AI 角色插畫＋Code 混合」製作動態短片，內建離線 **HyperFrames** 逐幀算圖引擎與 `code-reels` Skill，首次引導完成即可直接使用：
+
+- **60 款風格圖鑑即時純程式動態封面**：從 **60 種視覺風格圖鑑**任選一款，中央 `WKWebView` 立即呈現該風格專屬的零外掛動態封面（英文主視覺標題＋自動跟隨目前 5 國語言介面的副標題）。
+- **已連接 AI Agent 切換與雙創作模式**：頂部影片想法列可直接選擇偏好的 AI Agent（**Claude Code / Codex / Antigravity**），並切換「**AI 角色插畫＋Code 混合**」或「**純 Code 動畫（免生圖）**」。
+- **自訂畫布解析度、貝茲曲線與一鍵匯入多軌**：支援自訂寬 × 高像素、`24 / 30 / 60 FPS` 與 `9:16` / `16:9` / `1:1` / `4:5` 快捷預設，搭配視覺化貝茲速度曲線，一鍵算圖 MP4 進入**素材庫**或直接加入**多軌剪輯時間軸**。
+
+---
+
+## Klipora AI 導演（`2027.01.6`）
 
 在 **創作 → AI 導演** 透過自然語言完成 MV、短片與多鏡頭專案的完整製作；介面、本機 MCP（16 個 `klipora_director_*` 工具）與內建 `ai-director` Skill 共用同一份 `Director/project.json` 與版本快照，**Codex / Claude / Antigravity 可無縫接續工作**：
 
@@ -121,7 +131,7 @@ https://github.com/user-attachments/assets/29eb794a-1d13-460e-93de-09fdf6f1625c
 ## 安裝方式
 
 ### 方式一：直接下載 `.dmg` 安裝檔（推薦）
-1. 前往 [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.6) 下載 **`Klipora-2027.01.6-arm64.dmg`**。
+1. 前往 [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.7) 下載 **`Klipora-2027.01.7-AppleSilicon.dmg`**。
 2. 將 **Klipora.app** 拖曳至 **Applications（應用程式）** 資料夾。
 3. **首次開啟需透過 macOS「隱私權與安全性」允許執行**（免費發行版，採本機 ad-hoc 簽章、尚未經 Apple 公證，macOS 15+ 已取消右鍵開啟）：
    - 先雙擊開啟一次 **Klipora.app**；跳出「無法打開／未驗證開發者」提示時點「**完成**」（請勿移至垃圾桶）。

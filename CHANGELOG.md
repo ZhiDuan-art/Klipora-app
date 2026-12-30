@@ -1,5 +1,18 @@
 # Klipora 2027 — Release Notes / 更新紀錄
 
+## 2027.01.7 — Code Reels Workshop (60 Live Pure-Code Style Covers), Agent Picker & Natural Taiwanese TTS Polish (2026-12-30)
+
+### Code Reels Workshop (`Create → Code Reels`)
+- **60-Style Live Procedural Cover Engine (`code_reels_style_covers.js`)**: Every single style in Klipora's 60-Style Visual StyleBook now renders a bespoke, zero-CDN procedural animated preview in the Workshop `WKWebView` (English hero title + automatic 5-language subtitle synced with Klipora's active UI locale, seeded deterministic rendering, responsive across `9:16`, `16:9`, `1:1`, `4:5`, and custom dimensions).
+- **Video Idea & AI Director Bar with Agent Picker**: Switch seamlessly between connected AI coding agents (**Claude Code**, **Codex**, **Antigravity**) and choose **AI Character Illustration + Code Hybrid** or **Pure Code Animation (No Image Gen)** right from the top bar.
+- **Custom Canvas Resolution, FPS & Empty-by-Default Scene List**: Configure custom pixel width × height, `24 / 30 / 60 FPS`, and 4 quick aspect presets (`9:16`, `16:9`, `1:1`, `4:5`). Starts cleanly on the live 60-style cover until your AI Agent creates scenes or you click `+` manually, with interactive Cubic-Bezier speed curves and one-click **Render to Media Library** or **Render & Add to Multitrack Timeline**.
+- **Bundled `code-reels` Engine & Skill (Schema `1.2.0`)**: Hardened clean-`PATH` Node / HyperFrames (`0.10.82`) / FFmpeg resolution, custom authored `--html` rendering with sibling asset staging, and bundled `code-reels` Skill for first-run zero-extra-setup use.
+
+### Natural Taiwanese Mandarin & Multi-Engine TTS Polish
+- **MediaTek BreezyVoice (Taiwanese Mandarin)**: Added Taiwanese spoken-number / year / percentage / currency normalization (`2027年`, `35%`, `120元`), outer dead-air trimming on reference audio, English/number-safe clause splitting, adaptive breath pauses with gentle RMS leveling, and strict binding to the selected character reference sample.
+- **Qwen3-TTS 1.7B Base & VoiceDesign**: Restored single-pass VoiceDesign generation with `--seed` determinism (eliminating mid-paragraph multi-speaker drift) plus trailing cushion, surfaced explicit errors when a Base reference WAV is missing, and hid misleading no-op style-instruction controls on Base.
+- **5-Language Localization (1,744 keys)**: Verified 0 missing keys, 0 duplicates, and 0 placeholder mismatches across Traditional Chinese, Simplified Chinese, English, Japanese, and Korean.
+
 ## 2027.01.6 — Klipora AI Director (Phases 1–3), H3-Base-Ref2VA & ZaoSeq Cloud GPU (2026-12-29)
 
 ### Klipora AI Director (Cross-Agent Shared Workflow)

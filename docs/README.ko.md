@@ -12,7 +12,7 @@
 
 [![Platform](https://img.shields.io/badge/macOS-14.0%2B%20Apple%20Silicon-111113?style=flat-square)](#권장-사양)
 [![Languages](https://img.shields.io/badge/지원언어-繁中%20%7C%20简中%20%7C%20EN%20%7C%20日本語%20%7C%20한국어-4F8BFF?style=flat-square)](#5개국어-현지화)
-[![Release](https://img.shields.io/badge/다운로드-2027.01.6%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.6)
+[![Release](https://img.shields.io/badge/다운로드-2027.01.7%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.7)
 [![처음 설치 가이드](https://img.shields.io/badge/%EC%B2%98%EC%9D%8C%20%EC%84%A4%EC%B9%98-5%EB%8B%A8%EA%B3%84%20%EA%B0%80%EC%9D%B4%EB%93%9C-2A364C?style=flat-square)](GETTING_STARTED.ko.md)
 [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4%20Support%20Klipora-EA4AAA?style=flat-square)](https://portaly.cc/chihtuan)
 [![릴리스 노트](https://img.shields.io/badge/Release%20Notes-CHANGELOG-2B2B30?style=flat-square)](../CHANGELOG.md)
@@ -22,9 +22,9 @@
 
 ---
 
-> **Klipora 2027 (`2027.01.6`)** — Apple Silicon macOS 무료 릴리스입니다. **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.6)**에서 `.dmg` 설치 파일을 다운로드하세요 · 📖 **[처음 설치 및 5단계 시작 가이드](GETTING_STARTED.ko.md)**。
+> **Klipora 2027 (`2027.01.7`)** — Apple Silicon macOS 무료 릴리스입니다. **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.7)**에서 `.dmg` 설치 파일을 다운로드하세요 · 📖 **[처음 설치 및 5단계 시작 가이드](GETTING_STARTED.ko.md)**。
 >
-> **핵심 하이라이트**: **신규 Klipora AI 디렉터（1~3단계 통합：프로젝트 설정 라이브러리·스토리보드 편집기·스토리보드 시청·오프라인 생성 대기열·리뷰 센터·자율/배포 3모드＋`ai-director` Skill 및 16개 MCP 도구）**, **MiniMax H3-Base-Ref2VA（INT8／BF16）멀티 에셋 융합 및 공식 `h3-prompt-writing` Skill**, **전체 모드 모델 호버 설명 카드（로컬 ComfyUI／Colab／ZaoSeq）**, **ZaoSeq 클라우드 GPU 연동 및 키체인 팝업 없는 로컬 보안 저장소（`0600`）**, 및 **전 UI 5개국어 실시간 전환（1,648 키）**. **[CHANGELOG.md](../CHANGELOG.md)** · **[Klipora 2027 (2027.01.6) DMG 다운로드](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.6)**.
+> **핵심 하이라이트**: **신규 Code Reels 워크숍（`창작 → Code Reels`：60종 스타일북 실시간 순수 코드 커버·연결된 AI Agent 전환（Claude／Codex／Antigravity）·사용자 지정 해상도 및 FPS·베지어 속도 곡선·원클릭 멀티트랙 타임라인 가져오기）**, **뉴럴 TTS 자연스러움 및 화자 일관성 개선（BreezyVoice／Qwen3-TTS Base & VoiceDesign）**, **Klipora AI 디렉터（1~3단계＋`ai-director` Skill 및 16개 MCP 도구）**, **MiniMax H3-Base-Ref2VA（INT8／BF16）**, **ZaoSeq 클라우드 GPU 및 키체인 팝업 없는 로컬 보안 저장소（`0600`）**, 및 **전 UI 5개국어 실시간 전환（1,744 키）**. **[CHANGELOG.md](../CHANGELOG.md)** · **[Klipora 2027 (2027.01.7) DMG 다운로드](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.7)**.
 
 > [!TIP]
 > ### 📖 처음 설치 및 5단계 시작 가이드
@@ -34,7 +34,17 @@
 
 ---
 
-## 신규 기능: Klipora AI 디렉터 (`2027.01.6`)
+## 신규 기능: Code Reels 워크숍 (`2027.01.7`)
+
+**창작 → Code Reels**에서 순수 코드 모션 그래픽이나 "AI 일러스트 + 코드 하이브리드" 숏폼을 오프라인으로 제작합니다. 내장 **HyperFrames** 렌더러와 `code-reels` Skill이 포함되어 초기 설정 후 바로 사용할 수 있습니다:
+
+- **60종 스타일북 실시간 순수 코드 커버**: **60종 Visual StyleBook**에서 스타일을 고르면 중앙 `WKWebView`에 전용 무외부 CDN 애니메이션 커버가 즉시 표시됩니다(영문 히어로 타이틀 + 현재 UI 언어에 맞춘 다국어 서브타이틀).
+- **연결된 AI Agent 선택 및 듀얼 모드**: 상단 아이디어 바에서 **Claude Code / Codex / Antigravity**를 전환하고 "AI 일러스트 + 코드 하이브리드" 또는 "순수 코드 애니메이션"을 선택할 수 있습니다.
+- **사용자 지정 해상도·베지어 곡선·원클릭 멀티트랙 가져오기**: 원하는 픽셀 해상도, `24 / 30 / 60 FPS`, `9:16` / `16:9` / `1:1` / `4:5` 프리셋, 시각적 베지어 곡선을 지원하며 원클릭으로 MP4를 **미디어 라이브러리** 또는 **멀티트랙 타임라인**에 추가합니다.
+
+---
+
+## Klipora AI 디렉터 (`2027.01.6`)
 
 **창작 → AI 디렉터**에서 자연어로 MV·단편 제작부터 스토리보드 시청, 비파괴 컷 교체, 배포 확인까지 한 번에 진행합니다. UI·로컬 MCP(16개 `klipora_director_*` 도구)·내장 `ai-director` Skill이 동일한 `Director/project.json`을 공유해 **Codex / Claude / Antigravity 간 끊김 없는 인수인계**가 가능합니다:
 
@@ -116,7 +126,7 @@ https://github.com/user-attachments/assets/09774bd1-9ddf-43b6-a7ec-a088f1055eeb
 
 ## 설치 방법
 
-1. [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.6)에서 **`Klipora-2027.01.6-arm64.dmg`**를 다운로드하고 **Klipora.app**을 **Applications** 폴더로 드래그합니다.
+1. [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.7)에서 **`Klipora-2027.01.7-AppleSilicon.dmg`**를 다운로드하고 **Klipora.app**을 **Applications** 폴더로 드래그합니다.
 2. **첫 실행 시 macOS「개인정보 보호 및 보안」에서 허용해 주세요** (Apple Silicon 무료 배포 빌드, 로컬 ad-hoc 서명·Apple 미공증):
    - 먼저 **Klipora.app**을 한 번 실행하고 보안 경고가 뜨면 **완료**를 누릅니다 (휴지통으로 이동하지 마세요).
    - **시스템 설정 → 개인정보 보호 및 보안**으로 이동해 아래 **보안** 섹션에서 Klipora 옆의 **확인 없이 열기**를 클릭한 뒤 암호/Touch ID로 인증합니다.

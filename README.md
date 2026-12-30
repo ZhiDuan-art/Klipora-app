@@ -12,7 +12,7 @@
 
 [![Platform](https://img.shields.io/badge/macOS-14.0%2B%20Apple%20Silicon-111113?style=flat-square)](#hardware-requirements)
 [![Languages](https://img.shields.io/badge/Languages-繁中%20%7C%20简中%20%7C%20EN%20%7C%20日本語%20%7C%20한국어-4F8BFF?style=flat-square)](#5-language-localization)
-[![Release](https://img.shields.io/badge/Release-2027.01.6%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.6)
+[![Release](https://img.shields.io/badge/Release-2027.01.7%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.7)
 [![Getting Started](https://img.shields.io/badge/Guide-First--Run%20Setup-2A364C?style=flat-square)](docs/GETTING_STARTED.md)
 [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4%20Support%20Klipora-EA4AAA?style=flat-square)](https://portaly.cc/chihtuan)
 [![Changelog](https://img.shields.io/badge/Release%20Notes-CHANGELOG-2B2B30?style=flat-square)](CHANGELOG.md)
@@ -22,9 +22,9 @@
 
 ---
 
-> **Klipora 2027 (`2027.01.6`)** — Free Apple Silicon macOS release via **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.6)** · 📖 **[First-Run 5-Step Setup Guide](docs/GETTING_STARTED.md)**.
+> **Klipora 2027 (`2027.01.7`)** — Free Apple Silicon macOS release via **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.7)** · 📖 **[First-Run 5-Step Setup Guide](docs/GETTING_STARTED.md)**.
 >
-> **Highlights:** **Klipora AI Director (Phases 1–3: Project Bible, Storyboard Editor, Storyboard Audition, Offline Generation Queue, Review Center, Autonomy & Delivery Modes + `ai-director` Skill & 16 MCP Tools)**, **MiniMax H3-Base-Ref2VA (INT8 & BF16) Multi-Asset Fusion & Official `h3-prompt-writing` Skill**, **All-Mode Model Hover Preview Cards (Local ComfyUI / Google Colab / ZaoSeq)**, **ZaoSeq Cloud GPU Integration & Zero-Popup Local Secret Storage (`0600`)**, **Smooth Transition Drag-and-Drop**, and **Complete 5-Language UI (1,648 keys)**. See **[Changelog](CHANGELOG.md)** · **[Download Klipora 2027 (2027.01.6) DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.6)**.
+> **Highlights:** **Code Reels Workshop (`Create → Code Reels` with 60-Style Live Procedural Covers, Connected AI Agent Picker for Claude / Codex / Antigravity, Custom Canvas Resolution/FPS, Interactive Bezier Curves & One-Click Multitrack Timeline Import)**, **Natural Taiwanese Mandarin & Multi-Engine TTS Polish (BreezyVoice Spoken-Number Normalizer & Qwen3-TTS VoiceDesign Seed/Single-Pass Fix)**, **Klipora AI Director (Phases 1–3 + `ai-director` Skill & 16 MCP Tools)**, **MiniMax H3-Base-Ref2VA (INT8 & BF16)**, **ZaoSeq Cloud GPU & Zero-Popup Secret Storage (`0600`)**, and **Complete 5-Language UI (1,744 keys)**. See **[Changelog](CHANGELOG.md)** · **[Download Klipora 2027 (2027.01.7) DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.7)**.
 
 > [!TIP]
 > ### 📖 First-Run 5-Step Setup Guide · 初次安裝與 5 步驟上手指南
@@ -34,7 +34,17 @@
 
 ---
 
-## Klipora AI Director (`2027.01.6` New)
+## Code Reels Workshop (`2027.01.7` New)
+
+Create pure-code motion graphics and hybrid illustrated reels right inside **Create → Code Reels**, powered by Klipora's bundled offline **HyperFrames** renderer and `code-reels` Skill — ready out of the box after first-run setup:
+
+- **60-Style Live Procedural Covers**: Pick any style from the **60-Style Visual StyleBook** and immediately preview a bespoke, zero-CDN animated cover inside the Workshop `WKWebView` (English hero title + localized subtitle following your active UI language).
+- **Connected AI Agent Picker & Dual Modes**: Choose your active agent (**Claude Code**, **Codex**, or **Antigravity**) and switch between **AI Character Illustration + Code Hybrid** and **Pure Code Animation (No Image Gen)** directly from the top Video Idea bar.
+- **Custom Canvas, Interactive Bezier Curves & Multitrack Import**: Set custom pixel resolution (`Width × Height`), `24 / 30 / 60 FPS`, and aspect presets (`9:16`, `16:9`, `1:1`, `4:5`), tune scene motion with the visual Cubic-Bezier editor, and render offline MP4s straight into your **Media Library** or **Multitrack Timeline**.
+
+---
+
+## Klipora AI Director (`2027.01.6`)
 
 Direct full MVs, short films, and multi-shot projects in natural language inside **Create → AI Director**, sharing one single source of truth (`Director/project.json`, snapshots, `ai-director` Skill, and 16 `klipora_director_*` local MCP tools) across **Codex, Claude Code, Antigravity, and Klipora's native GUI**:
 
@@ -130,7 +140,7 @@ Switch languages anytime inside **Setup & Connections** or the **Onboarding Wiza
 ## Installation
 
 ### Option 1 — Download `.dmg` (Recommended)
-1. Download **`Klipora-2027.01.6-arm64.dmg`** from [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.6).
+1. Download **`Klipora-2027.01.7-AppleSilicon.dmg`** from [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.7).
 2. Drag **Klipora.app** into **Applications**.
 3. **First-launch macOS Gatekeeper approval** (ad-hoc signed build, not Apple-notarized):
    - Right-click **Klipora.app** → **Open** → **Open** (or go to **System Settings → Privacy & Security → Open Anyway**).
