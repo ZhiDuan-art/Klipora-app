@@ -12,22 +12,19 @@
 
 把一首歌放上时间线，先用分镜试剪，再逐个换成视频。你可以和 **Codex、Claude Code 或 Antigravity** 在同一个 Klipora 项目里规划镜头、生成素材、配音和剪辑。想让一个笑容多停留半拍？拖动剪辑点就行。
 
-<table>
-  <tr>
-    <th width="50%"><a href="https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-zh-Hans.mp4">功能介绍 · 普通话旁白 · 01:54 · MP4</a></th>
-    <th width="50%"><a href="https://lnkd.in/p/gUu6w9QC">观看完整 MV · LinkedIn</a></th>
-  </tr>
-  <tr>
-    <td width="50%" align="center"><a href="https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-zh-Hans.mp4"><img src="media/tour-zh-Hans.jpg" width="100%" alt="功能介绍 · 普通话旁白 · 01:54" /></a></td>
-    <td width="50%" align="center"><a href="https://lnkd.in/p/gUu6w9QC"><img src="media/movie.jpg" width="100%" alt="观看完整 MV" /></a></td>
-  </tr>
-</table>
+**功能介绍 · 01:54**　点击喇叭开启声音
 
-[简体中文](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-zh-Hans.mp4) ([SRT](media/tour-zh-Hans.srt))　·　[English](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-en.mp4) ([SRT](media/tour-en.srt))　·　[繁體中文](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-zh-Hant.mp4) ([SRT](media/tour-zh-Hant.srt))　·　[日本語](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-ja.mp4) ([SRT](media/tour-ja.srt))　·　[한국어](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-ko.mp4) ([SRT](media/tour-ko.srt))
+https://github.com/user-attachments/assets/d75f8fda-6313-4db7-8b45-736f8b532fcf
+
+[下载视频 (1080p)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-zh-Hans.mp4) · [字幕 (SRT)](media/tour-zh-Hans.srt)
 
 ## 用 Klipora 制作的 MV《何度でも、君を》
 
 REI 想录下 LUMINA 最完美的演奏。两人反复播放的，却是那段笑到弹不下去的录音。地震让她们在跨海大桥上分开，熟悉的笑声给了 LUMINA 一次改写结局的机会。
+
+https://github.com/user-attachments/assets/0d89fe67-ae8d-43ce-9e00-8eecc4742c8c
+
+[在 LinkedIn 观看](https://lnkd.in/p/gUu6w9QC)
 
 **98 格黑白分镜 · 5 分 03 秒 · 中日英字幕**。Codex 主导故事、角色设计、日文歌词与分镜，Antigravity 协作。Tunee 制作音乐，Klipora 负责视频生成和多轨剪辑，[ZaoSeq](https://console.zaoseq.com/) 提供云端 GPU。
 

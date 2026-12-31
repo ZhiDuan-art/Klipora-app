@@ -12,22 +12,19 @@
 
 曲に合わせて絵コンテを並べ、タイミングを保ったまま映像に差し替える。Klipora なら **Codex、Claude Code、Antigravity** と同じプロジェクトで、カットの設計から素材生成、ナレーション、編集まで進められます。笑顔の余韻をあと半拍残したいときは、タイムラインでカット点を動かすだけです。
 
-<table>
-  <tr>
-    <th width="50%"><a href="https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-ja.mp4">機能紹介 · 日本語音声 · 01:54 · MP4</a></th>
-    <th width="50%"><a href="https://lnkd.in/p/gUu6w9QC">MV 本編を見る · LinkedIn</a></th>
-  </tr>
-  <tr>
-    <td width="50%" align="center"><a href="https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-ja.mp4"><img src="media/tour-ja.jpg" width="100%" alt="機能紹介 · 日本語音声 · 01:54" /></a></td>
-    <td width="50%" align="center"><a href="https://lnkd.in/p/gUu6w9QC"><img src="media/movie.jpg" width="100%" alt="MV 本編を見る" /></a></td>
-  </tr>
-</table>
+**機能紹介 · 01:54**　スピーカーのアイコンを押すと、ナレーションや音楽が流れます。
 
-[日本語](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-ja.mp4) ([SRT](media/tour-ja.srt))　·　[English](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-en.mp4) ([SRT](media/tour-en.srt))　·　[繁體中文](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-zh-Hant.mp4) ([SRT](media/tour-zh-Hant.srt))　·　[简体中文](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-zh-Hans.mp4) ([SRT](media/tour-zh-Hans.srt))　·　[한국어](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-ko.mp4) ([SRT](media/tour-ko.srt))
+https://github.com/user-attachments/assets/0db5a287-3e78-476a-a983-3f25d98928ca
+
+[動画をダウンロード (1080p)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-ja.mp4) · [字幕 (SRT)](media/tour-ja.srt)
 
 ## Klipora で制作した MV『何度でも、君を』
 
 REI が録りたかったのは、LUMINA の完璧なピアノ演奏。でも二人が何度も聴き返したのは、笑いが止まらず弾けなくなった日の録音だった。海に架かる橋で地震が二人を引き離したとき、その笑い声が LUMINA に一度だけ結末を変えるチャンスをくれる。
+
+https://github.com/user-attachments/assets/0d89fe67-ae8d-43ce-9e00-8eecc4742c8c
+
+[LinkedIn で見る](https://lnkd.in/p/gUu6w9QC)
 
 **モノクロの絵コンテ 98 コマ · 5 分 03 秒 · 中国語・日本語・英語字幕**。Codex が物語、キャラクターデザイン、日本語の作詞、絵コンテを主導し、Antigravity が協力。音楽は Tunee、映像生成と編集は Klipora、クラウド GPU は [ZaoSeq](https://console.zaoseq.com/) を使用しました。
 

@@ -12,22 +12,19 @@
 
 Cut a song to storyboard panels, then swap in finished shots without losing the beat. In Klipora, **Codex, Claude Code or Antigravity** can plan shots and place footage, narration and captions on your Mac timeline. Want a smile to linger half a beat longer? Drag the cut yourself.
 
-<table>
-  <tr>
-    <th width="50%"><a href="https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-en.mp4">Product tour · English · 01:54 · MP4</a></th>
-    <th width="50%"><a href="https://lnkd.in/p/gUu6w9QC">Watch the full music video · LinkedIn</a></th>
-  </tr>
-  <tr>
-    <td width="50%" align="center"><a href="https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-en.mp4"><img src="docs/media/tour-en.jpg" width="100%" alt="Product tour · English · 01:54" /></a></td>
-    <td width="50%" align="center"><a href="https://lnkd.in/p/gUu6w9QC"><img src="docs/media/movie.jpg" width="100%" alt="Watch the full music video" /></a></td>
-  </tr>
-</table>
+**Product tour · 01:54**　Turn on sound for the narration and music.
 
-[English](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-en.mp4) ([SRT](docs/media/tour-en.srt))　·　[繁體中文](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-zh-Hant.mp4) ([SRT](docs/media/tour-zh-Hant.srt))　·　[简体中文](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-zh-Hans.mp4) ([SRT](docs/media/tour-zh-Hans.srt))　·　[日本語](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-ja.mp4) ([SRT](docs/media/tour-ja.srt))　·　[한국어](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-ko.mp4) ([SRT](docs/media/tour-ko.srt))
+https://github.com/user-attachments/assets/a73b4e93-3412-4190-ac2c-16a8f19de15d
+
+[Download MP4 (1080p)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-en.mp4) · [Captions (SRT)](docs/media/tour-en.srt)
 
 ## Made with Klipora · 何度でも、君を (I Choose You, Every Time)
 
 REI sets out to record LUMINA’s perfect piano performance. The take they keep replaying is the one where they can’t stop laughing. When an earthquake separates them on a bridge over the sea, that recording gives LUMINA one chance to change the ending.
+
+https://github.com/user-attachments/assets/0d89fe67-ae8d-43ce-9e00-8eecc4742c8c
+
+[Watch on LinkedIn](https://lnkd.in/p/gUu6w9QC)
 
 **98 black-and-white panels · 5:03 · Chinese, Japanese and English subtitles.** Codex led the story, character design, Japanese lyrics and storyboards with Antigravity. Tunee made the music. The team used Klipora for video generation and editing, with cloud GPUs from [ZaoSeq](https://console.zaoseq.com/).
 
