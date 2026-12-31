@@ -4,7 +4,7 @@
 
 [English](GETTING_STARTED.md) · [繁體中文](GETTING_STARTED.zh-Hant.md) · [简体中文](GETTING_STARTED.zh-Hans.md) · **日本語** · [한국어](GETTING_STARTED.ko.md)
 
-[← README に戻る](README.ja.md) · [⬇ Klipora 2027.01 DMG をダウンロード](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)
+[← README に戻る](README.ja.md) · [⬇ Klipora 2027.01.7 DMG をダウンロード](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.7)
 
 </div>
 
@@ -54,7 +54,7 @@
 
 ## 3. インストールと初回起動（macOS Gatekeeper 対処）
 
-1. **[GitHub Releases (`2027.01`)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)** から `Klipora-2027.01-arm64.dmg` をダウンロード。
+1. **[GitHub Releases (`2027.01.7`)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.7)** から `Klipora-2027.01.7-AppleSilicon.dmg` をダウンロード。
 2. DMG を開き **`Klipora.app`** を **`Applications`** へドラッグ。
 3. **「開発元を確認できないため開けません」と表示された場合**：
    - **方法 A**：`Klipora.app` を右クリック →「開く」→ ダイアログで再度「開く」。

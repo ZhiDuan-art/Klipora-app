@@ -4,7 +4,7 @@
 
 [English](GETTING_STARTED.md) · [繁體中文](GETTING_STARTED.zh-Hant.md) · [简体中文](GETTING_STARTED.zh-Hans.md) · [日本語](GETTING_STARTED.ja.md) · **한국어**
 
-[← README로 돌아가기](README.ko.md) · [⬇ Klipora 2027.01 DMG 다운로드](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)
+[← README로 돌아가기](README.ko.md) · [⬇ Klipora 2027.01.7 DMG 다운로드](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.7)
 
 </div>
 
@@ -54,7 +54,7 @@
 
 ## 3. 다운로드, 설치 및 첫 실행 (macOS Gatekeeper)
 
-1. **[GitHub Releases (`2027.01`)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)**에서 `Klipora-2027.01-arm64.dmg`를 다운로드합니다.
+1. **[GitHub Releases (`2027.01.7`)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.7)**에서 `Klipora-2027.01.7-AppleSilicon.dmg`를 다운로드합니다.
 2. DMG를 열고 **`Klipora.app`**을 **`Applications`** 폴더로 드래그합니다.
 3. **첫 실행 시「확인되지 않은 개발자」경고가 뜨면**:
    - **방법 A**: `Klipora.app` 우클릭 →「열기」→ 팝업에서 다시「열기」클릭.

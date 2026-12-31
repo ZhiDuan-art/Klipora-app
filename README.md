@@ -1,166 +1,139 @@
 <div align="center">
 
-<img src="docs/banners/klipora-banner-en.png" alt="Klipora 2027 Hero Banner" width="100%" />
-
-# Klipora 2027
-
-**All-in-One Local AI Agent Studio, Image/Video Generator, Neural Voice & Multitrack Video Editor for Apple Silicon**
-
-*Clip (`Klip`) × Luminous Spatial Aura (`-ora`) — Direct AI Agents, Skills, Voices, Local/Colab Visuals & Multitrack Cuts Offline on macOS.*
-
 **English** · [繁體中文](docs/README.zh-Hant.md) · [简体中文](docs/README.zh-Hans.md) · [日本語](docs/README.ja.md) · [한국어](docs/README.ko.md)
 
-[![Platform](https://img.shields.io/badge/macOS-14.0%2B%20Apple%20Silicon-111113?style=flat-square)](#hardware-requirements)
-[![Languages](https://img.shields.io/badge/Languages-繁中%20%7C%20简中%20%7C%20EN%20%7C%20日本語%20%7C%20한국어-4F8BFF?style=flat-square)](#5-language-localization)
-[![Release](https://img.shields.io/badge/Release-2027.01.7%20DMG-F46B53?style=flat-square)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.7)
-[![Getting Started](https://img.shields.io/badge/Guide-First--Run%20Setup-2A364C?style=flat-square)](docs/GETTING_STARTED.md)
-[![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4%20Support%20Klipora-EA4AAA?style=flat-square)](https://portaly.cc/chihtuan)
-[![Changelog](https://img.shields.io/badge/Release%20Notes-CHANGELOG-2B2B30?style=flat-square)](CHANGELOG.md)
-[![Security](https://img.shields.io/badge/Security-Local--First%20%26%20Keychain-26372F?style=flat-square)](SECURITY.md)
+<img src="docs/media/hero-en.jpg" alt="Klipora 2027.01.7 · Apple Silicon Mac" width="100%" />
+
+**[Download for Mac (.dmg)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-AppleSilicon.dmg)**　·　[Setup guide](docs/GETTING_STARTED.md)　·　[Release notes](CHANGELOG.md)　·　[Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.7)
 
 </div>
 
----
+# Klipora 2027
 
-> **Klipora 2027 (`2027.01.7`)** — Free Apple Silicon macOS release via **[GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.7)** · 📖 **[First-Run 5-Step Setup Guide](docs/GETTING_STARTED.md)**.
->
-> **Highlights:** **Code Reels Workshop (`Create → Code Reels` with 60-Style Live Procedural Covers, Connected AI Agent Picker for Claude / Codex / Antigravity, Custom Canvas Resolution/FPS, Interactive Bezier Curves & One-Click Multitrack Timeline Import)**, **Natural Taiwanese Mandarin & Multi-Engine TTS Polish (BreezyVoice Spoken-Number Normalizer & Qwen3-TTS VoiceDesign Seed/Single-Pass Fix)**, **Klipora AI Director (Phases 1–3 + `ai-director` Skill & 16 MCP Tools)**, **MiniMax H3-Base-Ref2VA (INT8 & BF16)**, **ZaoSeq Cloud GPU & Zero-Popup Secret Storage (`0600`)**, and **Complete 5-Language UI (1,744 keys)**. See **[Changelog](CHANGELOG.md)** · **[Download Klipora 2027 (2027.01.7) DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.7)**.
-
-> [!TIP]
-> ### 📖 First-Run 5-Step Setup Guide · 初次安裝與 5 步驟上手指南
-> New to Klipora? Start here — see what's already bundled vs. optional installs (**FFmpeg** one-click, **Microphone**, **ComfyUI Desktop** for free local generation, and **Google Antigravity** recommended first for all-in-one Google AI Pro + Colab):
->
-> **[📖 Read Full Guide (English)](docs/GETTING_STARTED.md)** · **[繁體中文指南](docs/GETTING_STARTED.zh-Hant.md)** · **[简体中文指南](docs/GETTING_STARTED.zh-Hans.md)** · **[日本語ガイド](docs/GETTING_STARTED.ja.md)** · **[한국어 가이드](docs/GETTING_STARTED.ko.md)**
-
----
-
-## Code Reels Workshop (`2027.01.7` New)
-
-Create pure-code motion graphics and hybrid illustrated reels right inside **Create → Code Reels**, powered by Klipora's bundled offline **HyperFrames** renderer and `code-reels` Skill — ready out of the box after first-run setup:
-
-- **60-Style Live Procedural Covers**: Pick any style from the **60-Style Visual StyleBook** and immediately preview a bespoke, zero-CDN animated cover inside the Workshop `WKWebView` (English hero title + localized subtitle following your active UI language).
-- **Connected AI Agent Picker & Dual Modes**: Choose your active agent (**Claude Code**, **Codex**, or **Antigravity**) and switch between **AI Character Illustration + Code Hybrid** and **Pure Code Animation (No Image Gen)** directly from the top Video Idea bar.
-- **Custom Canvas, Interactive Bezier Curves & Multitrack Import**: Set custom pixel resolution (`Width × Height`), `24 / 30 / 60 FPS`, and aspect presets (`9:16`, `16:9`, `1:1`, `4:5`), tune scene motion with the visual Cubic-Bezier editor, and render offline MP4s straight into your **Media Library** or **Multitrack Timeline**.
-
----
-
-## Klipora AI Director (`2027.01.6`)
-
-Direct full MVs, short films, and multi-shot projects in natural language inside **Create → AI Director**, sharing one single source of truth (`Director/project.json`, snapshots, `ai-director` Skill, and 16 `klipora_director_*` local MCP tools) across **Codex, Claude Code, Antigravity, and Klipora's native GUI**:
-
-- **Project Bible**: Pin final character, scene, and prop references (`direct_model_input` vs. `start_frame_prep`) with SHA-256 verification and reference-log search.
-- **Storyboard Editor & Storyboard Audition**: Edit shot beats (goal, obstacle, action, consequence, next-shot state), audition **Storyboard / Film / Top-Bottom Compare** with zero-jump single-audio sync, animated title overlays, A/B candidate preview, and non-destructive recut save & one-click restore.
-- **Offline Generation Queue & Review Center**: Queue shots/reshoots offline without auto-renting GPUs, log natural-language review notes with automatic neighboring-shot expansion, and export Markdown director reports.
-- **Autonomy & Delivery (3 Operation Modes)**: Choose **Director Mode**, **Collaborative Mode (Recommended Default)**, or **Autonomous Mode** (per-project hard budget cap & auto-teardown rules), plus deterministic continuity audits and per-platform anti-duplicate publish confirmation.
-
----
-
-## Product Showcase Film (`v1.3.2` — 60-Style Visual StyleBook & Multitrack Master)
-
-*Official `v1.3.2` 64-second showcase film — produced end-to-end inside Klipora with 20+ curated styles from the **60-Style Visual StyleBook**, **MediaTek BreezyVoice** (Taiwan Mandarin) & **Kokoro 82M** (English) neural narration, Suno cinema score, broadcast **`-14 LUFS`** vocal-clarity audio mastering, and 58 FFmpeg `xfade` transitions:*
-
-**[⬇ Download v1.3.2 English 1080p Master (50 MB)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.3.2/Klipora-Showcase-v1.3.2-en-1080p.mp4)** · **[⬇ 下載 v1.3.2 繁體中文配音版 1080p 原檔 (66 MB)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/v1.3.2/Klipora-Showcase-v1.3.2-tw-1080p.mp4)**
-
-https://github.com/user-attachments/assets/29eb794a-1d13-460e-93de-09fdf6f1625c
-
-<details>
-<summary>▶ Watch Traditional Chinese Voiceover Version (繁體中文 BreezyVoice 台灣國語配音＋字幕版 · 64s)</summary>
-
-https://github.com/user-attachments/assets/09774bd1-9ddf-43b6-a7ec-a088f1055eeb
-
-</details>
-
----
-
-## Interface Showcase (`2027` Live Captures)
+Cut a song to storyboard panels, then swap in finished shots without losing the beat. In Klipora, **Codex, Claude Code or Antigravity** can plan shots and place footage, narration and captions on your Mac timeline. Want a smile to linger half a beat longer? Drag the cut yourself.
 
 <table>
   <tr>
-    <th width="50%" align="center">"Create" AI Agent Home &amp; 60-Style Visual StyleBook</th>
-    <th width="50%" align="center">Built-In 60-Style Visual StyleBook (6 Categories · Original Thumbnails)</th>
+    <th width="50%"><a href="https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-en.mp4">Product tour · English · 01:54 · MP4</a></th>
+    <th width="50%"><a href="https://lnkd.in/p/gUu6w9QC">Watch the full music video · LinkedIn</a></th>
   </tr>
   <tr>
-    <td width="50%" align="center"><img src="docs/screenshots/en/01-create.png" alt="Create AI Agent Home" width="100%" /></td>
-    <td width="50%" align="center"><img src="docs/screenshots/05-visual-stylebook-60.jpg" alt="60-Style Visual StyleBook" width="100%" /></td>
-  </tr>
-  <tr>
-    <th width="50%" align="center">2027 Multitrack Editor — One-Click Visual Auto-Edit &amp; AI Edit Assistant</th>
-    <th width="50%" align="center">AI Image &amp; Video Generation Workspace (9 Ratios · 1K–8K · FP8)</th>
-  </tr>
-  <tr>
-    <td width="50%" align="center"><img src="docs/screenshots/en/03-edit.png" alt="2027 Multitrack Edit Workspace" width="100%" /></td>
-    <td width="50%" align="center"><img src="docs/screenshots/en/02-generate.png" alt="Generate Workspace" width="100%" /></td>
+    <td width="50%" align="center"><a href="https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-en.mp4"><img src="docs/media/tour-en.jpg" width="100%" alt="Product tour · English · 01:54" /></a></td>
+    <td width="50%" align="center"><a href="https://lnkd.in/p/gUu6w9QC"><img src="docs/media/movie.jpg" width="100%" alt="Watch the full music video" /></a></td>
   </tr>
 </table>
 
----
+[English](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-en.mp4) ([SRT](docs/media/tour-en.srt))　·　[繁體中文](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-zh-Hant.mp4) ([SRT](docs/media/tour-zh-Hant.srt))　·　[简体中文](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-zh-Hans.mp4) ([SRT](docs/media/tour-zh-Hans.srt))　·　[日本語](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-ja.mp4) ([SRT](docs/media/tour-ja.srt))　·　[한국어](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-ko.mp4) ([SRT](docs/media/tour-ko.srt))
 
-## Why Klipora?
+## Made with Klipora · 何度でも、君を (I Choose You, Every Time)
 
-Most AI creators bounce between 5 disconnected tools: one web tab for generating images, another script for LoRAs, a terminal for AI agents and local TTS voiceovers, a browser for cloud video, and a heavy NLE just to cut and add subtitles.
+REI sets out to record LUMINA’s perfect piano performance. The take they keep replaying is the one where they can’t stop laughing. When an earthquake separates them on a bridge over the sea, that recording gives LUMINA one chance to change the ending.
 
-**Klipora unifies the entire creative pipeline into a single native macOS darkroom workstation:**
+**98 black-and-white panels · 5:03 · Chinese, Japanese and English subtitles.** Codex led the story, character design, Japanese lyrics and storyboards with Antigravity. Tunee made the music. The team used Klipora for video generation and editing, with cloud GPUs from [ZaoSeq](https://console.zaoseq.com/).
 
-- **"Create" AI Agent Home & Local Skills Hub**:
-  - Start any project with a single prompt and drag-and-drop attachments using your local **Antigravity**, **Claude Code**, or **Codex CLI** agent in **Auto** or **Confirm Plan** mode.
-  - **Cross-Mac Dynamic Skill Discovery**: Automatically discovers and deduplicates installed skills across `~/.codex/skills`, `~/.agents/skills`, `~/.claude/skills`, `~/.gemini/antigravity/skills`, and Klipora's own folder/ZIP imports (zero hardcoded paths) — including 3D pop-up scenes via `papercraft`.
-  - **Direct Multitrack Timeline Control**: Agents inspect live project snapshots and non-destructively append video clips, voiceovers, music, and subtitles straight onto your timeline.
-- **60-Style Visual StyleBook (`2027`)**: Built-in 6-category × 60 original thumbnail visual style browser — single-select prompt injection in **Generate** mode, and multi-select up to 3 styles (1 Primary + 2 Supporting Style Pills) in **Create** Agent mode.
-- **One-Click Visual Auto-Edit & Floating AI Edit Assistant (`2027`)**: Click **"一鍵剪輯" (One-Click Auto-Edit)** in the Edit Media Library to generate a numbered **Visual Contact Sheet** so multimodal AI Agents visually understand even randomly named clips, auto-arrange narrative cuts & transitions onto the timeline, and continue refining music/voiceover/pacing in the bottom-right floating **AI Edit Assistant** drawer.
-- **Pro Multitrack Video Editor (All 58 FFmpeg `xfade` Transitions)**: Native SwiftUI + CoreText + FFmpeg + HyperFrames timeline with **6-category 58-transition picker**, unified marquee & `⌘/Shift` **multi-select batch editing** across video & audio tracks, **cross-track vertical drag (`V1 ↔ V2` / `A1 ↔ A2`)**, independent video fade-in/fade-out, and optional **Broadcast Audio Mastering (`-14 LUFS` + vocal clarity + BGM auto-ducking)** in 10-bit HEVC / H.264 MP4 export.
-- **Local Neural Voice Studio (`BreezyVoice` + `Kokoro 82M` + `Qwen3-TTS VoiceDesign`)**:
-  - **`MediaTek BreezyVoice` (Default Taiwanese Mandarin)** with Apple Silicon MPS acceleration & 258-entry Taiwan pronunciation dictionary, **`Kokoro 82M` (Default English)**, **`Qwen3-TTS 1.7B VoiceDesign` (MLX 8-bit)**, plus offline **`Breeze-ASR-26`** automatic subtitles & vocal separation.
-- **Upgraded Google Colab Cloud Studio & Optional APIs**: Auto-reconnecting Google Colab OAuth bridge with **L4 / G4 / A100** GPUs, translucent hover-info picker for **`UPD5` / `10Eros-Max 8-step` / `PRISM`** H3 video models, **60s seamless multi-segment auto-extend**, **15-min Keep-Warm GPU toggle** with hardened watchdog shutdown, and `503` backoff retry — alongside opt-in OpenAI and Gemini image APIs (Keychain-only storage).
-- **Rebuilt 4-Step Onboarding Wizard**: Background engine setup & starter model downloads (including the 16GB FP8 3-file starter pack) that continue even if you close the wizard.
+> The screenshots use an eight-panel demo reconstructed from the film. Click any image to enlarge it. Some optional engines are shown before setup. Some labels were translated for this demo and may still appear in Traditional Chinese in the public build. The card animation showcases the collection. Choose a style in the Code Reels stylebook.
 
----
+## From a brief to a first cut
 
-## 5-Language Localization
+Attach references and ask an agent for a plan, or preview 60 animated covers in **Code Reels**. Make motion graphics entirely in code or add character illustrations. Choose a preset or custom canvas, shape the motion with Bézier curves and render straight to the timeline.
 
-Switch languages anytime inside **Setup & Connections** or the **Onboarding Wizard** — no restart required:
+<table>
+  <tr>
+    <th width="50%">Brief an agent</th>
+    <th width="50%">Browse 60 visual styles</th>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="docs/studio/en/create.jpg"><img src="docs/studio/en/create.jpg" width="100%" alt="Brief an agent" /></a></td>
+    <td width="50%" align="center"><a href="docs/studio/en/styles.jpg"><img src="docs/studio/en/styles.jpg" width="100%" alt="Browse 60 visual styles" /></a></td>
+  </tr>
+  <tr>
+    <th width="50%">Code Reels motion curves</th>
+    <th width="50%">Multitrack edit and export</th>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="docs/studio/en/reels.jpg"><img src="docs/studio/en/reels.jpg" width="100%" alt="Code Reels motion curves" /></a></td>
+    <td width="50%" align="center"><a href="docs/studio/en/edit.jpg"><img src="docs/studio/en/edit.jpg" width="100%" alt="Multitrack edit and export" /></a></td>
+  </tr>
+</table>
 
-- [繁體中文](docs/README.zh-Hant.md) (`zh-Hant`)
-- [简体中文](docs/README.zh-Hans.md) (`zh-Hans`)
-- **English** (`en`)
-- [日本語](docs/README.ja.md) (`ja`)
-- [한국어](docs/README.ko.md) (`ko`)
+## Check continuity with AI Director
 
----
+Pin costumes and locations, then describe each action and what changes in the next shot. Compare boards and footage against one soundtrack, flag a timecode and save an alternate cut you can roll back. Agents share the app’s project through 16 local MCP tools.
 
-## Hardware Requirements
+<table>
+  <tr>
+    <th width="50%">Character and wardrobe references</th>
+    <th width="50%">Edit shot by shot</th>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="docs/studio/en/bible.jpg"><img src="docs/studio/en/bible.jpg" width="100%" alt="Character and wardrobe references" /></a></td>
+    <td width="50%" align="center"><a href="docs/studio/en/storyboardEditor.jpg"><img src="docs/studio/en/storyboardEditor.jpg" width="100%" alt="Edit shot by shot" /></a></td>
+  </tr>
+  <tr>
+    <th width="50%">Play boards and footage in sync</th>
+    <th width="50%">Review notes by timecode</th>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="docs/studio/en/audition.jpg"><img src="docs/studio/en/audition.jpg" width="100%" alt="Play boards and footage in sync" /></a></td>
+    <td width="50%" align="center"><a href="docs/studio/en/review.jpg"><img src="docs/studio/en/review.jpg" width="100%" alt="Review notes by timecode" /></a></td>
+  </tr>
+</table>
 
-| Tier | Mac Hardware | Unified Memory | Free Disk | Recommended Workflow |
-| :--- | :--- | :--- | :--- | :--- |
-| **Standard** | Apple Silicon (M1/M2/M3/M4/M5) | 16 GB | 25 GB+ | AI Agent + Z-Image Turbo FP8 (16GB Lite) + VoiceDesign / BreezyVoice + Multitrack Edit |
-| **Pro / Flagship** | Apple Silicon Pro / Max / Ultra | 24–64 GB+ | 80 GB+ | AI Agent + Z-Image / RedCraft / MOSS / Krea-2 + Wan 2.2 14B MoE + Multiple LoRAs |
-| **Cloud Hybrid** | Any Apple Silicon Mac | 16 GB | 10 GB+ | AI Agent + Local Editing + Google Colab (L4/G4/A100) / Official Web or Opt-in APIs |
+## Generate footage, voices and captions
 
----
+Use ComfyUI locally or connect to Google Colab or [ZaoSeq](https://console.zaoseq.com/). H3-Base-Ref2VA can combine image, video and audio references. For local narration, choose Qwen3-TTS, Kokoro or BreezyVoice, which reads dates, prices and percentages in Taiwanese Mandarin.
 
-## Installation
+<table>
+  <tr>
+    <th width="50%">Local image and video generation</th>
+    <th width="50%">ZaoSeq cloud setup</th>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="docs/studio/en/generate.jpg"><img src="docs/studio/en/generate.jpg" width="100%" alt="Local image and video generation" /></a></td>
+    <td width="50%" align="center"><a href="docs/studio/en/cloud.jpg"><img src="docs/studio/en/cloud.jpg" width="100%" alt="ZaoSeq cloud setup" /></a></td>
+  </tr>
+  <tr>
+    <th width="50%">Local narration and voice models</th>
+    <th width="50%">Vocal separation and auto captions</th>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="docs/studio/en/voice.jpg"><img src="docs/studio/en/voice.jpg" width="100%" alt="Local narration and voice models" /></a></td>
+    <td width="50%" align="center"><a href="docs/studio/en/aiTools.jpg"><img src="docs/studio/en/aiTools.jpg" width="100%" alt="Vocal separation and auto captions" /></a></td>
+  </tr>
+</table>
 
-### Option 1 — Download `.dmg` (Recommended)
-1. Download **`Klipora-2027.01.7-AppleSilicon.dmg`** from [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.7).
-2. Drag **Klipora.app** into **Applications**.
-3. **First-launch macOS Gatekeeper approval** (ad-hoc signed build, not Apple-notarized):
-   - Right-click **Klipora.app** → **Open** → **Open** (or go to **System Settings → Privacy & Security → Open Anyway**).
-4. Follow the built-in 4-step Onboarding Wizard to check hardware, connect ComfyUI, and select starter models.
+## Edit, review and deliver
 
-### Option 2 — Install Automatically with Your AI Coding Agent (Codex / Claude / Antigravity)
-Give your AI coding agent `https://github.com/ZhiDuan-art/Klipora-app` and ask it to follow **[DEPLOY_WITH_AI.md](DEPLOY_WITH_AI.md)** — it automatically downloads the latest verified `.dmg` from Releases and installs it to `/Applications`.
+Try 58 transitions, adjust titles and mix audio before exporting H.264 or HEVC. Planning reshoots in the offline queue never rents a GPU. Collaborative mode is the default. Autonomous mode supports a project spending cap. Cloud compute and external services may cost extra.
 
----
+<table>
+  <tr>
+    <th width="50%">Drag and drop transitions</th>
+    <th width="50%">Text and title styles</th>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="docs/studio/en/transitions.jpg"><img src="docs/studio/en/transitions.jpg" width="100%" alt="Drag and drop transitions" /></a></td>
+    <td width="50%" align="center"><a href="docs/studio/en/text.jpg"><img src="docs/studio/en/text.jpg" width="100%" alt="Text and title styles" /></a></td>
+  </tr>
+  <tr>
+    <th width="50%">Offline generation and reshoot queue</th>
+    <th width="50%">Autonomy, budgets and delivery</th>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="docs/studio/en/queue.jpg"><img src="docs/studio/en/queue.jpg" width="100%" alt="Offline generation and reshoot queue" /></a></td>
+    <td width="50%" align="center"><a href="docs/studio/en/autonomyDelivery.jpg"><img src="docs/studio/en/autonomyDelivery.jpg" width="100%" alt="Autonomy, budgets and delivery" /></a></td>
+  </tr>
+</table>
 
-## Support Klipora
+## Get started on Mac
 
-If Klipora saves you time or helps your creative workflow, consider supporting its ongoing development:
+**Apple Silicon · macOS 14 or later.** We recommend at least 16 GB of unified memory. Allow 10 GB of disk space for a cloud workflow or 25 GB or more for local models. Larger video models may need 80 GB or more.
 
-[![Support on Portaly](https://img.shields.io/badge/Support%20Klipora-%E2%9D%A4%20Portaly%20(Card%20%2F%20PayPal)-EA4AAA?style=for-the-badge)](https://portaly.cc/chihtuan)
+1. Download the DMG and [SHA256SUMS](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/SHA256SUMS) from [2027.01.7](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.7). Verify the SHA-256 checksum before installing.
+2. Open the DMG and drag Klipora into Applications. This build is ad-hoc signed and has not been notarized by Apple. Check the source before opening.
+3. Choose components in the setup wizard. Import a clip to try editing first, then download models or connect a cloud provider as needed.
 
-- **Ongoing Maintenance:** Keeping ComfyUI workflows, new local image/video/TTS models, and 5-language updates running smoothly on Apple Silicon.
-- **Future Aspiration (No Guarantee):** If sponsorship grows enough over time, we hope to eventually consider Apple Developer Program notarization to reduce macOS Gatekeeper prompts, though this is not guaranteed.
-
----
+[Setup guide](docs/GETTING_STARTED.md)　·　[Install with an agent](DEPLOY_WITH_AI.md)　·　[Security and privacy](SECURITY.md)　·　[Support Klipora](https://portaly.cc/chihtuan)
 
 ## Licenses & Third-Party Notices
 

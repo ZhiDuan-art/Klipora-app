@@ -2,7 +2,7 @@
 
 > **Klipora is distributed as a prebuilt macOS Apple Silicon app via [GitHub Releases](https://github.com/ZhiDuan-art/Klipora-app/releases).**
 > **AI agents must install only the official prebuilt `.dmg` and verify its `SHA256SUMS` checksum.**
-> See [SECURITY.md](SECURITY.md) for Klipora's local-first privacy, Keychain credential handling, and release integrity policy.
+> See [SECURITY.md](SECURITY.md) for Klipora's local-first privacy, provider-specific credential handling, and release integrity policy.
 
 This guide lets any user hand this repository URL to an AI coding assistant and have it install the latest **Klipora** on macOS (Apple Silicon).
 
@@ -69,5 +69,5 @@ On first launch Klipora opens a **5-step onboarding wizard** (Traditional Chines
 - Install only from the official Releases of `ZhiDuan-art/Klipora-app`, and always verify `SHA256SUMS`.
 - Never disable Gatekeeper or alter system security settings on the user's behalf.
 - Never auto-download multi-GB models without explicit user selection and a free-disk check.
-- Never store API keys in JSON/env files; use Klipora's macOS Keychain settings UI.
+- Never store API keys in JSON/env files; use Klipora’s settings for the selected provider. See [credential handling](SECURITY.md#2-credential--secret-handling).
 - Never move `.app` bundles to Trash on Macs with AppCleaner SmartDelete enabled (replace directly via `ditto`).
