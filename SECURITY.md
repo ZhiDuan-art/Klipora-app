@@ -14,9 +14,10 @@ Klipora is an independent macOS desktop application built for Apple Silicon (`ar
 
 ## 2. Credential & Secret Handling
 
-- **macOS Keychain only:** Optional API keys (OpenAI Image API, Gemini Image API, HuggingFace token) are stored exclusively in the system **macOS Keychain**. They are never written to project files, JSON configs, or shell history.
+- **macOS Keychain for image APIs and Hugging Face:** Optional API keys (OpenAI Image API, Gemini Image API, HuggingFace token) are stored exclusively in the system **macOS Keychain**. They are never written to project files, JSON configs, or shell history.
+- **ZaoSeq:** The ad-hoc build saves new ZaoSeq keys in a user-private local file (file mode `0600`, directory mode `0700`). Existing Keychain entries can be migrated from the app. File permissions restrict access but are not encryption.
 - **Google Colab OAuth:** Managed via official `google-colab-cli` user OAuth only when explicitly initiated by the user; Klipora never asks for your Google password.
-- **Explicit paid-compute consent:** Cloud GPU jobs (Colab) and paid image APIs require explicit user selection/confirmation; Klipora never silently upgrades GPU tiers or invokes paid APIs without user action.
+- **Explicit paid-compute consent:** Cloud GPU jobs (Colab and ZaoSeq) and paid image APIs require explicit user selection/confirmation; Klipora never silently upgrades GPU tiers or invokes paid APIs without user action.
 
 ---
 
@@ -34,9 +35,9 @@ Klipora is an independent macOS desktop application built for Apple Silicon (`ar
 - **Ad-hoc signing & macOS Gatekeeper:** Because Klipora is currently distributed free of charge by an independent developer without a paid Apple Developer Notarization certificate, macOS Gatekeeper will prompt on first launch.
   - Use macOS's standard per-app approval (**Right-click `Klipora.app` → Open**, or **System Settings → Privacy & Security → Open Anyway**).
   - **Never** disable System Integrity Protection (SIP) or global Gatekeeper (`spctl --master-disable`).
-- **SHA-256 verification:** Every release includes a `SHA256SUMS-*.txt` file. Verify your download before installing:
+- **SHA-256 verification:** Download the DMG and [SHA256SUMS](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/SHA256SUMS) from the same [2027.01.7 release](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.7). In the folder containing both files, run the following command and check for `OK` before installing.
   ```bash
-  shasum -a 256 -c SHA256SUMS-2027.01.txt
+  shasum -a 256 -c SHA256SUMS
   ```
 
 ---

@@ -4,7 +4,7 @@
 
 **English** · [繁體中文](GETTING_STARTED.zh-Hant.md) · [简体中文](GETTING_STARTED.zh-Hans.md) · [日本語](GETTING_STARTED.ja.md) · [한국어](GETTING_STARTED.ko.md)
 
-[← Back to README](../README.md) · [⬇ Download Klipora 2027.01 DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)
+[← Back to README](../README.md) · [⬇ Download Klipora 2027.01.7 DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.7)
 
 </div>
 
@@ -54,7 +54,7 @@
 
 ## 3. Download, Install & First Launch (macOS Gatekeeper)
 
-1. Download `Klipora-2027.01-arm64.dmg` from **[GitHub Releases (`2027.01`)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)**.
+1. Download `Klipora-2027.01.7-AppleSilicon.dmg` from **[GitHub Releases (`2027.01.7`)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.7)**.
 2. Open the DMG and drag **`Klipora.app`** into **`Applications`**.
 3. **If macOS warns "unidentified developer" on first launch:**
    - **Option A:** Right-click `Klipora.app` → **Open** → click **Open** again.

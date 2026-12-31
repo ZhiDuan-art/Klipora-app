@@ -4,7 +4,7 @@
 
 [English](GETTING_STARTED.md) · **繁體中文** · [简体中文](GETTING_STARTED.zh-Hans.md) · [日本語](GETTING_STARTED.ja.md) · [한국어](GETTING_STARTED.ko.md)
 
-[← 返回主頁 README](README.zh-Hant.md) · [⬇ 下載 Klipora 2027.01 DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)
+[← 返回主頁 README](README.zh-Hant.md) · [⬇ 下載 Klipora 2027.01.7 DMG](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.7)
 
 </div>
 
@@ -54,7 +54,7 @@
 
 ## 三、下載、安裝與第一次開啟（排解 macOS Gatekeeper）
 
-1. 前往 **[GitHub Releases (`2027.01`)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01)** 下載 `Klipora-2027.01-arm64.dmg`。
+1. 前往 **[GitHub Releases (`2027.01.7`)](https://github.com/ZhiDuan-art/Klipora-app/releases/tag/2027.01.7)** 下載 `Klipora-2027.01.7-AppleSilicon.dmg`。
 2. 雙擊掛載 DMG，將 **`Klipora.app`** 拖曳至 **`Applications`** 資料夾。
 3. **首次開啟若 macOS 提示「無法驗證開發者」**：
    - **方法 A**：對 `Klipora.app` 按右鍵 → 點「打開」→ 在彈窗再次點「打開」。
