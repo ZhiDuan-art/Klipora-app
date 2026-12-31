@@ -14,16 +14,26 @@
 
 <table>
   <tr>
-    <th width="50%"><a href="https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-ko.mp4">기능 소개 · 한국어 내레이션 · 01:54 · MP4</a></th>
-    <th width="50%"><a href="https://lnkd.in/p/gUu6w9QC">뮤직비디오 전체 보기 · LinkedIn</a></th>
+    <th width="50%">기능 소개 · 01:54</th>
+    <th width="50%">뮤직비디오 · 05:03</th>
   </tr>
   <tr>
-    <td width="50%" align="center"><a href="https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-ko.mp4"><img src="media/tour-ko.jpg" width="100%" alt="기능 소개 · 한국어 내레이션 · 01:54" /></a></td>
-    <td width="50%" align="center"><a href="https://lnkd.in/p/gUu6w9QC"><img src="media/movie.jpg" width="100%" alt="뮤직비디오 전체 보기" /></a></td>
+    <td width="50%" align="center" valign="top">
+
+https://github.com/user-attachments/assets/e888c664-5d03-4877-96d8-265a6356667f
+
+</td>
+    <td width="50%" align="center" valign="top">
+
+https://github.com/user-attachments/assets/0d89fe67-ae8d-43ce-9e00-8eecc4742c8c
+
+</td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-ko.mp4">영상 다운로드 (1080p)</a> · <a href="media/tour-ko.srt">자막 (SRT)</a></td>
+    <td align="center"><a href="https://lnkd.in/p/gUu6w9QC">LinkedIn에서 보기</a></td>
   </tr>
 </table>
-
-[한국어](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-ko.mp4) ([SRT](media/tour-ko.srt))
 
 ## Klipora로 만든 뮤직비디오 〈何度でも、君を〉
 

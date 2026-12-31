@@ -14,16 +14,26 @@
 
 <table>
   <tr>
-    <th width="50%"><a href="https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-zh-Hant.mp4">功能介紹 · 台灣華語旁白 · 01:54 · MP4</a></th>
-    <th width="50%"><a href="https://lnkd.in/p/gUu6w9QC">看完整 MV · LinkedIn</a></th>
+    <th width="50%">功能介紹 · 01:54</th>
+    <th width="50%">完整 MV · 05:03</th>
   </tr>
   <tr>
-    <td width="50%" align="center"><a href="https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-zh-Hant.mp4"><img src="media/tour-zh-Hant.jpg" width="100%" alt="功能介紹 · 台灣華語旁白 · 01:54" /></a></td>
-    <td width="50%" align="center"><a href="https://lnkd.in/p/gUu6w9QC"><img src="media/movie.jpg" width="100%" alt="看完整 MV" /></a></td>
+    <td width="50%" align="center" valign="top">
+
+https://github.com/user-attachments/assets/9eee64ab-153f-40cb-b2ee-a1db387125f2
+
+</td>
+    <td width="50%" align="center" valign="top">
+
+https://github.com/user-attachments/assets/0d89fe67-ae8d-43ce-9e00-8eecc4742c8c
+
+</td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-zh-Hant.mp4">下載影片 (1080p)</a> · <a href="media/tour-zh-Hant.srt">字幕 (SRT)</a></td>
+    <td align="center"><a href="https://lnkd.in/p/gUu6w9QC">在 LinkedIn 觀看</a></td>
   </tr>
 </table>
-
-[繁體中文](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-zh-Hant.mp4) ([SRT](media/tour-zh-Hant.srt))
 
 ## 用 Klipora 製作的 MV《何度でも、君を》
 

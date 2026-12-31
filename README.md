@@ -14,16 +14,26 @@ Cut a song to storyboard panels, then swap in finished shots without losing the 
 
 <table>
   <tr>
-    <th width="50%"><a href="https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-en.mp4">Product tour · English · 01:54 · MP4</a></th>
-    <th width="50%"><a href="https://lnkd.in/p/gUu6w9QC">Watch the full music video · LinkedIn</a></th>
+    <th width="50%">Product tour · 01:54</th>
+    <th width="50%">Music video · 05:03</th>
   </tr>
   <tr>
-    <td width="50%" align="center"><a href="https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-en.mp4"><img src="docs/media/tour-en.jpg" width="100%" alt="Product tour · English · 01:54" /></a></td>
-    <td width="50%" align="center"><a href="https://lnkd.in/p/gUu6w9QC"><img src="docs/media/movie.jpg" width="100%" alt="Watch the full music video" /></a></td>
+    <td width="50%" align="center" valign="top">
+
+https://github.com/user-attachments/assets/a73b4e93-3412-4190-ac2c-16a8f19de15d
+
+</td>
+    <td width="50%" align="center" valign="top">
+
+https://github.com/user-attachments/assets/0d89fe67-ae8d-43ce-9e00-8eecc4742c8c
+
+</td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-en.mp4">Download MP4 (1080p)</a> · <a href="docs/media/tour-en.srt">Captions (SRT)</a></td>
+    <td align="center"><a href="https://lnkd.in/p/gUu6w9QC">Watch on LinkedIn</a></td>
   </tr>
 </table>
-
-[English](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-en.mp4) ([SRT](docs/media/tour-en.srt))
 
 ## Made with Klipora · 何度でも、君を (I Choose You, Every Time)
 
