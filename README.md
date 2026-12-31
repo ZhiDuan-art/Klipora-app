@@ -12,32 +12,19 @@
 
 Cut a song to storyboard panels, then swap in finished shots without losing the beat. In Klipora, **Codex, Claude Code or Antigravity** can plan shots and place footage, narration and captions on your Mac timeline. Want a smile to linger half a beat longer? Drag the cut yourself.
 
-<table>
-  <tr>
-    <th width="50%">Product tour · 01:54</th>
-    <th width="50%">Music video · 05:03</th>
-  </tr>
-  <tr>
-    <td width="50%" align="center" valign="top">
+**Product tour · 01:54**　Turn on sound for the narration and music.
 
 https://github.com/user-attachments/assets/a73b4e93-3412-4190-ac2c-16a8f19de15d
 
-</td>
-    <td width="50%" align="center" valign="top">
-
-https://github.com/user-attachments/assets/0d89fe67-ae8d-43ce-9e00-8eecc4742c8c
-
-</td>
-  </tr>
-  <tr>
-    <td align="center"><a href="https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-en.mp4">Download MP4 (1080p)</a> · <a href="docs/media/tour-en.srt">Captions (SRT)</a></td>
-    <td align="center"><a href="https://lnkd.in/p/gUu6w9QC">Watch on LinkedIn</a></td>
-  </tr>
-</table>
+[Download MP4 (1080p)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-en.mp4) · [Captions (SRT)](docs/media/tour-en.srt)
 
 ## Made with Klipora · 何度でも、君を (I Choose You, Every Time)
 
 REI sets out to record LUMINA’s perfect piano performance. The take they keep replaying is the one where they can’t stop laughing. When an earthquake separates them on a bridge over the sea, that recording gives LUMINA one chance to change the ending.
+
+https://github.com/user-attachments/assets/0d89fe67-ae8d-43ce-9e00-8eecc4742c8c
+
+[Watch on LinkedIn](https://lnkd.in/p/gUu6w9QC)
 
 **98 black-and-white panels · 5:03 · Chinese, Japanese and English subtitles.** Codex led the story, character design, Japanese lyrics and storyboards with Antigravity. Tunee made the music. The team used Klipora for video generation and editing, with cloud GPUs from [ZaoSeq](https://console.zaoseq.com/).
 

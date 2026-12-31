@@ -12,32 +12,19 @@
 
 把一首歌放上时间线，先用分镜试剪，再逐个换成视频。你可以和 **Codex、Claude Code 或 Antigravity** 在同一个 Klipora 项目里规划镜头、生成素材、配音和剪辑。想让一个笑容多停留半拍？拖动剪辑点就行。
 
-<table>
-  <tr>
-    <th width="50%">功能介绍 · 01:54</th>
-    <th width="50%">完整 MV · 05:03</th>
-  </tr>
-  <tr>
-    <td width="50%" align="center" valign="top">
+**功能介绍 · 01:54**　点击音量图标，收听旁白和音乐。
 
 https://github.com/user-attachments/assets/d75f8fda-6313-4db7-8b45-736f8b532fcf
 
-</td>
-    <td width="50%" align="center" valign="top">
-
-https://github.com/user-attachments/assets/0d89fe67-ae8d-43ce-9e00-8eecc4742c8c
-
-</td>
-  </tr>
-  <tr>
-    <td align="center"><a href="https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-zh-Hans.mp4">下载视频 (1080p)</a> · <a href="media/tour-zh-Hans.srt">字幕 (SRT)</a></td>
-    <td align="center"><a href="https://lnkd.in/p/gUu6w9QC">在 LinkedIn 观看</a></td>
-  </tr>
-</table>
+[下载视频 (1080p)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-zh-Hans.mp4) · [字幕 (SRT)](media/tour-zh-Hans.srt)
 
 ## 用 Klipora 制作的 MV《何度でも、君を》
 
 REI 想录下 LUMINA 最完美的演奏。两人反复播放的，却是那段笑到弹不下去的录音。地震让她们在跨海大桥上分开，熟悉的笑声给了 LUMINA 一次改写结局的机会。
+
+https://github.com/user-attachments/assets/0d89fe67-ae8d-43ce-9e00-8eecc4742c8c
+
+[在 LinkedIn 观看](https://lnkd.in/p/gUu6w9QC)
 
 **98 格黑白分镜 · 5 分 03 秒 · 中日英字幕**。Codex 主导故事、角色设计、日文歌词与分镜，Antigravity 协作。Tunee 制作音乐，Klipora 负责视频生成和多轨剪辑，[ZaoSeq](https://console.zaoseq.com/) 提供云端 GPU。
 

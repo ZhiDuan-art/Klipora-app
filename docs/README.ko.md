@@ -12,32 +12,19 @@
 
 음악에 맞춰 스토리보드를 배치한 뒤 박자를 유지하면서 한 컷씩 영상으로 교체하세요. Klipora에서는 **Codex, Claude Code, Antigravity**와 같은 프로젝트에서 장면을 기획하고 영상과 내레이션을 만들고 편집할 수 있습니다. 미소 짓는 순간을 반 박자 더 남기고 싶다면 타임라인에서 컷의 끝을 직접 드래그하세요.
 
-<table>
-  <tr>
-    <th width="50%">기능 소개 · 01:54</th>
-    <th width="50%">뮤직비디오 · 05:03</th>
-  </tr>
-  <tr>
-    <td width="50%" align="center" valign="top">
+**기능 소개 · 01:54**　스피커 아이콘을 눌러 내레이션과 음악을 들어 보세요.
 
 https://github.com/user-attachments/assets/e888c664-5d03-4877-96d8-265a6356667f
 
-</td>
-    <td width="50%" align="center" valign="top">
-
-https://github.com/user-attachments/assets/0d89fe67-ae8d-43ce-9e00-8eecc4742c8c
-
-</td>
-  </tr>
-  <tr>
-    <td align="center"><a href="https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-ko.mp4">영상 다운로드 (1080p)</a> · <a href="media/tour-ko.srt">자막 (SRT)</a></td>
-    <td align="center"><a href="https://lnkd.in/p/gUu6w9QC">LinkedIn에서 보기</a></td>
-  </tr>
-</table>
+[영상 다운로드 (1080p)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-ko.mp4) · [자막 (SRT)](media/tour-ko.srt)
 
 ## Klipora로 만든 뮤직비디오 〈何度でも、君を〉
 
 REI는 LUMINA의 완벽한 피아노 연주를 녹음하고 싶었습니다. 하지만 둘이 가장 많이 다시 들은 건 웃음이 터져 연주를 멈춘 순간이었죠. 바다 위 다리에서 지진으로 두 사람이 헤어진 뒤, 그 웃음소리는 LUMINA에게 결말을 바꿀 단 한 번의 기회를 줍니다.
+
+https://github.com/user-attachments/assets/0d89fe67-ae8d-43ce-9e00-8eecc4742c8c
+
+[LinkedIn에서 보기](https://lnkd.in/p/gUu6w9QC)
 
 **흑백 스토리보드 98컷 · 5분 03초 · 중국어, 일본어, 영어 자막**. Codex가 이야기와 캐릭터 디자인, 일본어 작사, 스토리보드를 주도하고 Antigravity가 협업했습니다. 음악은 Tunee로 제작하고 영상 생성과 편집에는 Klipora를, 클라우드 GPU에는 [ZaoSeq](https://console.zaoseq.com/)을 사용했습니다.
 

@@ -12,32 +12,19 @@
 
 曲に合わせて絵コンテを並べ、タイミングを保ったまま映像に差し替える。Klipora なら **Codex、Claude Code、Antigravity** と同じプロジェクトで、カットの設計から素材生成、ナレーション、編集まで進められます。笑顔の余韻をあと半拍残したいときは、タイムラインでカット点を動かすだけです。
 
-<table>
-  <tr>
-    <th width="50%">機能紹介 · 01:54</th>
-    <th width="50%">MV 本編 · 05:03</th>
-  </tr>
-  <tr>
-    <td width="50%" align="center" valign="top">
+**機能紹介 · 01:54**　スピーカーのアイコンを押すと、ナレーションや音楽が流れます。
 
 https://github.com/user-attachments/assets/0db5a287-3e78-476a-a983-3f25d98928ca
 
-</td>
-    <td width="50%" align="center" valign="top">
-
-https://github.com/user-attachments/assets/0d89fe67-ae8d-43ce-9e00-8eecc4742c8c
-
-</td>
-  </tr>
-  <tr>
-    <td align="center"><a href="https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-ja.mp4">動画をダウンロード (1080p)</a> · <a href="media/tour-ja.srt">字幕 (SRT)</a></td>
-    <td align="center"><a href="https://lnkd.in/p/gUu6w9QC">LinkedIn で見る</a></td>
-  </tr>
-</table>
+[動画をダウンロード (1080p)](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-ja.mp4) · [字幕 (SRT)](media/tour-ja.srt)
 
 ## Klipora で制作した MV『何度でも、君を』
 
 REI が録りたかったのは、LUMINA の完璧なピアノ演奏。でも二人が何度も聴き返したのは、笑いが止まらず弾けなくなった日の録音だった。海に架かる橋で地震が二人を引き離したとき、その笑い声が LUMINA に一度だけ結末を変えるチャンスをくれる。
+
+https://github.com/user-attachments/assets/0d89fe67-ae8d-43ce-9e00-8eecc4742c8c
+
+[LinkedIn で見る](https://lnkd.in/p/gUu6w9QC)
 
 **モノクロの絵コンテ 98 コマ · 5 分 03 秒 · 中国語・日本語・英語字幕**。Codex が物語、キャラクターデザイン、日本語の作詞、絵コンテを主導し、Antigravity が協力。音楽は Tunee、映像生成と編集は Klipora、クラウド GPU は [ZaoSeq](https://console.zaoseq.com/) を使用しました。
 
