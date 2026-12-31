@@ -23,7 +23,7 @@
   </tr>
 </table>
 
-[한국어](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-ko.mp4) ([SRT](media/tour-ko.srt))　·　[English](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-en.mp4) ([SRT](media/tour-en.srt))　·　[繁體中文](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-zh-Hant.mp4) ([SRT](media/tour-zh-Hant.srt))　·　[简体中文](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-zh-Hans.mp4) ([SRT](media/tour-zh-Hans.srt))　·　[日本語](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-ja.mp4) ([SRT](media/tour-ja.srt))
+[한국어](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-ko.mp4) ([SRT](media/tour-ko.srt))
 
 ## Klipora로 만든 뮤직비디오 〈何度でも、君を〉
 

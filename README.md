@@ -23,7 +23,7 @@ Cut a song to storyboard panels, then swap in finished shots without losing the 
   </tr>
 </table>
 
-[English](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-en.mp4) ([SRT](docs/media/tour-en.srt))　·　[繁體中文](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-zh-Hant.mp4) ([SRT](docs/media/tour-zh-Hant.srt))　·　[简体中文](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-zh-Hans.mp4) ([SRT](docs/media/tour-zh-Hans.srt))　·　[日本語](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-ja.mp4) ([SRT](docs/media/tour-ja.srt))　·　[한국어](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-ko.mp4) ([SRT](docs/media/tour-ko.srt))
+[English](https://github.com/ZhiDuan-art/Klipora-app/releases/download/2027.01.7/Klipora-2027.01.7-Tour-en.mp4) ([SRT](docs/media/tour-en.srt))
 
 ## Made with Klipora · 何度でも、君を (I Choose You, Every Time)
 
