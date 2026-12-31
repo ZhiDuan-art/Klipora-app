@@ -12,7 +12,7 @@
 
 把一首歌放上時間軸，先用分鏡試剪，再逐鏡換上影片。Klipora 讓你和 **Codex、Claude Code 或 Antigravity** 在同一個 Mac 專案裡安排鏡頭、生成素材、配音和剪輯。想把一個笑容多留半拍？直接拖動剪接點就好。
 
-**功能介紹 · 01:54**　點一下喇叭，聽旁白和音樂。
+**功能介紹 · 01:54**　點喇叭開啟聲音
 
 https://github.com/user-attachments/assets/9eee64ab-153f-40cb-b2ee-a1db387125f2
 

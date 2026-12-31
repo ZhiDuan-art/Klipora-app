@@ -12,7 +12,7 @@
 
 把一首歌放上时间线，先用分镜试剪，再逐个换成视频。你可以和 **Codex、Claude Code 或 Antigravity** 在同一个 Klipora 项目里规划镜头、生成素材、配音和剪辑。想让一个笑容多停留半拍？拖动剪辑点就行。
 
-**功能介绍 · 01:54**　点击音量图标，收听旁白和音乐。
+**功能介绍 · 01:54**　点击喇叭开启声音
 
 https://github.com/user-attachments/assets/d75f8fda-6313-4db7-8b45-736f8b532fcf
 
